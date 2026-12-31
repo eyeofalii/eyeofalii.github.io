@@ -34,7 +34,7 @@
   <!-- The form. Messages reach your inbox through Web3Forms (https://web3forms.com).
        access_key says whose inbox. It is made to be public, and does not show your address. -->
   <form class="write" action="https://api.web3forms.com/submit" method="post">
-    <input type="hidden" name="access_key" value="YOUR-ACCESS-KEY">
+    <input type="hidden" name="access_key" value="fdda226f-80ac-4c69-bd03-57649ccfe771">
     <input type="hidden" name="subject" value="A message from your portfolio website">
     <input type="checkbox" name="botcheck" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
     <label>Name <input name="name" autocomplete="name" required></label>
@@ -57,7 +57,6 @@
 document.querySelector('.write').addEventListener('submit', async event => {
   event.preventDefault();
   const form = event.target, button = form.querySelector('button'), status = form.querySelector('[role="status"]');
-  if (form.access_key.value === 'YOUR-ACCESS-KEY') { status.textContent = 'The form is not connected yet, so nothing was sent.'; return; }
   button.disabled = true;
   status.textContent = 'Sending…';
   try {
