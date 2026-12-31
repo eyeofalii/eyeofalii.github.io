@@ -1,0 +1,81 @@
+# How to edit your site
+
+Everything here is plain text you can change. There is nothing to install or compile: save a file, refresh the browser, and you see the result.
+
+## Before you start
+
+1. Get a free code editor. [VS Code](https://code.visualstudio.com) is a good one.
+2. Open this whole folder in it (File, then Open Folder).
+3. Double-click `index.html` in Finder to see the site in your browser. After each change, save the file and refresh the browser.
+
+Tip: Cmd + Z undoes. Keep a copy of the folder before a big change.
+
+## What each file does
+
+| File | What it holds |
+| --- | --- |
+| `index.html` | The homepage |
+| `about.html`, `contact.html` | About and Contact |
+| `projects/` | One file for each project |
+| `images/` | One folder of pictures for each project, plus `home` for the homepage pictures |
+| `style.css` | Colours, text sizes and spacing. The easy settings are at the top |
+| `site.js` | The words in the menu and footer |
+
+## Change some words
+
+Open the page and edit the text between the tags. In `<p>Some text</p>`, change only `Some text`.
+
+The menu and footer appear on every page, so they are written once, at the top of `site.js`. If your email or Instagram changes, edit it in `site.js` and in `contact.html`.
+
+## Swap a picture
+
+Put the new picture in the right folder inside `images`, then change the file name in the page:
+
+```html
+<img src="../images/unkept/exterior.jpg" alt="What the picture shows">
+```
+
+- Save pictures as JPG, about 1600 pixels on the long side, so pages stay quick.
+- Use small letters and dashes in file names, with no spaces: `my-new-model.jpg`.
+- If the line has `width` and `height`, you can delete both.
+- `alt` describes the picture for people who can't see it.
+
+## Move or resize a picture
+
+The picture area of a project page is 9 columns wide. Every picture says where it starts and how many columns it covers:
+
+```html
+<figure style="--start: 2; --span: 8">
+```
+
+- `--start: 1; --span: 9` fills the whole width.
+- `--start: 1; --span: 4` and then `--start: 6; --span: 4` puts two pictures side by side.
+- Start plus span should never be more than 10.
+
+On phones the pictures stack by themselves, one under another.
+
+## Add a project
+
+1. In `projects`, make a copy of `_template.html` and name it, for example `my-project.html`.
+2. Make a folder for its pictures: `images/my-project`.
+3. Fill in the name, the sentence, the Info lines and the pictures.
+4. In the copy, delete the line with `noindex` near the top, so that search engines can find the page.
+5. Put one picture for the homepage in `images/home`.
+6. In `index.html`, copy one whole block from `<a class="card"` to `</a>`, then change its link, picture and name. Set `data-kind` to `architecture` or `creative`.
+7. In the project that comes before it, change the `Next:` link near the bottom.
+
+The numbers on the homepage and the counts in the filter update by themselves.
+
+## Remove or reorder projects
+
+In `index.html`, delete or move the project's whole block, from `<a class="card"` to `</a>`. Then fix the `Next:` links.
+
+## Change colours, sizes or spacing
+
+Open `style.css`. The settings at the top control the whole site. For example, change `--paper: #ffffff` for another background, or `--thumb: 58%` for bigger or smaller homepage pictures.
+
+## If something breaks
+
+It is almost always a missing `>`, `"` or closing tag such as `</p>`. Undo until it works again, then make the change in smaller steps.
+
+The typeface is Instrument Sans, free to use under the licence in `fonts/OFL.txt`.

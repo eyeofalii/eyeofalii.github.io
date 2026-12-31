@@ -1,0 +1,183 @@
+/* ------------------------------------------------------------
+   THE EASY PART: change these and the whole site follows.
+   ------------------------------------------------------------ */
+:root {
+  --paper: #ffffff;        /* background */
+  --ink: #141414;          /* text */
+  --quiet: #666666;        /* captions and labels */
+  --line: #e2e2e2;         /* thin lines in the Info table */
+
+  --text: 15px;            /* normal text size */
+  --title: 42px;           /* big page titles */
+  --lead: clamp(22px, 2.2vw, 30px);   /* large text on About and Contact */
+
+  --thumb: 58%;            /* size of the homepage pictures */
+  --gap: 24px;             /* space between columns */
+  --row: 88px;             /* space between pictures on a project page */
+}
+
+/* The typeface. The file lives in the fonts folder. */
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("fonts/instrument-sans.woff2") format("woff2");
+  font-weight: 400 600;
+  font-display: swap;
+}
+
+/* ---------- Every page ---------- */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 18px clamp(16px, 2vw, 28px) 28px;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  color: var(--ink);
+  font: var(--text)/1.4 "Instrument Sans", Helvetica, Arial, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+
+a { color: inherit; text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 4px; }
+:focus-visible { outline: 1px solid var(--ink); outline-offset: 6px; }
+
+img { display: block; width: 100%; height: auto; }
+p, h1, h2, dl, dd, figure { margin: 0; }
+p { text-wrap: pretty; }
+strong { font-weight: 500; }
+
+h1 {
+  font-size: var(--title);
+  line-height: 1.05;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+/* ---------- Menu and footer (their words are in site.js) ---------- */
+site-header, site-footer { display: flex; flex-wrap: wrap; justify-content: space-between; }
+site-header { align-items: center; gap: 0 32px; min-height: 43px; }
+site-header nav { display: flex; gap: 20px; }
+site-header a, site-footer a { display: inline-block; padding: 11px 0; }
+
+site-footer { margin-top: auto; padding-top: 120px; align-items: flex-end; gap: 20px 48px; }
+site-footer p { max-width: 460px; }
+site-footer div { display: flex; flex-wrap: wrap; gap: 0 24px; margin-bottom: -11px; }
+
+/* ---------- Homepage ---------- */
+.wall {
+  padding-top: 72px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 72px var(--gap);
+  align-items: end;
+}
+
+.card { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+.card span { position: relative; display: block; width: calc(var(--thumb) * var(--shape, 1)); }
+.card span::before {               /* the number beside each picture */
+  content: attr(data-number);
+  position: absolute;
+  right: calc(100% + 8px);
+  top: 50%;
+  translate: 0 -50%;
+}
+.card.off { visibility: hidden; }
+
+/* Pointing at one project fades the others. */
+.wall:has(.card:hover) .card:not(:hover),
+.wall:has(.card:focus-visible) .card:not(:focus-visible) { opacity: 0.35; }
+
+.filter { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 88px; }
+.filter button {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  text-underline-offset: 4px;
+}
+.filter button:hover, .filter button[aria-pressed="true"] { text-decoration: underline; }
+
+/* ---------- Project pages ----------
+   The page is 12 columns: 3 for the title, 9 for the pictures.
+   Each picture says where it starts and how many columns it covers:
+   style="--start: 2; --span: 8"                                    */
+.project, .columns {
+  padding-top: 48px;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--gap);
+  align-items: start;
+}
+
+.intro { grid-column: 1 / 4; position: sticky; top: 28px; display: flex; flex-direction: column; gap: 16px; }
+.intro > p { max-width: 32ch; }
+
+.info summary { display: inline-block; padding: 11px 0; cursor: pointer; list-style: none; }
+.info summary::-webkit-details-marker { display: none; }
+.info summary::after { content: " (+)"; }
+.info[open] summary::after { content: " (−)"; }
+.actions { position: relative; }
+.actions .close { position: absolute; top: 0; left: 74px; padding: 11px 0; }
+
+.info dl { margin-top: 16px; font-size: 14px; border-bottom: 1px solid var(--line); }
+.info dl div { display: flex; gap: 16px; padding: 9px 0; border-top: 1px solid var(--line); }
+.info dt { flex: 0 0 60px; color: var(--quiet); }
+
+.gallery {
+  grid-column: 4 / 13;
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  gap: var(--row) var(--gap);
+  align-items: start;
+}
+.gallery > * { grid-column: var(--start, 1) / span var(--span, 9); }
+
+figcaption { margin-top: 10px; color: var(--quiet); }
+.text { max-width: 56ch; display: flex; flex-direction: column; gap: 14px; }
+.next a { display: inline-block; padding: 11px 0; }
+
+/* ---------- About and Contact ---------- */
+.columns { row-gap: 72px; padding-bottom: 72px; }
+.columns h1 { grid-column: 1 / 4; }
+.columns .lead { grid-column: 4 / 11; font-size: var(--lead); line-height: 1.35; letter-spacing: -0.01em; }
+.columns h2 { grid-column: 4 / 7; font-size: inherit; font-weight: 500; }
+
+.list { grid-column: 7 / 13; display: flex; flex-direction: column; gap: 18px; }
+.list div { display: flex; justify-content: space-between; gap: 24px; }
+.list dt { max-width: 48ch; }
+.list small { display: block; font-size: inherit; color: var(--quiet); }
+.list dd { flex: none; color: var(--quiet); font-variant-numeric: tabular-nums; }
+
+.contact { grid-column: 4 / 13; display: flex; flex-direction: column; gap: 36px; }
+.contact dt { color: var(--quiet); }
+.contact dd { font-size: var(--lead); line-height: 1.35; letter-spacing: -0.01em; }
+.contact a { display: inline-block; padding: 4px 0; overflow-wrap: anywhere; }
+
+/* ---------- Small laptops and tablets ---------- */
+@media (max-width: 1100px) {
+  :root { --thumb: 50%; }
+  .wall { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .filter { order: -1; }
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 760px) {
+  :root { --thumb: 60%; --row: 48px; }
+  .wall { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 16px; }
+  .card.off { display: none; }
+  .filter { gap: 0 8px; }
+  .filter button { font-size: 14px; }
+
+  .project, .gallery, .columns { display: flex; flex-direction: column; align-items: stretch; gap: 48px; }
+  .intro { position: static; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .card { transition: opacity 0.25s; }
+}
