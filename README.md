@@ -23,7 +23,7 @@ Tip: Cmd + Z undoes. Keep a copy of the folder before a big change.
 | `site.js` | The words in the menu and footer |
 | `map.js` | How the map moves and how its line is drawn. The easy settings are at the top |
 | `mode.css`, `mode.js` | The dark colours, and the Light / Dark switch |
-| `model/` | The 3D model on the Unkept page. See "The 3D model" |
+| `model/` | The 3D models on the Unkept and Politics of the Birrarung pages. See "The 3D models" |
 
 ## After changing `style.css`, `site.js`, `map.js`, `mode.css` or `mode.js`
 
@@ -112,22 +112,22 @@ In `projects.html`, delete or move the project's whole block, from `<a class="ca
 
 Pressing any picture on a project page opens it full screen, with all the page's pictures in a strip you can swipe through. New pictures join it by themselves, in the order they are on the page, as long as each one is inside `<figure>` and `</figure>`. The text under it is the picture's `<figcaption>`.
 
-## The 3D model
+## The 3D models
 
-The Unkept page has a 3D model of one archive that comes apart as you scroll. "View in 3D" opens the same model full screen, to turn and zoom. On the page it is the block that starts with `<section class="model apart"`. Move that block to move the model, or delete it to remove the model. The names and short lines that appear at each step are the `<li>` lines inside it.
+Two pages have a 3D model that moves as you scroll: the archive in Unkept, and the pavilion in Politics of the Birrarung. "View in 3D" opens the same model full screen, to turn and zoom. On the page it is the block that starts with `<section class="model apart"`. Move that block to move the model, or delete it to remove the model. The names and short lines that appear at each step are the `<li>` lines inside it. `--length: 6` is how much scrolling it takes, in screens.
 
 The files are in the `model` folder:
 
-- `apart.js` is the scrolling version. At the top you can change how long the scroll takes, how springy it feels, and how far each part moves.
-- `model.js` is the full screen view. At the top you can change where the view starts.
-- `scene.js` is how the model is drawn. At the top you can change how strong the lines are.
-- `model.css` is how the page and the screen around it look.
-- `unkept-archive.bin` is the archive itself, a light copy made from the Rhino file.
-- `three.js` and `motion.js` are the free libraries that draw it and follow the scrolling. Don't edit them.
+- `unkept.js` and `pavilion.js` say what each model does: how far each part moves or turns at each step, how springy it feels, where you stand, and what the buttons in the full screen view do.
+- `unkept-archive.bin` and `pavilion.bin` are the models themselves, light copies made from the Rhino files.
+- `apart.js` is the scrolling version and `model.js` is the full screen view. Both models share them.
+- `scene.js` is how the models are drawn. At the top you can change how strong the lines are.
+- `model.css` is how the page and the screen around a model look.
+- `three.js` and `motion.js` are the free libraries that draw them and follow the scrolling. Don't edit them.
 
-The model downloads when someone gets near it. People who ask their device for less motion see a still picture, `images/unkept/model-apart.jpg`, and the list of parts.
+A model downloads when someone gets near it. People who ask their device for less motion see a still picture, `model-apart.jpg` in the project's picture folder, and the list of parts.
 
-After changing one of these files, raise the number after `?v=` beside its name in `projects/unkept.html`. For `scene.js` the number is at the top of `apart.js` and `model.js`: change it in both, then raise their numbers too.
+After changing one of these files, raise the number after `?v=` beside its name in both project pages. For `scene.js` the number is at the top of `apart.js` and `model.js`: change it in both, then raise their numbers too.
 
 ## Change colours, sizes or spacing
 

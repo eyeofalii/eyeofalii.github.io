@@ -32,8 +32,8 @@ html:has(.stage[open]) { overflow: hidden; }
 @media (prefers-reduced-motion: no-preference) { .stage[open] { animation: appear 0.3s; } }
 @media (max-width: 760px) { .stage .foot { flex-wrap: wrap; gap: 0 24px; font-size: 14px; } .stage .foot p { flex-basis: 100%; } }
 
-/* The archive that comes apart as you scroll. The section is several screens tall, and what is inside .hold stays put while you pass it. */
-.apart.tall { height: calc(var(--length) * 100vh); }
+/* The model that comes apart as you scroll. The section is several screens tall, and what is inside .hold stays put while you pass it. */
+.apart.tall { height: calc(var(--length, 6) * 100vh); }
 .apart .hold { display: grid; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr) auto; column-gap: 24px; align-items: end; }
 .apart.tall .hold { position: sticky; top: 0; height: 100vh; height: 100svh; padding: 24px 0 18px; }
 .apart .space { position: relative; grid-column: 1 / -1; min-height: 0; }
