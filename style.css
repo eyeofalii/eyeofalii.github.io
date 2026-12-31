@@ -19,25 +19,6 @@
   --gap: 24px;             /* space between columns */
   --row: 88px;             /* space between pictures on a project page */
   --fade: 0.6s;            /* how long the change between pages takes */
-
-  color-scheme: light dark;
-  --shade: 0 0 0;          /* what the squares on the map are shaded with */
-}
-
-/* DARK MODE: the same colours for people whose device or browser is set to dark.
-   Pictures marked class="drawing" (black lines on white) are inverted: white lines on the dark page.
-   Photos and renders stay as they are. */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #141414;
-    --ink: #ededed;
-    --quiet: #9b9b9b;
-    --line: #333333;
-    --shade: 255 255 255;
-  }
-  /* invert: swaps black and white. brightness: makes faint lines stronger.
-     contrast: brings black up to the colour of the page. hue-rotate and saturate: keep red red. */
-  .drawing { filter: invert(1) brightness(1.8) contrast(0.843) hue-rotate(180deg) saturate(1.25); }
 }
 
 /* The typeface. The file lives in the fonts folder. */
@@ -54,7 +35,7 @@
 body {
   margin: 0;
   min-height: 100vh;
-  padding: 18px clamp(16px, 2vw, 28px) 28px;
+  padding: 18px clamp(16px, 2vw, 28px) 64px;   /* the bottom leaves room for the Light / Dark switch */
   display: flex;
   flex-direction: column;
   background: var(--paper);
@@ -145,7 +126,7 @@ site-footer div { display: flex; flex-wrap: wrap; gap: 0 24px; margin-bottom: -1
   position: fixed;
   z-index: 3;
   inset: auto 0 0;
-  padding: 40px clamp(16px, 2vw, 28px) 18px;
+  padding: 40px clamp(16px, 2vw, 28px) 10px;
   background: linear-gradient(transparent, var(--paper) 60%);
   display: flex;
   align-items: end;
@@ -154,7 +135,7 @@ site-footer div { display: flex; flex-wrap: wrap; gap: 0 24px; margin-bottom: -1
   pointer-events: none;
 }
 [data-view="map"] .tools button { pointer-events: auto; }
-.note { max-width: 40ch; min-height: 4.2em; display: flow-root; align-content: end; }
+.note { max-width: 40ch; min-height: 4.2em; margin-bottom: 52px; display: flow-root; align-content: end; }
 
 [data-view="map"] .projects { overflow: hidden; }
 [data-view="map"] .projects site-header { position: relative; z-index: 3; }
@@ -295,7 +276,7 @@ figcaption { margin-top: 10px; color: var(--quiet); }
   max-width: none;
   max-height: none;
   margin: 0;
-  padding: 18px 0;
+  padding: 18px 0 52px;
   border: 0;
   background: var(--paper);
   color: var(--ink);
@@ -349,11 +330,11 @@ html:has(.viewer[open]) { overflow: hidden; }
   .filter button { font-size: 14px; }
   .tools .filter { gap: 0; justify-content: space-between; }
   .tools .filter button { font-size: 13px; }
-  [data-view="map"] .tools { display: block; padding-bottom: 8px; background: linear-gradient(transparent, var(--paper) 30%); }
+  [data-view="map"] .tools { display: block; padding-bottom: 46px; background: linear-gradient(transparent, var(--paper) 30%); }
   .map:has(.near) .gauge { visibility: hidden; }
   .gauge { right: 0; background: color-mix(in srgb, var(--paper) 85%, transparent); }
   .gauge i { display: none; }
-  .note { min-height: 0; }
+  .note { min-height: 0; margin-bottom: 0; }
   .views { top: 58px; left: 16px; translate: none; }
 
   .project, .gallery, .columns { display: flex; flex-direction: column; align-items: stretch; gap: 48px; }

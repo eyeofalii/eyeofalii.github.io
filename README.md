@@ -22,16 +22,17 @@ Tip: Cmd + Z undoes. Keep a copy of the folder before a big change.
 | `style.css` | Colours, text sizes and spacing. The easy settings are at the top |
 | `site.js` | The words in the menu and footer |
 | `map.js` | How the map moves and how its line is drawn. The easy settings are at the top |
+| `mode.css`, `mode.js` | The dark colours, and the Light / Dark switch |
 
-## After changing `style.css`, `site.js` or `map.js`
+## After changing `style.css`, `site.js`, `map.js`, `mode.css` or `mode.js`
 
-Phones and browsers keep a saved copy of these three files for about ten minutes. If a page is new but its saved style is old, the page can look broken. To avoid that, every page asks for them with a number:
+Phones and browsers keep a saved copy of these files for about ten minutes. If a page is new but its saved style is old, the page can look broken. To avoid that, every page asks for them with a number:
 
 ```html
 <link rel="stylesheet" href="style.css?v=3">
 ```
 
-After you change one of the three, search the whole folder for `?v=3` and replace it with `?v=4` on every page, then `?v=5` the next time, and so on.
+After you change one of them, search the whole folder for `?v=3` and replace it with `?v=4` on every page, then `?v=5` the next time, and so on.
 
 ## Change some words
 
@@ -70,7 +71,7 @@ On phones the pictures stack by themselves, one under another.
 
 1. In `projects`, make a copy of `_template.html` and name it, for example `my-project.html`.
 2. Make a folder for its pictures: `images/my-project`.
-3. Fill in the name, the sentence, the Info lines and the pictures. For linework, see "Dark mode".
+3. Fill in the name, the sentence, the Info lines and the pictures. For linework, see "Light and dark".
 4. In the copy, delete the line with `noindex` near the top, so that search engines can find the page.
 5. Put one picture for the projects page in `images/home`.
 6. In `projects.html`, copy one whole block from `<a class="card"` to `</a>`, then change its link, picture and name. Set `data-kind` to `architecture` or `creative`.
@@ -116,11 +117,11 @@ Open `style.css`. The settings at the top control the whole site. For example, c
 
 `--zoom: 1.15` is how much a project picture grows when you point at it, and `--blur: 3px` is how blurry the other projects get. Use `1` and `0px` for none.
 
-## Dark mode
+## Light and dark
 
-People whose phone, computer or browser is set to dark see the site in dark by itself. The dark colours are near the top of `style.css`, under "DARK MODE". The intro page has its own copy of them near the top of `index.html`.
+The site follows the visitor's phone, computer or browser. The Light / Dark switch in the bottom left corner is on every page, and a visitor's choice stays until they press the other one. The dark colours are in `mode.css`, and the switch is in `mode.js`.
 
-A drawing with black lines on white is turned into white lines on the dark page. This only happens to pictures marked as a drawing, and the picture file itself never changes:
+In the dark, a drawing with black lines on white is turned into white lines on the dark page. This only happens to pictures marked as a drawing, and the picture file itself never changes:
 
 ```html
 <img class="drawing" src="../images/unkept/floor-plan.jpg" ...

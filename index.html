@@ -14,8 +14,7 @@
   font-display: block;
 }
 
-:root { color-scheme: light dark; --paper: #ffffff; --ink: #141414; --quiet: #666666; }
-@media (prefers-color-scheme: dark) { :root { --paper: #141414; --ink: #ededed; --quiet: #9b9b9b; } }   /* dark mode, the same colours as in style.css */
+:root { --paper: #ffffff; --ink: #141414; --quiet: #666666; }
 * { box-sizing: border-box; }
 html, body { margin: 0; background: var(--paper); }
 body {
@@ -64,7 +63,8 @@ nav a { padding: 11px 0; }
 
 /* Phones, and any window taller than it is wide: the same drawing, 390 by 756 units. */
 @media (max-width: 760px), (max-aspect-ratio: 1/1) {
-  main { --u: min(100vw / 390, max(100svh / 756, 0.8px)); width: calc(390 * var(--u)); height: calc(756 * var(--u)); }
+  body { padding-bottom: 48px; }   /* room for the Light / Dark switch */
+  main { --u: min(100vw / 390, max((100svh - 48px) / 756, 0.8px)); width: calc(390 * var(--u)); height: calc(756 * var(--u)); }
   .words { left: calc(42 * var(--u)); top: calc(289 * var(--u)); }
   h1 { font-size: calc(66 * var(--u)); }
   .words p { margin-top: calc(28 * var(--u)); width: calc(296 * var(--u)); font-size: calc(16 * var(--u)); }
@@ -72,6 +72,8 @@ nav a { padding: 11px 0; }
   .seeing { left: calc(209 * var(--u)); top: calc(240 * var(--u)); font-size: calc(13.5 * var(--u)); }
 }
 </style>
+<link rel="stylesheet" href="mode.css?v=3">
+<script src="mode.js?v=3"></script>
 </head>
 <body>
 <main>

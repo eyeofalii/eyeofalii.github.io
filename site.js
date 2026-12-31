@@ -92,6 +92,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.body.append(viewer);
 
   const strip = viewer.querySelector('.strip');
+  const mode = document.querySelector('.mode');
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   let now = 0;
 
@@ -128,6 +129,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function open(i) {
+    viewer.append(mode);   // the Light / Dark switch stays on screen here too
     viewer.showModal();
     strip.focus();
     go(i, 'instant');
@@ -160,6 +162,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Leaving the viewer puts you back on the page at the picture you were looking at.
   function land() {
+    document.body.append(mode);
     history.scrollRestoration = 'auto';
     openers[now].focus({ preventScroll: true });
     const box = openers[now].getBoundingClientRect();
