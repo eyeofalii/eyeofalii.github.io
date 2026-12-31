@@ -1,8 +1,9 @@
 /* ------------------------------------------------------------
    THE MAP ON THE PROJECTS PAGE
    The pictures and where they sit are in projects.html.
-   The line is drawn here, by itself: it visits a project's pictures
-   in the order they are written, then goes on to the next project.
+   Each picture is cropped to a square, and shown whole when you go to it.
+   Pointing at a picture draws its project's line, which visits the
+   project's pictures in the order they are written.
    ------------------------------------------------------------ */
 
 /* Easy to change */
@@ -10,7 +11,7 @@ const ZOOM_START = 0.5;   // how close you are when the page opens (1 = full siz
 const ZOOM_MOST = 4;       // the closest you can get
 const WAVE = 0.05;         // how much the line wanders (0 = straight)
 const LOOP = 46;           // the size of the loops in the line (0 = none)
-const DRAW = 3;            // seconds the line takes to draw itself
+const DRAW = 1.4;          // seconds the line takes to draw itself
 
 /* The working parts. You should not need to change anything below this line. */
 const page = document.documentElement;
@@ -36,8 +37,14 @@ document.addEventListener('DOMContentLoaded', () => {
     trail.pins = [...trail.querySelectorAll('figure')].map(figure => {
       const img = figure.querySelector('img');
       const at = name => parseFloat(figure.style.getPropertyValue(name));
-      const w = at('--w'), h = w * img.getAttribute('height') / img.getAttribute('width');
-      const pin = { figure, img, trail, x: at('--x'), y: at('--y'), w, h, cx: at('--x') + w / 2, cy: at('--y') + h / 2 };
+      const w = at('--w'), shape = img.getAttribute('width') / img.getAttribute('height');
+      const pin = { figure, img, trail, x: at('--x'), y: at('--y'), w, h: w, cx: at('--x') + w / 2, cy: at('--y') + w / 2 };
+      // The whole picture, and how far it reaches past its square on the left and the top.
+      const focus = at('--focus'), part = Number.isNaN(focus) ? 0.5 : focus;
+      const whole = pin.whole = { w: w * Math.max(1, shape), h: w * Math.max(1, 1 / shape) };
+      whole.x = (whole.w - w) * part;
+      whole.y = (whole.h - w) * part;
+      for (const k in whole) figure.style.setProperty(`--whole-${k}`, `${whole[k]}px`);
       const more = document.createElement('a');
       more.href = link.href;
       more.textContent = 'View project';
@@ -78,34 +85,35 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     return points;
   }
-  function draw(stops, className) {
-    const points = stops.slice(1).flatMap((stop, i) => between(stops[i], stop));
-    let d = `M${points[0].map(Math.round)}`;
+  trails.forEach(trail => {
+    if (trail.pins.length < 2) return;
+    const points = [], starts = [0];
+    trail.pins.slice(1).forEach((pin, i) => {
+      points.push(...between(trail.pins[i], pin));
+      starts.push(points.length - 1);
+    });
+    let d = `M${points[0].map(Math.round)}`, long = 0;
+    const reach = points.map((p, i) => long += i ? Math.hypot(p[0] - points[i - 1][0], p[1] - points[i - 1][1]) : 0);
     for (let i = 1; i < points.length - 1; i++) {
       const [x, y] = points[i], [u, v] = points[i + 1];
       d += `Q${x.toFixed(1)},${y.toFixed(1)} ${((x + u) / 2).toFixed(1)},${((y + v) / 2).toFixed(1)}`;
     }
-    const path = document.createElementNS(svg.namespaceURI, 'path');
+    trail.pins.forEach((pin, i) => pin.along = reach[starts[i]] / long);   // where on the line each picture is, 0 to 1
+    const path = trail.line = document.createElementNS(svg.namespaceURI, 'path');
     path.setAttribute('d', d);
     path.setAttribute('pathLength', 1);
-    path.setAttribute('class', className);
+    path.setAttribute('class', 'line');
     svg.append(path);
-    return path;
-  }
-  const lines = [];
-  trails.forEach((trail, i) => {
-    if (trail.pins.length > 1) lines.push(trail.line = draw(trail.pins, 'line'));
-    const next = trails[i + 1];
-    if (next) lines.push(trail.onward = draw([trail.pins.at(-1), next.pins[0]], 'line onward'));
   });
-  if (!calm.matches && !memory.get('drawn')) {
-    lines.forEach(line => {
-      line.classList.add('drawing');
-      line.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: DRAW * 1000, easing: 'cubic-bezier(0.4, 0, 0.2, 1)' })
-        .finished.finally(() => line.classList.remove('drawing'));
-    });
+  // The line grows out of the picture you point at, in both directions.
+  function grow(trail, from) {
+    if (!trail.line || calm.matches) return;
+    trail.line.getAnimations().forEach(a => a instanceof CSSTransition || a.cancel());
+    trail.line.animate([
+      { strokeDasharray: '0 2', strokeDashoffset: -from },
+      { strokeDasharray: '1 2', strokeDashoffset: 0 },
+    ], { duration: DRAW * 1000, easing: 'cubic-bezier(0.3, 0, 0.2, 1)' });
   }
-  memory.set('drawn', true);
 
   /* ---- Where you are: now eases towards aim ---- */
   let now = { x: 0, y: 0, z: 1 }, aim = { ...now }, pace = 90, frame = 0, before = 0;
@@ -160,7 +168,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ---- Pointing at a project ---- */
-  function point(trail) {
+  function point(trail, pin) {
     if (point.at === trail) return;
     point.at = trail;
     map.classList.toggle('pointing', !!trail);
@@ -169,12 +177,16 @@ document.addEventListener('DOMContentLoaded', () => {
       t.line?.classList.toggle('on', t === trail);
     });
     if (!trail) { note.innerHTML = hint; return; }
+    grow(trail, (pin || trail.pins[0]).along || 0);
     const name = document.createElement('strong');
     name.textContent = trail.querySelector('h2').textContent;
     note.replaceChildren(name, document.createElement('br'), trail.querySelector('p').textContent);
   }
   map.addEventListener('pointerover', event => {
-    if (event.pointerType === 'mouse' && !held.size && !near) point(event.target.closest('.trail'));
+    if (event.pointerType === 'mouse' && !held.size && !near) {
+      const figure = event.target.closest('figure');
+      point(event.target.closest('.trail'), pins.find(p => p.figure === figure));
+    }
   });
   map.addEventListener('pointerleave', () => near || point(null));
 
@@ -186,9 +198,9 @@ document.addEventListener('DOMContentLoaded', () => {
     near = pin;
     pin.figure.classList.add('near');
     pin.figure.querySelector('a').tabIndex = 0;
-    point(pin.trail);
-    const { w, h } = size(), z = limit(Math.min((w - 48) / pin.w, (h - 270) / pin.h, 1000 / pin.w), fitted, ZOOM_MOST);
-    go({ z, x: w / 2 - pin.cx * z, y: h / 2 - 12 - pin.cy * z }, 190);
+    point(pin.trail, pin);
+    const { w, h } = size(), all = pin.whole, z = limit(Math.min((w - 48) / all.w, (h - 270) / all.h, 1000 / all.w), fitted, ZOOM_MOST);
+    go({ z, x: w / 2 - (pin.x - all.x + all.w / 2) * z, y: h / 2 - 12 - (pin.y - all.y + all.h / 2) * z }, 190);
     const large = pin.img.getAttribute('src').replace('images/map/', 'images/');
     if (large !== pin.img.getAttribute('src')) {             // swaps in the sharp picture once it has arrived
       const sharp = new Image();
@@ -305,7 +317,6 @@ document.addEventListener('DOMContentLoaded', () => {
       const fits = t => t && (kind === 'all' || t.dataset.kind === kind);
       trail.classList.toggle('off', !fits(trail));
       trail.line?.classList.toggle('off', !fits(trail));
-      trail.onward?.classList.toggle('off', kind !== 'all');
     });
     shown = pins.filter(pin => !pin.trail.classList.contains('off'));
     if (page.dataset.view === 'map') { const all = fit(shown); whole = all.z; fitted = Math.min(fitted, whole);
