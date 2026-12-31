@@ -72,7 +72,9 @@ On phones the pictures stack by themselves, one under another.
 1. In `projects`, make a copy of `_template.html` and name it, for example `my-project.html`.
 2. Make a folder for its pictures: `images/my-project`.
 3. Fill in the name, the sentence, the Info lines and the pictures. For linework, see "Light and dark".
-4. In the copy, delete the line with `noindex` near the top, so that search engines can find the page.
+4. In the copy, delete the line with `noindex` near the top, so that search engines can find the page. Then replace every `my-project` in the lines below it with your file name, and copy your project name and sentence into `og:title` and `og:description`.
+   - Save one 1200 by 630 picture in `images/share` with that name. It shows when someone shares the link.
+   - Add the page to `sitemap.xml` by copying one `<url>` line.
 5. Put one picture for the projects page in `images/home`.
 6. In `projects.html`, copy one whole block from `<a class="card"` to `</a>`, then change its link, picture and name. Set `data-kind` to `architecture` or `creative`.
 7. To put it on the map too, copy one whole `<section class="trail"` block and change it the same way. See "Change the map".
