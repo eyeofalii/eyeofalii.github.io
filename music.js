@@ -64,7 +64,7 @@
     const rows = signs[name];
     const wide = Math.max(...rows.map(row => row.length));
     const dots = rows.flatMap((row, y) => [...row].map((dot, x) => dot === 'x' ? `<circle cx="${x * 4 + 2}" cy="${y * 4 + 2}" r="1.6"/>` : ''));
-    return `<svg width="${wide * 4}" height="${rows.length * 4}" aria-hidden="true">${dots.join('')}</svg>`;
+    return `<svg viewBox="0 0 ${wide * 4} ${rows.length * 4}" style="width: ${wide * 4}px; height: ${rows.length * 4}px" aria-hidden="true">${dots.join('')}</svg>`;
   };
   const clock = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 

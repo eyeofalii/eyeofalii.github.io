@@ -39,7 +39,7 @@
   cursor: pointer;
 }
 .music :focus-visible { outline: 1px solid var(--lit); outline-offset: -4px; }
-.music svg { display: block; fill: currentColor; }
+.music button svg, .music label svg { position: static; display: block; flex: none; width: auto; height: auto; overflow: visible; fill: currentColor; }   /* the intro page has its own rules for drawings */
 .music .case canvas, .music .knob canvas { position: static; display: block; cursor: inherit; }
 
 /* The round button */
