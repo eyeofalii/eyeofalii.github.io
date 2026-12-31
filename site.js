@@ -28,6 +28,14 @@ const footer = `
    You should not need to change anything below this line.
    ------------------------------------------------------------ */
 
+// Shows a page only once its content has been read, so the change from the
+// page before it is smooth.
+const wait = document.createElement('link');
+wait.rel = 'expect';
+wait.setAttribute('blocking', 'render');
+wait.href = '#content';
+document.head.append(wait);
+
 // Puts the menu and footer into <site-header> and <site-footer>.
 customElements.define('site-header', class extends HTMLElement {
   connectedCallback() { this.innerHTML = header; }
@@ -66,4 +74,50 @@ document.addEventListener('DOMContentLoaded', () => {
       cards.forEach(card => card.classList.toggle('off', !matches(card)));
     });
   });
+});
+
+// The change between pages. When you go from the homepage to a project, or back,
+// the project's picture is given the name "photo" on both pages, and the browser
+// moves it from one place to the other. Browsers that can't do this just switch.
+const nameOf = address => (address.match(/projects\/([^/]+)\.html/) || [])[1];
+const here = nameOf(location.pathname);
+let last = '';   // the project most recently clicked
+
+document.addEventListener('click', event => {
+  const link = event.target.closest('a');
+  if (link) last = nameOf(link.href) || '';
+});
+
+function clearPhoto() {
+  document.querySelectorAll('img').forEach(img => img.style.viewTransitionName = '');
+}
+
+function markPhoto(project) {
+  const photo = here
+    ? document.querySelector('.gallery img')
+    : [...document.querySelectorAll('.card:not(.off)')].find(card => nameOf(card.href) === project)?.querySelector('img');
+  if (!photo) return;
+  const box = photo.getBoundingClientRect();
+  if (box.bottom > 0 && box.top < innerHeight) photo.style.viewTransitionName = 'photo';
+}
+
+// Leaving a page.
+addEventListener('pageswap', event => {
+  clearPhoto();
+  if (!event.viewTransition) return;
+  const next = nameOf(event.activation?.entry?.url || '') || last;
+  try { sessionStorage.setItem('from', here || 'home'); } catch {}
+  if (!here || !next) markPhoto(next);
+});
+
+// Arriving at a page.
+addEventListener('pagereveal', async event => {
+  clearPhoto();
+  if (!event.viewTransition) return;
+  let from = '';
+  try { from = sessionStorage.getItem('from') || ''; } catch {}
+  if (here ? from !== 'home' : !from || from === 'home') return;
+  markPhoto(from);
+  await event.viewTransition.finished;
+  clearPhoto();
 });

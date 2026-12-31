@@ -14,6 +14,7 @@
   --thumb: 58%;            /* size of the homepage pictures */
   --gap: 24px;             /* space between columns */
   --row: 88px;             /* space between pictures on a project page */
+  --fade: 0.35s;           /* how long the change between pages takes */
 }
 
 /* The typeface. The file lives in the fonts folder. */
@@ -178,6 +179,19 @@ figcaption { margin-top: 10px; color: var(--quiet); }
   .intro { position: static; }
 }
 
+/* ---------- Movement ----------
+   Pages fade into each other, and a homepage picture grows into its project.
+   People who ask their device for less motion get none of this. */
 @media (prefers-reduced-motion: no-preference) {
   .card { transition: opacity 0.25s; }
+
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root),
+  ::view-transition-new(root) { animation-duration: var(--fade); }
+  ::view-transition-group(photo) {
+    animation-duration: calc(var(--fade) * 1.4);
+    animation-timing-function: cubic-bezier(0.3, 0, 0.1, 1);
+  }
+  ::view-transition-old(photo),
+  ::view-transition-new(photo) { height: 100%; object-fit: cover; animation-duration: calc(var(--fade) * 1.4); }
 }

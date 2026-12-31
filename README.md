@@ -74,6 +74,8 @@ In `index.html`, delete or move the project's whole block, from `<a class="card"
 
 Open `style.css`. The settings at the top control the whole site. For example, change `--paper: #ffffff` for another background, or `--thumb: 58%` for bigger or smaller homepage pictures.
 
+`--fade: 0.35s` is how long the change between pages takes. Use a bigger number for slower, or `0s` for none.
+
 ## If something breaks
 
 It is almost always a missing `>`, `"` or closing tag such as `</p>`. Undo until it works again, then make the change in smaller steps.
