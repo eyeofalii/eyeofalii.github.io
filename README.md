@@ -23,6 +23,7 @@ Tip: Cmd + Z undoes. Keep a copy of the folder before a big change.
 | `site.js` | The words in the menu and footer |
 | `map.js` | How the map moves and how its line is drawn. The easy settings are at the top |
 | `mode.css`, `mode.js` | The dark colours, and the Light / Dark switch |
+| `model/` | The 3D model on the Unkept page. See "The 3D model" |
 
 ## After changing `style.css`, `site.js`, `map.js`, `mode.css` or `mode.js`
 
@@ -110,6 +111,19 @@ In `projects.html`, delete or move the project's whole block, from `<a class="ca
 ## The full screen viewer
 
 Pressing any picture on a project page opens it full screen, with all the page's pictures in a strip you can swipe through. New pictures join it by themselves, in the order they are on the page, as long as each one is inside `<figure>` and `</figure>`. The text under it is the picture's `<figcaption>`.
+
+## The 3D model
+
+The Unkept page has a 3D model of one archive. It opens full screen and downloads only when someone presses "View in 3D". On the page it is the block that starts with `<div class="model"`. Move that block to move the model, or delete it to remove the model.
+
+The files are in the `model` folder:
+
+- `unkept-archive.bin` is the archive itself, a light copy made from the Rhino file.
+- `model.js` is how it opens and moves. At the top you can change where the view starts and how strong the lines are.
+- `model.css` is how the screen around it looks.
+- `three.js` is the free library that draws it. Don't edit it.
+
+After changing `model.js` or `model.css`, raise the `?v=1` number beside its name in `projects/unkept.html`.
 
 ## Change colours, sizes or spacing
 

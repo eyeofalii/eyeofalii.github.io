@@ -22,6 +22,8 @@
   <link rel="stylesheet" href="../mode.css?v=5">
   <script src="../mode.js?v=5"></script>
   <script src="../site.js?v=5"></script>
+  <link rel="stylesheet" href="../model/model.css?v=1">
+  <script type="module" src="../model/model.js?v=1"></script>
 </head>
 <body>
 
@@ -96,6 +98,14 @@
       <img src="../images/unkept/deposit.jpg" width="1545" height="968" alt="Interior of the archive with shelves of boxes and mannequins" loading="lazy">
       <figcaption>Deposit</figcaption>
     </figure>
+
+    <!-- The 3D model. It opens full screen, and downloads only when pressed. -->
+    <div class="model" id="model" style="--start: 2; --span: 8" data-model="../model/unkept-archive.bin" data-name="Deposit archive">
+      <button>
+        <img class="drawing" src="../images/unkept/model-3d.jpg" width="1600" height="1000" alt="White 3D model of the deposit archive drawn in thin black lines" loading="lazy">
+        <span class="go">View in 3D</span>
+      </button>
+    </div>
 
     <figure style="--start: 1; --span: 3">
       <img class="drawing" src="../images/unkept/oblique-canvas.jpg" width="1000" height="1350" alt="Oblique plan of the canvas archive" loading="lazy">
