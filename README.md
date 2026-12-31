@@ -139,6 +139,10 @@ A picture can also have its own night version, a second file that is shown in th
 
 Both files need the same shape. For the map, put a small copy in `images/map` with the same name.
 
+## The website address
+
+The site lives at eyeofali.com. The file called `CNAME` tells GitHub that, so don't delete it. The full address is also written near the top of every page, in `sitemap.xml` and in `robots.txt`, for search engines and link previews. If the address ever changes, search the whole folder for `https://eyeofali.com` and replace it everywhere.
+
 ## The contact form
 
 The form is in `contact.html`. Messages reach your inbox through [Web3Forms](https://web3forms.com), because GitHub can only show pages, not receive messages. To send them to another inbox, get a new access key there and replace the one after `name="access_key"`.
