@@ -76,6 +76,8 @@ Open `style.css`. The settings at the top control the whole site. For example, c
 
 `--fade: 0.6s` is how long the change between pages takes. Use a bigger number for slower, or `0s` for none.
 
+`--zoom: 1.15` is how much a homepage picture grows when you point at it, and `--blur: 3px` is how blurry the other projects get. Use `1` and `0px` for none.
+
 ## If something breaks
 
 It is almost always a missing `>`, `"` or closing tag such as `</p>`. Undo until it works again, then make the change in smaller steps.

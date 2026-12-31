@@ -12,6 +12,8 @@
   --lead: clamp(22px, 2.2vw, 30px);   /* large text on About and Contact */
 
   --thumb: 58%;            /* size of the homepage pictures */
+  --zoom: 1.15;            /* how much a homepage picture grows under the mouse (1 = not at all) */
+  --blur: 3px;             /* how blurry the other projects get (0px = not at all) */
   --gap: 24px;             /* space between columns */
   --row: 88px;             /* space between pictures on a project page */
   --fade: 0.6s;            /* how long the change between pages takes */
@@ -77,7 +79,7 @@ site-footer div { display: flex; flex-wrap: wrap; gap: 0 24px; margin-bottom: -1
 }
 
 .card { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
-.card span { position: relative; display: block; width: calc(var(--thumb) * var(--shape, 1)); }
+.card span { position: relative; display: block; width: calc(var(--thumb) * var(--shape, 1)); transform-origin: bottom; }
 .card span::before {               /* the number beside each picture */
   content: attr(data-number);
   position: absolute;
@@ -87,9 +89,16 @@ site-footer div { display: flex; flex-wrap: wrap; gap: 0 24px; margin-bottom: -1
 }
 .card.off { visibility: hidden; }
 
-/* Pointing at one project fades the others. */
-.wall:has(.card:hover) .card:not(:hover),
-.wall:has(.card:focus-visible) .card:not(:focus-visible) { opacity: 0.35; }
+/* Pointing at one project brings it forward and blurs the others.
+   Moving through the page with the Tab key does the same.
+   Phones and tablets have no mouse, so there everything stays sharp. */
+@media (hover: hover) {
+  .wall:has(.card:hover) .card:not(:hover) { filter: blur(var(--blur)); opacity: 0.6; }
+  .card:hover { z-index: 1; }
+  .card:hover span { scale: var(--zoom); }
+}
+.wall:not(:has(.card:hover)):has(.card:focus-visible) .card:not(:focus-visible) { filter: blur(var(--blur)); opacity: 0.6; }
+.wall:not(:has(.card:hover)) .card:focus-visible span { scale: var(--zoom); }
 
 .filter { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 88px; }
 .filter button {
@@ -182,8 +191,12 @@ figcaption { margin-top: 10px; color: var(--quiet); }
 /* ---------- Movement ----------
    Pages fade into each other, and a homepage picture grows into its project.
    People who ask their device for less motion get none of this. */
+@media (prefers-reduced-motion: reduce) {
+  :root { --zoom: 1; }
+}
 @media (prefers-reduced-motion: no-preference) {
-  .card { transition: opacity 0.25s; }
+  .card { transition: filter 0.4s, opacity 0.4s; }
+  .card span { transition: scale 0.5s cubic-bezier(0.2, 0, 0.1, 1); }
 
   @view-transition { navigation: auto; }
   ::view-transition-old(root),
