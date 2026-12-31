@@ -1,0 +1,116 @@
+/* ------------------------------------------------------------
+   THE MUSIC PLAYER
+   The round button in the bottom right corner, and the small
+   player that opens above it. The tracks are in music.js.
+   ------------------------------------------------------------ */
+.music {
+  --case: #000000;         /* the player itself: black in light and in dark */
+  --lit: #ffffff;          /* dots that are on, and the words */
+  --soft: #a6a6a6;         /* the small words */
+  --red: #e0202b;          /* the one red dot: where you are in the track */
+  position: fixed;
+  z-index: 6;
+  right: clamp(12px, 2vw, 28px);
+  bottom: 10px;
+  color: var(--lit);
+  font: 13px/1.4 "Instrument Sans", Helvetica, Arial, sans-serif;
+  pointer-events: none;
+}
+.music > * { pointer-events: auto; }
+
+/* The dotted typeface. The file lives in the fonts folder. */
+@font-face {
+  font-family: "Doto";
+  src: url("fonts/doto.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+.music button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.music :focus-visible { outline: 1px solid var(--lit); outline-offset: -4px; }
+.music button svg, .music label svg { position: static; display: block; flex: none; width: auto; height: auto; overflow: visible; fill: currentColor; }   /* the intro page has its own rules for drawings */
+.music .case canvas, .music .knob canvas { position: static; display: block; cursor: inherit; }
+
+/* The round button */
+.music .knob { position: relative; margin-left: auto; background: var(--case); }
+.music .knob:focus-visible { outline: 1px solid var(--ink, #141414); outline-offset: 3px; }
+.music .knob > * { grid-area: 1 / 1; }
+.music .knob svg, .music.open .knob canvas { visibility: hidden; }
+.music.open .knob svg { visibility: visible; }
+[data-mode="dark"] .music .knob, [data-mode="dark"] .music .case { box-shadow: 0 0 0 1px #333333; }
+
+/* The player */
+.music .case {
+  position: absolute;
+  right: 0;
+  bottom: 54px;
+  width: 296px;
+  padding: 16px 16px 8px;
+  border-radius: 28px;
+  background: var(--case);
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 0 14px;
+  align-items: center;
+  transform-origin: bottom right;
+}
+.music:not(.open) .case { visibility: hidden; opacity: 0; }
+
+.music .name { font: 800 18px/1.15 "Doto", ui-monospace, monospace; font-variation-settings: "ROND" 100; }
+.music .by { margin-top: 8px; color: var(--soft); }
+.music .by a { color: inherit; text-decoration: none; }
+.music .by a:hover { color: var(--lit); text-decoration: underline; text-underline-offset: 3px; }
+
+/* The two rows of dots you can drag: where you are in the track, and how loud it is. */
+.music input {
+  --dot: 6px;
+  --thumb: var(--lit);
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  width: calc(var(--dot) * var(--count));
+  height: 36px;
+  margin: 0;
+  border-radius: 0;
+  cursor: pointer;
+  touch-action: none;
+  background:
+    linear-gradient(var(--case), var(--case)) calc(var(--dot) * var(--now)) 0 / var(--dot) 100% no-repeat,
+    linear-gradient(rgb(0 0 0 / 0.68), rgb(0 0 0 / 0.68)) calc(var(--dot) * var(--now)) 0 / 100% 100% no-repeat,
+    radial-gradient(circle, var(--lit) 1.6px, transparent 2.1px) 0 50% / var(--dot) var(--dot) repeat-x,
+    var(--case);
+}
+.music input::-webkit-slider-runnable-track { height: 36px; background: none; }
+.music input::-webkit-slider-thumb { -webkit-appearance: none; width: var(--dot); height: 36px; border: 0; border-radius: 0; background: radial-gradient(circle, var(--thumb) 2.6px, transparent 3.1px); }
+.music input::-moz-range-track { background: none; }
+.music input::-moz-range-thumb { width: var(--dot); height: 36px; border: 0; border-radius: 0; background: radial-gradient(circle, var(--thumb) 2.6px, transparent 3.1px); }
+.music .where { --thumb: var(--red); grid-column: 1 / -1; margin-top: 6px; }
+
+.music .time { grid-column: 1 / -1; margin-top: -8px; display: flex; justify-content: space-between; color: var(--soft); font: 700 14px/1.2 "Doto", ui-monospace, monospace; font-variation-settings: "ROND" 100; }
+
+.music .keys { grid-column: 1 / -1; margin: 4px -10px 0; display: flex; align-items: center; }
+.music .keys .play { background: var(--lit); color: var(--case); }
+.music .keys .play:focus-visible { outline-offset: 3px; }
+.music .loud { margin-left: auto; padding-right: 10px; display: flex; align-items: center; gap: 8px; }
+.music .loud input { --dot: 7px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .music .case { transition: opacity 0.25s, scale 0.35s cubic-bezier(0.2, 0, 0.1, 1), visibility 0.25s; }
+  .music:not(.open) .case { scale: 0.92; }
+}
+@media (max-width: 760px) { .music { bottom: 4px; } .music .case { bottom: 50px; } }
+@media print { .music { display: none; } }
+
+/* Room for the button beside the words that share its corner. */
+@media (min-width: 761px) { [data-view="map"] .tools { padding-right: calc(clamp(12px, 2vw, 28px) + 68px); } }

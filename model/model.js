@@ -24,8 +24,8 @@ async function open(button) {
       <nav><button data-do="start" disabled>Reset</button></nav></div>`;
   stage.querySelector('span').textContent = box.dataset.name || '';
   document.body.append(stage);
-  const mode = document.querySelector('.mode');
-  if (mode) stage.append(mode);          // the Light / Dark switch stays on screen here too
+  const corners = document.querySelectorAll('.mode, .music');
+  stage.append(...corners);              // the Light / Dark switch and the music stay on screen here too
   stage.showModal();
   history.pushState({ model: true }, '');   // so the Back button closes the model
 
@@ -41,7 +41,7 @@ async function open(button) {
   stage.addEventListener('close', () => {
     closed = true;
     if (history.state?.model) history.back();
-    if (mode) document.body.append(mode);
+    document.body.append(...corners);
     model?.end();
     stage.remove();
     button.focus({ preventScroll: true });
