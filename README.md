@@ -23,6 +23,16 @@ Tip: Cmd + Z undoes. Keep a copy of the folder before a big change.
 | `site.js` | The words in the menu and footer |
 | `map.js` | How the map moves and how its line is drawn. The easy settings are at the top |
 
+## After changing `style.css`, `site.js` or `map.js`
+
+Phones and browsers keep a saved copy of these three files for about ten minutes. If a page is new but its saved style is old, the page can look broken. To avoid that, every page asks for them with a number:
+
+```html
+<link rel="stylesheet" href="style.css?v=2">
+```
+
+After you change one of the three, search the whole folder for `?v=2` and replace it with `?v=3` on every page, then `?v=4` the next time, and so on.
+
 ## Change some words
 
 Open the page and edit the text between the tags. In `<p>Some text</p>`, change only `Some text`.
