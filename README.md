@@ -79,7 +79,7 @@ The projects page can be looked at as a map or as a grid. On the map, every pict
 
 - `--x` is how far the picture is from the left, `--y` how far from the top, and `--w` how big its square is. Change them and the line follows.
 - Every picture is cropped to a square from its middle, and shown whole when someone goes up close. To crop from another part, add `; --focus: 0` (the left or top end) up to `; --focus: 1` (the right or bottom end).
-- The line only shows when someone points at a picture.
+- The line and the project's name only show when someone points at a picture. The size of the names is `--name` at the top of `style.css`.
 - The line visits a project's pictures in the order they are written. Move a `<figure>` up or down to change its route.
 - Map pictures are small copies, 440 pixels on the short side, so the map stays quick. Keep the same folder and file name as the large one in `images`: the large one is shown when someone goes up close.
 - `width` and `height` are needed here, because the crop is worked out from them.

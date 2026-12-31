@@ -26,7 +26,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const world = map.querySelector('.world');
   const trails = [...world.querySelectorAll('.trail')];
   const note = document.querySelector('.note');
-  const hint = note.innerHTML;
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const limit = (n, low, high) => Math.max(low, Math.min(high, n));
 
@@ -176,7 +175,7 @@ document.addEventListener('DOMContentLoaded', () => {
       t.classList.toggle('on', t === trail);
       t.line?.classList.toggle('on', t === trail);
     });
-    if (!trail) { note.innerHTML = hint; return; }
+    if (!trail) { note.replaceChildren(); return; }
     grow(trail, (pin || trail.pins[0]).along || 0);
     const name = document.createElement('strong');
     name.textContent = trail.querySelector('h2').textContent;
