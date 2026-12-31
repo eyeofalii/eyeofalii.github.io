@@ -29,10 +29,10 @@ Tip: Cmd + Z undoes. Keep a copy of the folder before a big change.
 Phones and browsers keep a saved copy of these files for about ten minutes. If a page is new but its saved style is old, the page can look broken. To avoid that, every page asks for them with a number:
 
 ```html
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 ```
 
-After you change one of them, search the whole folder for `?v=4` and replace it with `?v=5` on every page, then `?v=6` the next time, and so on.
+After you change one of them, search the whole folder for `?v=5` and replace it with `?v=6` on every page, then `?v=7` the next time, and so on.
 
 ## Change some words
 
@@ -138,6 +138,10 @@ A picture can also have its own night version, a second file that is shown in th
 ```
 
 Both files need the same shape. For the map, put a small copy in `images/map` with the same name.
+
+## The contact form
+
+The form is in `contact.html`. Messages reach your inbox through [Web3Forms](https://web3forms.com), because GitHub can only show pages, not receive messages. To send them to another inbox, get a new access key there and replace the one after `name="access_key"`.
 
 ## If something breaks
 

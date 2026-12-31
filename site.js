@@ -17,7 +17,7 @@ const header = `
 const footer = `
   <p>Architecture and creative work by Achmad Ali Reza, a Bachelor of Design (Architecture) student at the University of Melbourne.</p>
   <div>
-    <a href="mailto:ali.alirezax@gmail.com">ali.alirezax@gmail.com</a>
+    <a href="${root}contact.html">Write to me</a>
     <a href="https://www.instagram.com/reza._alii/" target="_blank" rel="noopener">@reza._alii</a>
     <a href="https://www.instagram.com/eyeofalii/" target="_blank" rel="noopener">@eyeofalii</a>
   </div>`;

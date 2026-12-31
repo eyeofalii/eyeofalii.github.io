@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Contact Achmad Ali Reza</title>
-  <meta name="description" content="Email, LinkedIn and Instagram for Achmad Ali Reza.">
+  <meta name="description" content="Send Achmad Ali Reza a message, or connect on LinkedIn and Instagram.">
   <link rel="canonical" href="https://eyeofalii.github.io/contact.html">
   <!-- The card people see when the link is shared -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Achmad Ali Reza">
   <meta property="og:title" content="Contact Achmad Ali Reza">
-  <meta property="og:description" content="Email, LinkedIn and Instagram for Achmad Ali Reza.">
+  <meta property="og:description" content="Send Achmad Ali Reza a message, or connect on LinkedIn and Instagram.">
   <meta property="og:url" content="https://eyeofalii.github.io/contact.html">
   <meta property="og:image" content="https://eyeofalii.github.io/images/share/home.jpg">
   <meta property="og:image:width" content="1200">
@@ -18,10 +18,10 @@
   <meta property="og:image:alt" content="Unkept, a library on the Birrarung by Achmad Ali Reza">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="images/favicon.svg">
-  <link rel="stylesheet" href="style.css?v=4">
-  <link rel="stylesheet" href="mode.css?v=4">
-  <script src="mode.js?v=4"></script>
-  <script src="site.js?v=4"></script>
+  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="mode.css?v=5">
+  <script src="mode.js?v=5"></script>
+  <script src="site.js?v=5"></script>
 </head>
 <body>
 
@@ -31,14 +31,47 @@
 
   <h1>Contact</h1>
 
+  <!-- The form. Messages reach your inbox through Web3Forms (https://web3forms.com).
+       access_key says whose inbox. It is made to be public, and does not show your address. -->
+  <form class="write" action="https://api.web3forms.com/submit" method="post">
+    <input type="hidden" name="access_key" value="YOUR-ACCESS-KEY">
+    <input type="hidden" name="subject" value="A message from your portfolio website">
+    <input type="checkbox" name="botcheck" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <label>Name <input name="name" autocomplete="name" required></label>
+    <label>Email <input name="email" type="email" autocomplete="email" required></label>
+    <label>Message <textarea name="message" rows="6" required></textarea></label>
+    <button>Send message</button>
+    <p role="status"></p>
+  </form>
+
   <dl class="contact">
-    <div><dt>Email</dt><dd><a href="mailto:ali.alirezax@gmail.com">ali.alirezax@gmail.com</a></dd></div>
     <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/achmadalir/" target="_blank" rel="noopener">linkedin.com/in/achmadalir</a></dd></div>
     <div><dt>Instagram, personal</dt><dd><a href="https://www.instagram.com/reza._alii/" target="_blank" rel="noopener">@reza._alii</a></dd></div>
     <div><dt>Instagram, creative</dt><dd><a href="https://www.instagram.com/eyeofalii/" target="_blank" rel="noopener">@eyeofalii</a></dd></div>
   </dl>
 
 </main>
+
+<script>
+// Sends the form without leaving the page, and says how it went.
+document.querySelector('.write').addEventListener('submit', async event => {
+  event.preventDefault();
+  const form = event.target, button = form.querySelector('button'), status = form.querySelector('[role="status"]');
+  if (form.access_key.value === 'YOUR-ACCESS-KEY') { status.textContent = 'The form is not connected yet, so nothing was sent.'; return; }
+  button.disabled = true;
+  status.textContent = 'Sending…';
+  try {
+    const answer = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
+    const result = await answer.json();
+    if (!answer.ok || !result.success) throw result;
+    form.reset();
+    status.textContent = 'Thank you. Your message has been sent.';
+  } catch {
+    status.textContent = 'Your message was not sent. Please try again in a minute, or write to me on LinkedIn.';
+  }
+  button.disabled = false;
+});
+</script>
 
 <!-- Visitor counter: https://eyeofalii.goatcounter.com -->
 <script data-goatcounter="https://eyeofalii.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
