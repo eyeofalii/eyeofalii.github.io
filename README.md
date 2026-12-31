@@ -14,10 +14,11 @@ Tip: Cmd + Z undoes. Keep a copy of the folder before a big change.
 
 | File | What it holds |
 | --- | --- |
-| `index.html` | The homepage |
+| `index.html` | The intro page with the drawing |
+| `projects.html` | All your projects |
 | `about.html`, `contact.html` | About and Contact |
 | `projects/` | One file for each project |
-| `images/` | One folder of pictures for each project, plus `home` for the homepage pictures |
+| `images/` | One folder of pictures for each project, plus `home` for the pictures on the projects page |
 | `style.css` | Colours, text sizes and spacing. The easy settings are at the top |
 | `site.js` | The words in the menu and footer |
 
@@ -60,15 +61,19 @@ On phones the pictures stack by themselves, one under another.
 2. Make a folder for its pictures: `images/my-project`.
 3. Fill in the name, the sentence, the Info lines and the pictures.
 4. In the copy, delete the line with `noindex` near the top, so that search engines can find the page.
-5. Put one picture for the homepage in `images/home`.
-6. In `index.html`, copy one whole block from `<a class="card"` to `</a>`, then change its link, picture and name. Set `data-kind` to `architecture` or `creative`.
+5. Put one picture for the projects page in `images/home`.
+6. In `projects.html`, copy one whole block from `<a class="card"` to `</a>`, then change its link, picture and name. Set `data-kind` to `architecture` or `creative`.
 7. In the project that comes before it, change the `Next:` link near the bottom.
 
-The numbers on the homepage and the counts in the filter update by themselves.
+The numbers on the projects page and the counts in the filter update by themselves.
+
+## Change the intro page
+
+Everything on it is in `index.html`. The words are near the middle, inside `<div class="words">`. Under "Easy to change" you can set how long the line takes to draw, the time between blinks, and which projects the eye looks at. For a new project, add a line there and put a square picture, 480 by 480 pixels, in `images/eye`. Its name has to match the project's file name.
 
 ## Remove or reorder projects
 
-In `index.html`, delete or move the project's whole block, from `<a class="card"` to `</a>`. Then fix the `Next:` links.
+In `projects.html`, delete or move the project's whole block, from `<a class="card"` to `</a>`. Then fix the `Next:` links.
 
 ## The full screen viewer
 
@@ -76,11 +81,11 @@ Pressing any picture on a project page opens it full screen, with all the page's
 
 ## Change colours, sizes or spacing
 
-Open `style.css`. The settings at the top control the whole site. For example, change `--paper: #ffffff` for another background, or `--thumb: 58%` for bigger or smaller homepage pictures.
+Open `style.css`. The settings at the top control the whole site. For example, change `--paper: #ffffff` for another background, or `--thumb: 58%` for bigger or smaller project pictures.
 
 `--fade: 0.6s` is how long the change between pages takes. Use a bigger number for slower, or `0s` for none.
 
-`--zoom: 1.15` is how much a homepage picture grows when you point at it, and `--blur: 3px` is how blurry the other projects get. Use `1` and `0px` for none.
+`--zoom: 1.15` is how much a project picture grows when you point at it, and `--blur: 3px` is how blurry the other projects get. Use `1` and `0px` for none.
 
 ## If something breaks
 

@@ -9,7 +9,7 @@ const root = new URL('.', document.currentScript.src).href;
 const header = `
   <a href="${root}index.html">Achmad Ali Reza</a>
   <nav>
-    <a href="${root}index.html">Projects</a>
+    <a href="${root}projects.html">Projects</a>
     <a href="${root}about.html">About</a>
     <a href="${root}contact.html">Contact</a>
   </nav>`;
@@ -48,7 +48,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const cards = [...document.querySelectorAll('.card')];
   const buttons = [...document.querySelectorAll('.filter button')];
 
-  // Numbers the homepage projects 01, 02, 03... in the order they are written,
+  // Numbers the projects page projects 01, 02, 03... in the order they are written,
   // and gives tall and wide pictures the same visual weight.
   const two = n => String(n).padStart(2, '0');
   cards.forEach((card, i) => {
@@ -169,7 +169,7 @@ document.addEventListener('DOMContentLoaded', () => {
   addEventListener('popstate', () => viewer.open ? viewer.close() : land());
 });
 
-// The change between pages. When you go from the homepage to a project, or back,
+// The change between pages. When you go from the projects page to a project, or back,
 // the project's picture is given the name "photo" on both pages, and the browser
 // moves it from one place to the other. Browsers that can't do this just switch.
 const nameOf = address => (address.match(/projects\/([^/]+)\.html/) || [])[1];

@@ -1,67 +1,328 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Achmad Ali Reza</title>
-  <meta name="description" content="Architecture and creative work by Achmad Ali Reza, a Bachelor of Design (Architecture) student at the University of Melbourne.">
-  <link rel="icon" href="images/favicon.svg">
-  <link rel="stylesheet" href="style.css">
-  <script src="site.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Achmad Ali Reza</title>
+<meta name="description" content="Architecture and creative work by Achmad Ali Reza, a Bachelor of Design (Architecture) student at the University of Melbourne.">
+<link rel="icon" href="images/favicon.svg">
+<style>
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("fonts/instrument-sans.woff2") format("woff2");
+  font-weight: 400 600;
+  font-display: block;
+}
+
+:root { color-scheme: light; --paper: #ffffff; --ink: #141414; --quiet: #666666; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--paper); }
+body {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  overflow-x: clip;
+  color: var(--ink);
+  font-family: "Instrument Sans", Helvetica, Arial, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 1px solid var(--ink); outline-offset: 6px; }
+
+/* The page is one drawing, 1440 by 900 units. --u is the size of one unit,
+   so the words and the line always stay together. */
+main { --u: min(100vw / 1440, max(100svh / 900, 0.6px)); position: relative; width: calc(1440 * var(--u)); height: calc(900 * var(--u)); }
+svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.line { fill: none; stroke: var(--ink); stroke-linecap: round; stroke-linejoin: round; }
+#eye { pointer-events: all; cursor: pointer; }
+#eye:focus-visible { outline-offset: 0; }
+
+.words { position: absolute; left: calc(842 * var(--u)); top: calc(328 * var(--u)); }
+h1 { margin: 0; font-size: calc(106 * var(--u)); line-height: 1; font-weight: 600; letter-spacing: -0.035em; white-space: nowrap; }
+.words p { margin: calc(44 * var(--u)) 0 0; width: calc(440 * var(--u)); font-size: max(15px, calc(21 * var(--u))); line-height: 1.45; text-wrap: pretty; }
+.words p + p { margin-top: 0.7em; }
+nav { display: flex; gap: 0 24px; margin-top: calc(18 * var(--u)); font-size: max(15px, calc(21 * var(--u))); }
+nav a { padding: 11px 0; }
+.seeing { position: absolute; left: calc(400 * var(--u)); top: calc(520 * var(--u)); translate: -50% 0; margin: 0; padding: 10px 0; font-size: max(13px, calc(16 * var(--u))); color: var(--quiet); white-space: nowrap; transition: opacity 0.6s; }
+.seeing.waiting { opacity: 0; }
+.seeing a { color: var(--ink); padding: 10px 0; }
+
+/* The fade into the next page, as slow as on the rest of the site (--fade in style.css). */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.6s; }
+}
+
+/* The steam from the coffee. */
+@media (prefers-reduced-motion: no-preference) {
+  .steam { animation: steam 3.2s ease-in-out infinite alternate; }
+  .steam + .steam { animation-delay: -1.7s; }
+  @keyframes steam { from { transform: translate(-1.5px, 3px); opacity: 1; } to { transform: translate(2px, -5px); opacity: 0.35; } }
+}
+
+/* Phones, and any window taller than it is wide: the same drawing, 390 by 756 units. */
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  main { --u: min(100vw / 390, max(100svh / 756, 0.8px)); width: calc(390 * var(--u)); height: calc(756 * var(--u)); }
+  .words { left: calc(42 * var(--u)); top: calc(289 * var(--u)); }
+  h1 { font-size: calc(66 * var(--u)); }
+  .words p { margin-top: calc(28 * var(--u)); width: calc(296 * var(--u)); font-size: calc(16 * var(--u)); }
+  nav { margin-top: calc(6 * var(--u)); font-size: calc(16 * var(--u)); }
+  .seeing { left: calc(209 * var(--u)); top: calc(240 * var(--u)); font-size: calc(13.5 * var(--u)); }
+}
+</style>
 </head>
 <body>
+<main>
 
-<site-header></site-header>
+  <svg viewBox="0 0 1440 900" aria-hidden="false">
+    <defs>
+      <clipPath id="lids"><path id="opening"/></clipPath>
+      <clipPath id="round"><circle r="112"/></clipPath>
+    </defs>
 
-<!-- Each project is one block that starts with <a class="card"> and ends with </a>.
-     Move a block to change the order. The numbers and counts update by themselves.
-     data-kind is either "architecture" or "creative". -->
-<main id="content" class="wall">
+    <!-- The line, in the order it is drawn. The connecting pieces are set in the script. -->
+    <path class="line" id="arrive"/>
+    <g id="eye" role="button" tabindex="0" aria-label="Blink, and look at another project">
+      <path id="hit" fill="transparent" d="M150,402 C240,235 500,215 640,412 C540,510 290,530 150,402"/>
+      <g clip-path="url(#lids)"><g id="iris">
+        <g clip-path="url(#round)"><image id="view" x="-114" y="-114" width="228" height="228" preserveAspectRatio="xMidYMid slice"/></g>
+        <circle class="line" r="112"/>
+        <g id="pupil"><circle r="42" fill="#141414"/><circle cx="15" cy="-16" r="9" fill="#fff"/></g>
+      </g></g>
+      <path class="line" id="brow" d="M620,205 C560,140 400,110 270,150 C200,172 150,212 122,268 C104,306 116,372 150,402"/>
+      <path class="line" id="upper"/>
+      <path class="line" id="lower" d="M640,412 C652,428 666,432 664,441 C660,448 640,438 624,428 C540,510 290,530 150,402"/>
+      <path class="line" id="lashes"/>
+    </g>
+    <path class="line" id="leave"/>
+    <g id="town">
+      <!-- The Threshold of Hope -->
+      <path class="line" d="M112,740 C120,741 128,739 138,740 L139,704 L162,703 L163,680 L186,681 L187,657 L214,656 C232,684 262,684 282,656 L308,657 L309,680 L332,681 L333,703 L356,704 L357,740"/>
+      <!-- A tree -->
+      <path class="line" d="M357,740 C368,742 380,739 390,740 C395,715 392,690 395,664 C370,672 354,650 370,634 C360,612 386,598 400,608 C412,590 440,602 434,624 C450,636 440,664 420,660 C412,665 406,662 401,664 C403,690 401,716 405,740"/>
+      <!-- Tectonics Studies -->
+      <path class="line" d="M405,740 C420,741 440,739 458,740 L459,566 L598,562 L599,592 L460,594 L461,622 L598,620 L599,648 L461,650 L461,678 L599,676 L598,740 C592,686 468,686 461,740 C510,743 570,738 622,740"/>
+      <!-- A climber on its edge -->
+      <path class="line climber" d="M599,558 L617,572 L633,588"/>
+      <path class="line climber torso" d="M633,589 C637,600 639,611 639,622"/>
+      <path class="line climber" d="M634,588 L651,603 L645,619"/>
+      <path class="line climber" d="M638,623 L617,607 L612,620 L601,620"/>
+      <path class="line climber" d="M639,623 L627,643 L611,640 L601,648"/>
+      <path class="line climber" style="fill:#141414" d="M638,562 C647,561 650,575 641,577 C631,578 628,563 638,562"/>
+      <!-- Unkept -->
+      <path class="line" d="M622,740 L623,723 L634,722 L635,667 L646,667 L646,722 L657,722 L658,667 L669,667 L669,722 L680,722 L681,667 L692,667 L692,722 L703,722 L704,667 L786,666 L785,722 L704,723"/>
+      <path class="line" d="M785,722 L806,722 L806,740"/>
+      <path class="line" d="M622,667 L620,654 L804,649 L803,664 L622,667"/>
+    </g>
+    <path class="line" id="finish"/>
+    <g id="cup">
+      <path class="line" d="M-14,0 L8,0 C2,-18 -2,-38 -3,-58 C24,-61 54,-60 80,-58 L79,-48 C108,-56 110,-14 73,-18 L68,0 L8,0 L96,0"/>
+      <path class="line steam" d="M27,-70 C18,-79 36,-86 27,-98"/>
+      <path class="line steam" d="M51,-70 C42,-79 60,-86 51,-98"/>
+    </g>
+    <path class="line" id="tail"/>
+    <g id="pencil">
+      <path fill="#141414" d="M30,-10 L112,-10 L112,10 L30,10 L24,5 L30,0 L24,-5 Z"/>
+      <path class="line" fill="none" stroke-width="2.5" d="M28,-9 L2,0 L28,9 M116,-10 L126,-10 C132,-9 132,9 126,10 L116,10 Z"/>
+      <path fill="#141414" d="M0,0 L11,-4 L11,4 Z"/>
+    </g>
+  </svg>
 
-  <a class="card" data-kind="architecture" href="projects/unkept.html">
-    <span><img src="images/home/unkept.jpg" width="900" height="643" alt=""></span>
-    Unkept
-  </a>
+  <p class="seeing">Looking at <a id="seeing" href="projects/the-threshold-of-hope.html">The Threshold of Hope</a></p>
 
-  <a class="card" data-kind="architecture" href="projects/tectonics-studies.html">
-    <span><img src="images/home/tectonics-studies.jpg" width="900" height="898" alt=""></span>
-    Tectonics Studies
-  </a>
-
-  <a class="card" data-kind="creative" href="projects/cry-me-a-river.html">
-    <span><img src="images/home/cry-me-a-river.jpg" width="900" height="600" alt=""></span>
-    Cry Me a River
-  </a>
-
-  <a class="card" data-kind="architecture" href="projects/weightless-footprints.html">
-    <span><img src="images/home/weightless-footprints.jpg" width="701" height="900" alt=""></span>
-    Weightless Footprints
-  </a>
-
-  <div class="filter">
-    <button data-show="all" aria-pressed="true">All projects</button>
-    <button data-show="architecture" aria-pressed="false">Architecture</button>
-    <button data-show="creative" aria-pressed="false">Creative work</button>
+  <div class="words">
+    <h1>Hi, I'm Ali.</h1>
+    <p>I'm Indonesian, and I study architecture at the University of Melbourne.</p>
+    <p>I like to boulder, and I loveeee coffee.</p>
+    <p>This is where I keep the things I design, make and photograph.</p>
+    <nav>
+      <a href="projects.html">See my projects</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
   </div>
-
-  <a class="card" data-kind="architecture" href="projects/pleasure-garden.html">
-    <span><img src="images/home/pleasure-garden.jpg" width="900" height="900" alt=""></span>
-    Pleasure Garden
-  </a>
-
-  <a class="card" data-kind="architecture" href="projects/the-threshold-of-hope.html">
-    <span><img src="images/home/the-threshold-of-hope.jpg" width="900" height="575" alt=""></span>
-    The Threshold of Hope
-  </a>
-
-  <a class="card" data-kind="creative" href="projects/photographs.html">
-    <span><img src="images/home/photographs.jpg" width="600" height="900" alt=""></span>
-    Photographs
-  </a>
 
 </main>
 
-<site-footer></site-footer>
+<script>
+{
+  /* ---------- Easy to change ---------- */
+  const drawTime = 5200;    // how long the line takes, in thousandths of a second
+  const blinkEvery = 4500;  // time between blinks
+  const projects = [        // what the eye looks at, in order
+    ['the-threshold-of-hope', 'The Threshold of Hope'],
+    ['unkept', 'Unkept'],
+    ['tectonics-studies', 'Tectonics Studies'],
+    ['cry-me-a-river', 'Cry Me a River'],
+    ['weightless-footprints', 'Weightless Footprints'],
+    ['pleasure-garden', 'Pleasure Garden'],
+    ['photographs', 'Photographs'],
+  ];
 
+  /* ---------- The two layouts ---------- */
+  const wide = {
+    box: '0 0 1440 900', thin: 3, thick: 5,
+    arrive: 'M1330,-900 C1327,-300 1336,100 1329,426 C1328,446 1324,455 1312,453 C1180,441 1000,463 842,452 C822,451 812,440 800,424 C762,372 690,281 620,205',
+    leave: 'M150,402 C118,374 84,398 82,450 C78,540 92,660 84,738 C81,768 92,781 112,780',
+    finish: 'M806,780 C870,784 930,776 1000,788 C1080,802 1140,812 1220,806',
+    tail: 'M1319,806 C1328,806 1336,804 1342,799', cup: [0.9, 1232.6, 806],
+    eye: [1, 0, 0], town: [1, 0, 40], flip: 1, pencil: [1342, 799, -62, 0.95],
+  };
+  const tall = {
+    box: '0 0 390 756', thin: 1.8, thick: 2.8,
+    arrive: 'M352,-900 C353,-300 349,-20 351,86 C352,116 342,102 323.4,81.6',
+    leave: 'M79,184 C62,169 30,182 26,212 C22,262 28,312 24,344 C23,360 30,364 44,362 C140,355 240,367 338,360 C354,359 361,368 360,386 C357,470 363,560 359,650 C358,672 354,677 340,676',
+    finish: 'M48.5,676 C30,676 20,694 28,712 C38,738 80,728 130,736 C170,742 196,738 229,740',
+    tail: 'M288.5,740 C298,741 304,740 310,737', cup: [0.54, 236.6, 740],
+    eye: [0.52, 1, -25], town: [0.42, 387, 365.2], flip: -1, pencil: [310, 737, -28, 0.46],
+  };
+
+  const $ = id => document.getElementById(id);
+  const svg = document.querySelector('svg');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isTall = matchMedia('(max-width: 760px), (max-aspect-ratio: 1/1)');
+  let plan;
+
+  /* ---------- The eyelid: 0 is open, 1 is closed ---------- */
+  const mix = (a, b, t) => a + (b - a) * t;
+  let lashLength = calm ? 1 : 0;
+  function lid(shut) {
+    const p = [[150, 402], [mix(240, 290, shut), mix(235, 526, shut)], [mix(500, 540, shut), mix(215, 506, shut)], [640, 412]];
+    const curve = `C${p[1]} ${p[2]} ${p[3]}`;
+    $('upper').setAttribute('d', `M150,402 ${curve}`);
+    $('opening').setAttribute('d', `M150,402 ${curve} C652,428 666,432 664,441 C660,448 640,438 624,428 C540,510 290,530 150,402`);
+    $('lashes').setAttribute('d', [0.13, 0.23, 0.34, 0.46].map((t, i) => {
+      const at = k => (1 - t) ** 3 * p[0][k] + 3 * (1 - t) ** 2 * t * p[1][k] + 3 * (1 - t) * t * t * p[2][k] + t ** 3 * p[3][k];
+      const x = at(0), y = at(1), long = lashLength;
+      return `M${x},${y} l${[-30, -26, -19, -10][i] * long},${mix([-20, -28, -33, -36][i], [22, 28, 31, 32][i], shut) * long}`;
+    }).join(' '));
+  }
+
+  /* ---------- Placing everything ---------- */
+  function lay() {
+    plan = isTall.matches ? tall : wide;
+    svg.setAttribute('viewBox', plan.box);
+    for (const id of ['arrive', 'leave', 'finish', 'tail']) { $(id).setAttribute('d', plan[id]); $(id).style.strokeWidth = plan.thin; }
+    const [es, ex, ey] = plan.eye, [ts, tx, ty] = plan.town;
+    $('eye').setAttribute('transform', `translate(${ex} ${ey}) scale(${es})`);
+    $('eye').style.strokeWidth = plan.thick / es;
+    $('town').setAttribute('transform', `translate(${tx} ${ty}) scale(${ts * plan.flip} ${ts})`);
+    $('town').style.strokeWidth = plan.thin / ts;
+    document.querySelectorAll('.climber').forEach(path => { path.style.strokeWidth = (path.classList.contains('torso') ? 2.8 : 1.5) * plan.thin / ts; });
+    const [cs, cx, cy] = plan.cup;
+    $('cup').setAttribute('transform', `translate(${cx} ${cy}) scale(${cs})`);
+    $('cup').style.strokeWidth = plan.thin / cs;
+    movePencil(plan.pencil[0], plan.pencil[1]);
+  }
+  function movePencil(x, y) {
+    $('pencil').setAttribute('transform', `translate(${x} ${y}) rotate(${plan.pencil[2]}) scale(${plan.pencil[3]})`);
+  }
+
+  /* ---------- Drawing the line, with the pencil at its tip ---------- */
+  function draw(done) {
+    const parts = [$('arrive'), $('brow'), $('upper'), $('lower'), $('leave'), ...$('town').children, $('finish'), ...$('cup').children, $('tail')].map(path => {
+      const m = path.parentNode.transform?.baseVal.consolidate()?.matrix;
+      const scale = m ? Math.abs(m.d) : 1, length = path.getTotalLength();
+      return { path, m, scale, length };
+    });
+    const total = parts.reduce((sum, p) => sum + p.length * p.scale, 0);
+    const box = svg.getBoundingClientRect(), unit = box.width / svg.viewBox.baseVal.width;
+    const first = Math.max(0, 900 - box.top / unit - 20);   // skip the part above the window
+    const begin = performance.now();
+    $('iris').style.opacity = 0;
+    document.querySelector('.seeing').classList.add('waiting');
+    const frame = now => {
+      const t = Math.min(1, Math.max(0, now - begin) / drawTime);
+      const ease = t < 0.5 ? 2 * t * t : 1 - (2 - 2 * t) ** 2 / 2;
+      let left = first + (total - first) * mix(t, ease, 0.7);
+      for (const { path, m, scale, length } of parts) {
+        const shown = Math.min(length, Math.max(0, left / scale));
+        path.style.visibility = shown > 0 ? '' : 'hidden';
+        path.style.strokeDasharray = shown < length ? `${shown} ${length + 9}` : '';
+        if (shown > 0 && (shown < length || path.id === 'tail')) {
+          let tip = path.getPointAtLength(shown);
+          if (m) tip = tip.matrixTransform(m);
+          movePencil(tip.x, tip.y);
+        }
+        left -= length * scale;
+      }
+      if (t < 1 && !stop) return requestAnimationFrame(frame);
+      parts.forEach(({ path }) => { path.style.visibility = path.style.strokeDasharray = ''; });
+      movePencil(plan.pencil[0], plan.pencil[1]);
+    };
+    let stop = false;
+    isTall.addEventListener('change', () => { stop = true; }, { once: true });
+    requestAnimationFrame(frame);
+    setTimeout(done, drawTime * 0.52);   // the eye opens as soon as it has been drawn
+  }
+
+  /* ---------- Blinking, and what the eye sees ---------- */
+  let current = 0, busy = false, hold = false;
+  projects.forEach(([file]) => { new Image().src = `images/eye/${file}.jpg`; });
+  function show(i) {
+    const [file, name] = projects[current = i % projects.length];
+    $('view').setAttribute('href', `images/eye/${file}.jpg`);
+    $('seeing').textContent = name;
+    $('seeing').href = `projects/${file}.html`;
+  }
+  function blink(next = current + 1) {
+    if (calm) return show(next);
+    if (busy) return;
+    busy = true;
+    const begin = performance.now();
+    let changed = false;
+    const frame = now => {
+      const t = Math.max(0, now - begin) / 420;
+      if (t >= 0.45 && !changed) { changed = true; show(next); $('iris').style.opacity = 1; document.querySelector('.seeing').classList.remove('waiting'); }
+      lid(t >= 1 ? 0 : t < 0.4 ? Math.sin(t / 0.4 * Math.PI / 2) : t < 0.5 ? 1 : Math.cos((t - 0.5) / 0.5 * Math.PI / 2));
+      if (t < 1) requestAnimationFrame(frame); else busy = false;
+    };
+    requestAnimationFrame(frame);
+  }
+  $('eye').addEventListener('click', () => ready && blink());
+  $('eye').addEventListener('keydown', e => { if (ready && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); blink(); } });
+  // The name under the eye never changes while someone is about to click it.
+  for (const [on, off] of [['pointerenter', 'pointerleave'], ['focus', 'blur']]) {
+    $('seeing').addEventListener(on, () => { hold = true; });
+    $('seeing').addEventListener(off, () => { hold = false; });
+  }
+
+  /* ---------- Looking at the pointer ---------- */
+  const look = { x: 0.55, y: 0.1 }, aim = { x: 0.55, y: 0.1 };
+  let moving = false;
+  function gaze() {
+    look.x = mix(look.x, aim.x, 0.14); look.y = mix(look.y, aim.y, 0.14);
+    place();
+    moving = Math.hypot(look.x - aim.x, look.y - aim.y) > 0.002;
+    if (moving) requestAnimationFrame(gaze);
+  }
+  function place() {
+    $('iris').setAttribute('transform', `translate(${400 + look.x * 92} ${372 + look.y * 34})`);
+    $('pupil').setAttribute('transform', `translate(${look.x * 34} ${look.y * 26})`);
+  }
+  if (!calm) addEventListener('pointermove', e => {
+    const box = $('hit').getBoundingClientRect();
+    const dx = e.clientX - (box.left + box.width / 2), dy = e.clientY - (box.top + box.height / 2);
+    const far = Math.hypot(dx, dy) || 1, pull = Math.min(1, far / (box.width * 0.8));
+    aim.x = dx / far * pull; aim.y = dy / far * pull;
+    if (!moving) { moving = true; requestAnimationFrame(gaze); }
+  });
+
+  // Tells the next page that you did not come from a project (see site.js).
+  addEventListener('pageswap', () => { try { sessionStorage.setItem('from', 'home'); } catch {} });
+
+  /* ---------- Start ---------- */
+  let ready = calm;
+  lid(0); lay(); place(); show(0);
+  isTall.addEventListener('change', lay);
+  if (!calm) {
+    draw(() => {
+      lashLength = 1; ready = true; blink(0);
+      setInterval(() => { if (!hold && !document.hidden) blink(); }, blinkEvery);
+    });
+  }
+}
+</script>
 </body>
 </html>
