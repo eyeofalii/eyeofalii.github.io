@@ -195,6 +195,7 @@ nav a { padding: 11px 0; }
     const curve = `C${p[1]} ${p[2]} ${p[3]}`;
     $('upper').setAttribute('d', `M150,402 ${curve}`);
     $('opening').setAttribute('d', `M150,402 ${curve} C652,428 666,432 664,441 C660,448 640,438 624,428 C540,510 290,530 150,402`);
+    $('lashes').style.visibility = lashLength ? '' : 'hidden';   // no dots before the eye opens
     $('lashes').setAttribute('d', [0.13, 0.23, 0.34, 0.46].map((t, i) => {
       const at = k => (1 - t) ** 3 * p[0][k] + 3 * (1 - t) ** 2 * t * p[1][k] + 3 * (1 - t) * t * t * p[2][k] + t ** 3 * p[3][k];
       const x = at(0), y = at(1), long = lashLength;
