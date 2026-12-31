@@ -29,10 +29,10 @@ Tip: Cmd + Z undoes. Keep a copy of the folder before a big change.
 Phones and browsers keep a saved copy of these files for about ten minutes. If a page is new but its saved style is old, the page can look broken. To avoid that, every page asks for them with a number:
 
 ```html
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 ```
 
-After you change one of them, search the whole folder for `?v=3` and replace it with `?v=4` on every page, then `?v=5` the next time, and so on.
+After you change one of them, search the whole folder for `?v=4` and replace it with `?v=5` on every page, then `?v=6` the next time, and so on.
 
 ## Change some words
 
@@ -128,6 +128,14 @@ In the dark, a drawing with black lines on white is turned into white lines on t
 ```
 
 Add `class="drawing"` to new linework, on the project page and on the map. Leave it out for photos, renders and models, or they will look like negatives. Remove it to show a drawing on white paper again.
+
+A picture can also have its own night version, a second file that is shown in the dark, like the shared street drawing in Weightless Footprints:
+
+```html
+<img src="../images/weightless-footprints/perspective.jpg" data-night="../images/weightless-footprints/perspective-night.jpg" ...
+```
+
+Both files need the same shape. For the map, put a small copy in `images/map` with the same name.
 
 ## If something breaks
 

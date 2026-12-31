@@ -200,11 +200,16 @@ document.addEventListener('DOMContentLoaded', () => {
     point(pin.trail, pin);
     const { w, h } = size(), all = pin.whole, z = limit(Math.min((w - 48) / all.w, (h - 270) / all.h, 1000 / all.w), fitted, ZOOM_MOST);
     go({ z, x: w / 2 - (pin.x - all.x + all.w / 2) * z, y: h / 2 - 12 - (pin.y - all.y + all.h / 2) * z }, 190);
-    const large = pin.img.getAttribute('src').replace('images/map/', 'images/');
+    const enlarge = path => path.replace('images/map/', 'images/');
+    const large = enlarge(pin.img.getAttribute('src'));
     if (large !== pin.img.getAttribute('src')) {             // swaps in the sharp picture once it has arrived
       const sharp = new Image();
       sharp.src = large;
-      sharp.decode().then(() => pin.img.src = large, () => {});
+      sharp.decode().then(() => {
+        const { day, night } = pin.img.dataset;              // a picture with a night version: see mode.js
+        if (night) Object.assign(pin.img.dataset, { day: enlarge(day), night: enlarge(night) });
+        pin.img.src = enlarge(pin.img.getAttribute('src'));
+      }, () => {});
     }
   }
   function leave(home) {
