@@ -23,17 +23,18 @@ Tip: Cmd + Z undoes. Keep a copy of the folder before a big change.
 | `site.js` | The words in the menu and footer |
 | `map.js` | How the map moves and how its line is drawn. The easy settings are at the top |
 | `mode.css`, `mode.js` | The dark colours, and the Light / Dark switch |
+| `music.css`, `music.js`, `music/` | The music player, its settings and its tracks. See "The music player" |
 | `model/` | The 3D model on the Unkept page. See "The 3D model" |
 
-## After changing `style.css`, `site.js`, `map.js`, `mode.css` or `mode.js`
+## After changing `style.css`, `site.js`, `map.js`, `mode.css`, `mode.js`, `music.css` or `music.js`
 
 Phones and browsers keep a saved copy of these files for about ten minutes. If a page is new but its saved style is old, the page can look broken. To avoid that, every page asks for them with a number:
 
 ```html
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 ```
 
-After you change one of them, search the whole folder for `?v=5` and replace it with `?v=6` on every page, then `?v=7` the next time, and so on.
+After you change one of them, search the whole folder for `?v=6` and replace it with `?v=7` on every page, then `?v=8` the next time, and so on.
 
 ## Change some words
 
@@ -128,6 +129,27 @@ The files are in the `model` folder:
 The model downloads when someone gets near it. People who ask their device for less motion see a still picture, `images/unkept/model-apart.jpg`, and the list of parts.
 
 After changing one of these files, raise the number after `?v=` beside its name in `projects/unkept.html`. For `scene.js` the number is at the top of `apart.js` and `model.js`: change it in both, then raise their numbers too.
+
+## The music player
+
+The round button in the bottom right corner is on every page. Nothing plays, and no music is downloaded, until someone presses play. The song and the moment are remembered from page to page, but some browsers ask for another press after a page change.
+
+The tracks are the list at the top of `music.js`, and they play in that order. To add one, put the MP3 in the `music` folder and copy one block from `{` to `},`:
+
+```js
+{
+  file: 'my-track.mp3', length: 187,          // seconds
+  name: 'My track', by: 'Who made it',
+  page: 'https://where-you-found-it.com',
+},
+```
+
+- Only use music whose licence allows it on a website. If the licence asks to be named, as Creative Commons Attribution does, add `licence: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/',` to the block.
+- To remove a track, delete its block and its file.
+- `START_LOUDNESS` is how loud it starts, from 0 to 9.
+- The dots ripple with the music. The measurements are in `music/levels.json`. A track without them gets slow, even ripples.
+
+The four tracks here are CC0, which means free for any use. Each one's page is in the list. The colours are at the top of `music.css`. The dotted typeface is Doto, free to use under the licence in `fonts/OFL-Doto.txt`.
 
 ## Change colours, sizes or spacing
 

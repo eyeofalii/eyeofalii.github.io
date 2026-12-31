@@ -35,7 +35,7 @@ html:has(.stage[open]) { overflow: hidden; }
 /* The archive that comes apart as you scroll. The section is several screens tall, and what is inside .hold stays put while you pass it. */
 .apart.tall { height: calc(var(--length) * 100vh); }
 .apart .hold { display: grid; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr) auto; column-gap: 24px; align-items: end; }
-.apart.tall .hold { position: sticky; top: 0; height: 100vh; height: 100svh; padding: 24px 0 18px; }
+.apart.tall .hold { position: sticky; top: 0; height: 100vh; height: 100svh; padding: 24px 0 58px; }   /* the bottom clears the Light / Dark switch and the music */
 .apart .space { position: relative; grid-column: 1 / -1; min-height: 0; }
 .apart.tall .space { height: 100%; }
 .apart.tall .space img { position: absolute; inset: 0; height: 100%; object-fit: contain; }
@@ -50,4 +50,3 @@ html:has(.stage[open]) { overflow: hidden; }
 .apart.tall li.now { opacity: 1; }
 .apart button { width: auto; }
 @media (prefers-reduced-motion: no-preference) { .apart li { transition: opacity 0.35s; } }
-@media (max-width: 760px) { .apart.tall .hold { padding-bottom: 58px; } }   /* clears the Light / Dark switch */
