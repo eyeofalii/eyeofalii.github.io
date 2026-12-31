@@ -70,6 +70,10 @@ The numbers on the homepage and the counts in the filter update by themselves.
 
 In `index.html`, delete or move the project's whole block, from `<a class="card"` to `</a>`. Then fix the `Next:` links.
 
+## The full screen viewer
+
+Pressing any picture on a project page opens it full screen, with all the page's pictures in a strip you can swipe through. New pictures join it by themselves, in the order they are on the page, as long as each one is inside `<figure>` and `</figure>`. The text under it is the picture's `<figcaption>`.
+
 ## Change colours, sizes or spacing
 
 Open `style.css`. The settings at the top control the whole site. For example, change `--paper: #ffffff` for another background, or `--thumb: 58%` for bigger or smaller homepage pictures.

@@ -101,7 +101,7 @@ site-footer div { display: flex; flex-wrap: wrap; gap: 0 24px; margin-bottom: -1
 .wall:not(:has(.card:hover)) .card:focus-visible span { scale: var(--zoom); }
 
 .filter { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 88px; }
-.filter button {
+.filter button, .viewer button {
   min-height: 44px;
   padding: 0;
   border: 0;
@@ -152,6 +152,36 @@ figcaption { margin-top: 10px; color: var(--quiet); }
 .text { max-width: 56ch; display: flex; flex-direction: column; gap: 14px; }
 .next a { display: inline-block; padding: 11px 0; }
 
+/* ---------- The full screen viewer ---------- */
+.open { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+
+.viewer {
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 18px 0;
+  border: 0;
+  background: var(--paper);
+  color: var(--ink);
+  outline: 0;
+}
+.viewer[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 12px; }
+html:has(.viewer[open]) { overflow: hidden; }
+
+.viewer .bar { display: flex; justify-content: space-between; align-items: center; gap: 24px; min-height: 44px; padding: 0 clamp(16px, 2vw, 28px); }
+.viewer .bar span { font-variant-numeric: tabular-nums; }
+.viewer .bar p { color: var(--quiet); }
+.viewer .bar nav { flex: none; display: flex; gap: 24px; }
+.viewer button:hover { text-decoration: underline; }
+.viewer button:disabled { opacity: 0.35; cursor: default; text-decoration: none; }
+
+.strip { display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior: contain; scrollbar-width: none; outline: 0; }
+.strip::-webkit-scrollbar { display: none; }
+.strip div { flex: 0 0 100%; height: 100%; padding: 0 clamp(16px, 2vw, 28px); display: grid; place-items: center; grid-template: minmax(0, 1fr) / minmax(0, 1fr); scroll-snap-align: center; scroll-snap-stop: always; }
+.strip img { width: auto; max-width: 100%; max-height: 100%; }
+
 /* ---------- About and Contact ---------- */
 .columns { row-gap: 72px; padding-bottom: 72px; }
 .columns h1 { grid-column: 1 / 4; }
@@ -195,6 +225,8 @@ figcaption { margin-top: 10px; color: var(--quiet); }
   :root { --zoom: 1; }
 }
 @media (prefers-reduced-motion: no-preference) {
+  .viewer[open] { animation: appear 0.3s; }
+  @keyframes appear { from { opacity: 0; } }
   .card { transition: filter 0.4s, opacity 0.4s; }
   .card span { transition: scale 0.5s cubic-bezier(0.2, 0, 0.1, 1); }
 

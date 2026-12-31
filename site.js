@@ -76,6 +76,99 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 });
 
+// The viewer. Pressing a picture on a project page opens it full screen, in a
+// strip with all the others. Swipe, use the arrow keys, or press Previous and Next.
+document.addEventListener('DOMContentLoaded', () => {
+  const pictures = [...document.querySelectorAll('.gallery figure img')];
+  if (!pictures.length) return;
+
+  const viewer = document.createElement('dialog');
+  viewer.className = 'viewer';
+  viewer.setAttribute('aria-label', 'All pictures');
+  viewer.innerHTML = `
+    <div class="bar"><span></span><button data-do="close">Close (×)</button></div>
+    <div class="strip" tabindex="-1"></div>
+    <div class="bar"><p aria-live="polite"></p><nav><button data-do="back">Previous</button><button data-do="next">Next</button></nav></div>`;
+  document.body.append(viewer);
+
+  const strip = viewer.querySelector('.strip');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  let now = 0;
+
+  const openers = pictures.map((picture, i) => {
+    const slide = document.createElement('div');
+    const copy = picture.cloneNode();
+    copy.removeAttribute('style');
+    copy.loading = 'lazy';
+    slide.append(copy);
+    strip.append(slide);
+
+    const opener = document.createElement('button');
+    opener.className = 'open';
+    opener.setAttribute('aria-label', `Open full screen: ${picture.alt}`);
+    picture.replaceWith(opener);
+    opener.append(picture);
+    opener.addEventListener('click', () => open(i));
+    return opener;
+  });
+
+  function show(i) {
+    now = i;
+    const count = n => String(n).padStart(2, '0');
+    viewer.querySelector('span').textContent = `${count(i + 1)} / ${count(pictures.length)}`;
+    viewer.querySelector('p').textContent = pictures[i].closest('figure').querySelector('figcaption')?.textContent || '';
+    viewer.querySelector('[data-do="back"]').disabled = i === 0;
+    viewer.querySelector('[data-do="next"]').disabled = i === pictures.length - 1;
+  }
+
+  function go(i, behavior = calm.matches ? 'instant' : 'smooth') {
+    i = Math.max(0, Math.min(pictures.length - 1, i));
+    strip.scrollTo({ left: i * strip.clientWidth, behavior });
+    show(i);
+  }
+
+  function open(i) {
+    viewer.showModal();
+    strip.focus();
+    go(i, 'instant');
+    history.scrollRestoration = 'manual';
+    history.pushState({ viewer: true }, '');   // so the Back button closes the viewer
+  }
+
+  // Follows a swipe once it settles on a picture.
+  let settle;
+  strip.addEventListener('scroll', () => {
+    clearTimeout(settle);
+    settle = setTimeout(() => {
+      const i = Math.round(strip.scrollLeft / strip.clientWidth);
+      if (viewer.open && i !== now) show(i);
+    }, 80);
+  });
+  addEventListener('resize', () => viewer.open && go(now, 'instant'));
+
+  viewer.addEventListener('click', event => {
+    const what = event.target.dataset.do;
+    if (what === 'close') viewer.close();
+    if (what === 'back') go(now - 1);
+    if (what === 'next') go(now + 1);
+  });
+  viewer.addEventListener('keydown', event => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    go(now + (event.key === 'ArrowRight' ? 1 : -1));
+  });
+
+  // Leaving the viewer puts you back on the page at the picture you were looking at.
+  function land() {
+    history.scrollRestoration = 'auto';
+    openers[now].focus({ preventScroll: true });
+    const box = openers[now].getBoundingClientRect();
+    if (box.bottom < 0 || box.top > innerHeight) openers[now].scrollIntoView({ block: 'center', behavior: 'instant' });
+  }
+  viewer.addEventListener('close', () => history.state?.viewer ? history.back() : land());
+  addEventListener('popstate', () => viewer.open ? viewer.close() : land());
+});
+
 // The change between pages. When you go from the homepage to a project, or back,
 // the project's picture is given the name "photo" on both pages, and the browser
 // moves it from one place to the other. Browsers that can't do this just switch.
