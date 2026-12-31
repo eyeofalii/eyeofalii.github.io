@@ -14,7 +14,7 @@
   --thumb: 58%;            /* size of the homepage pictures */
   --gap: 24px;             /* space between columns */
   --row: 88px;             /* space between pictures on a project page */
-  --fade: 0.35s;           /* how long the change between pages takes */
+  --fade: 0.6s;            /* how long the change between pages takes */
 }
 
 /* The typeface. The file lives in the fonts folder. */
