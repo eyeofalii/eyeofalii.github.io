@@ -8,12 +8,137 @@
   <link rel="icon" href="images/favicon.svg">
   <link rel="stylesheet" href="style.css">
   <script src="site.js"></script>
+  <script src="map.js"></script>
 </head>
-<body>
+<body class="projects">
 
 <site-header></site-header>
 
-<!-- Each project is one block that starts with <a class="card"> and ends with </a>.
+<!-- The switch between the two ways to look at the projects. -->
+<div class="views">
+  <button data-to="map" aria-pressed="true">Map</button>
+  <button data-to="grid" aria-pressed="false">Grid</button>
+</div>
+
+<div class="tools">
+  <p class="note">Drag to look around, and pinch or press + to get closer. One line runs through everything, project by project.</p>
+</div>
+
+<!-- THE MAP. Each project is one <section>, and each picture is one <figure>.
+     x is how far a picture is from the left, y how far from the top, and w how wide it is.
+     Change the numbers and the line follows by itself.
+     A project's first picture should be the first one on its own page: its name sits under it. -->
+<div class="map">
+  <div class="world">
+
+    <section class="trail" data-kind="architecture">
+      <h2><a href="projects/unkept.html">Unkept</a></h2>
+      <p>A library on the Birrarung, where people bring their own belongings and decide what is kept.</p>
+      <figure style="--x: 1280; --y: 500; --w: 390"><img src="images/map/unkept/exterior.jpg" width="560" height="400" alt="Dark louvred library building on grass beneath a road overpass"><figcaption>From the park, louvres closed</figcaption></figure>
+      <figure style="--x: 940; --y: 360; --w: 160"><img src="images/map/unkept/river-map.jpg" width="218" height="560" alt="Map of central Melbourne with the water that was there before colonisation in red, and the site marked 1 on the river"><figcaption>Melbourne’s water before colonisation, in red</figcaption></figure>
+      <figure style="--x: 950; --y: 1000; --w: 320"><img src="images/map/unkept/deposit.jpg" width="560" height="351" alt="Interior of the archive with shelves of boxes and mannequins"><figcaption>Deposit</figcaption></figure>
+      <figure style="--x: 1180; --y: 1310; --w: 140"><img src="images/map/unkept/model-open.jpg" width="255" height="560" alt="Model, open"><figcaption>Model, open</figcaption></figure>
+      <figure style="--x: 1400; --y: 1010; --w: 180"><img src="images/map/unkept/night.jpg" width="429" height="560" alt="Dark platform with hanging lights and easels"><figcaption>Platform at night</figcaption></figure>
+      <figure style="--x: 1460; --y: 1370; --w: 440"><img src="images/map/unkept/axonometric.jpg" width="560" height="312" alt="Axonometric of archives and platforms along raised walkways, with the railway and city behind"><figcaption>Axonometric</figcaption></figure>
+      <figure style="--x: 2070; --y: 1480; --w: 190"><img src="images/map/unkept/detail-axo.jpg" width="395" height="560" alt="Detail axonometric of an archive corner, with ribbed roof, louvres and grated walkway"><figcaption>Detail axonometric of an archive</figcaption></figure>
+      <figure style="--x: 2040; --y: 1020; --w: 180"><img src="images/map/unkept/oblique-canvas.jpg" width="415" height="560" alt="Oblique plan of the canvas archive"><figcaption>Oblique plan, canvas</figcaption></figure>
+      <figure style="--x: 1760; --y: 970; --w: 220"><img src="images/map/unkept/sunset.jpg" width="420" height="560" alt="Hazy sunlit interior with shelves"><figcaption>Deposit at sunset</figcaption></figure>
+      <figure style="--x: 1830; --y: 630; --w: 180"><img src="images/map/unkept/louvre-open.jpg" width="396" height="560" alt="One louvre bay, open"><figcaption>One louvre bay, open</figcaption></figure>
+      <figure style="--x: 1800; --y: 230; --w: 180"><img src="images/map/unkept/kit-of-parts.jpg" width="363" height="560" alt="Racks, tables, benches, crates and lights laid out on a grid"><figcaption>Furniture and fittings</figcaption></figure>
+      <figure style="--x: 2130; --y: 250; --w: 240"><img src="images/map/unkept/platform-axo.jpg" width="560" height="545" alt="Axonometric of a platform with people gathered under a light steel frame"><figcaption>Axonometric of a platform</figcaption></figure>
+    </section>
+
+    <section class="trail" data-kind="creative">
+      <h2><a href="projects/cry-me-a-river.html">Cry Me a River</a></h2>
+      <p>Water from the Thames, filtered, spread across a textile and left to evaporate over a London courtyard.</p>
+      <figure style="--x: 3470; --y: 340; --w: 390"><img src="images/map/cry-me-a-river/textile.jpg" width="560" height="373" alt="A white textile hung across a brick courtyard with people watching from a balcony"><figcaption>The textile over the courtyard</figcaption></figure>
+      <figure style="--x: 3370; --y: 0; --w: 170"><img src="images/map/cry-me-a-river/pump.jpg" width="494" height="560" alt="A005 Water pump"><figcaption>Water pump</figcaption></figure>
+      <figure style="--x: 3130; --y: 340; --w: 170"><img src="images/map/cry-me-a-river/weights.jpg" width="373" height="560" alt="Stone blocks strapped with green ratchet straps, holding the cables"><figcaption>The anchors</figcaption></figure>
+      <figure style="--x: 2810; --y: 480; --w: 200"><img src="images/map/cry-me-a-river/hose.jpg" width="502" height="560" alt="CA006 Watering hose"><figcaption>Watering hose</figcaption></figure>
+      <figure style="--x: 2870; --y: 850; --w: 160"><img src="images/map/cry-me-a-river/drip.jpg" width="373" height="560" alt="A drop of water falling from netting"><figcaption>Water leaving the textile</figcaption></figure>
+      <figure style="--x: 3130; --y: 750; --w: 280"><img src="images/map/cry-me-a-river/courtyard-floor.jpg" width="560" height="373" alt="The courtyard floor"><figcaption>The courtyard floor</figcaption></figure>
+      <figure style="--x: 3390; --y: 1140; --w: 190"><img src="images/map/cry-me-a-river/flower.jpg" width="373" height="560" alt="Water falling from a metal bucket into a beaten metal dish"><figcaption>The filter and the metal flower</figcaption></figure>
+      <figure style="--x: 3550; --y: 760; --w: 200"><img src="images/map/cry-me-a-river/fountain.jpg" width="502" height="560" alt="A004 Ornamental drinking fountain"><figcaption>Ornamental drinking fountain</figcaption></figure>
+      <figure style="--x: 3840; --y: 820; --w: 160"><img src="images/map/cry-me-a-river/urinal.jpg" width="494" height="560" alt="A006 Urinals"><figcaption>Urinals</figcaption></figure>
+      <figure style="--x: 4030; --y: 430; --w: 170"><img src="images/map/cry-me-a-river/jets.jpg" width="494" height="560" alt="P001 Floor jets and drainage"><figcaption>Floor jets and drainage</figcaption></figure>
+    </section>
+
+    <section class="trail" data-kind="creative">
+      <h2><a href="projects/photographs.html">Photographs</a></h2>
+      <p>Buildings, streets, concerts and coastlines.</p>
+      <figure style="--x: 4920; --y: 550; --w: 360"><img src="images/map/photographs/brunswick.jpg" width="560" height="373" alt="White terraced apartment building with glazed balconies against a deep blue sky"></figure>
+      <figure style="--x: 4860; --y: 160; --w: 320"><img src="images/map/photographs/islands.jpg" width="560" height="373" alt="Dry, steep islands and curved bays seen from above"></figure>
+      <figure style="--x: 5260; --y: 60; --w: 170"><img src="images/map/photographs/passage.jpg" width="373" height="560" alt="A person walking out of deep shadow into a sunlit brick passage"></figure>
+      <figure style="--x: 5460; --y: 580; --w: 170"><img src="images/map/photographs/beam.jpg" width="420" height="560" alt="One beam of light falling on a small round stage in a dark arena"></figure>
+      <figure style="--x: 5540; --y: 920; --w: 280"><img src="images/map/photographs/stage.jpg" width="560" height="373" alt="A band on stage under crossing beams of light, seen from the crowd"></figure>
+      <figure style="--x: 5520; --y: 1270; --w: 320"><img src="images/map/photographs/beach.jpg" width="560" height="373" alt="Black and white view of a rocky beach, a figure crouching by a stream"></figure>
+      <figure style="--x: 5100; --y: 940; --w: 280"><img src="images/map/photographs/sea.jpg" width="560" height="373" alt="Black and white view of light breaking through cloud over the sea"></figure>
+      <figure style="--x: 4820; --y: 970; --w: 180"><img src="images/map/photographs/dover.jpg" width="373" height="560" alt="Two people walking a chalk path above green slopes and a white cliff"></figure>
+      <figure style="--x: 4570; --y: 910; --w: 160"><img src="images/map/photographs/glass-lifts.jpg" width="373" height="560" alt="Black and white view of glass lifts climbing a façade of steel pipes"></figure>
+      <figure style="--x: 4830; --y: 1410; --w: 190"><img src="images/map/photographs/steel-boxes.jpg" width="373" height="560" alt="Stacked steel boxes catching the sun beside a curved metal tower"></figure>
+      <figure style="--x: 5120; --y: 1260; --w: 270"><img src="images/map/photographs/red-stage.jpg" width="560" height="372" alt="Silhouettes of a crowd in front of a red and orange stage"></figure>
+      <figure style="--x: 5160; --y: 1510; --w: 190"><img src="images/map/photographs/concrete.jpg" width="373" height="560" alt="Board-marked concrete terraces against a pale sky"></figure>
+    </section>
+
+    <section class="trail" data-kind="architecture">
+      <h2><a href="projects/the-threshold-of-hope.html">The Threshold of Hope</a></h2>
+      <p>A sanctuary in a desolate future, where people gather under an oculus and pray to water.</p>
+      <figure style="--x: 4860; --y: 2030; --w: 370"><img src="images/map/the-threshold-of-hope/desert.jpg" width="560" height="396" alt="Black and white view of a stepped building in a dark, ruined landscape"><figcaption>The sanctuary in the desert</figcaption></figure>
+      <figure style="--x: 5420; --y: 2060; --w: 350"><img src="images/map/the-threshold-of-hope/oculus.jpg" width="560" height="358" alt="A pool beneath a large circular opening"><figcaption>The sanctuary and the pool</figcaption></figure>
+      <figure style="--x: 5330; --y: 2470; --w: 250"><img src="images/map/the-threshold-of-hope/going-out.jpg" width="560" height="363" alt="Going out"><figcaption>Going out</figcaption></figure>
+      <figure style="--x: 4940; --y: 2460; --w: 210"><img src="images/map/the-threshold-of-hope/model-top.jpg" width="414" height="560" alt="Model, 1:500"><figcaption>Model, 1:500</figcaption></figure>
+      <figure style="--x: 4730; --y: 2830; --w: 240"><img src="images/map/the-threshold-of-hope/plan.jpg" width="560" height="396" alt="Plan, 1:100"><figcaption>Plan, 1:100</figcaption></figure>
+      <figure style="--x: 4550; --y: 2510; --w: 260"><img src="images/map/the-threshold-of-hope/inside.jpg" width="560" height="360" alt="Getting inside"><figcaption>Getting inside</figcaption></figure>
+      <figure style="--x: 4130; --y: 2480; --w: 270"><img src="images/map/the-threshold-of-hope/corridor.jpg" width="560" height="360" alt="The narrow corridor"><figcaption>The narrow corridor</figcaption></figure>
+      <figure style="--x: 4410; --y: 2100; --w: 270"><img src="images/map/the-threshold-of-hope/model.jpg" width="560" height="359" alt="The model seen at an angle"><figcaption>Model, 1:500</figcaption></figure>
+      <figure style="--x: 4410; --y: 1740; --w: 220"><img src="images/map/the-threshold-of-hope/site.jpg" width="557" height="560" alt="Site plan, 1:500"><figcaption>Site plan, 1:500</figcaption></figure>
+    </section>
+
+    <section class="trail" data-kind="architecture">
+      <h2><a href="projects/pleasure-garden.html">Pleasure Garden</a></h2>
+      <p>Cast and Cultivate: a garden where concrete meets earth, and structure meets growth.</p>
+      <figure style="--x: 3240; --y: 1620; --w: 410"><img src="images/map/pleasure-garden/section.jpg" width="560" height="325" alt="Section, 1:60"><figcaption>Section, 1:60</figcaption></figure>
+      <figure style="--x: 3850; --y: 1700; --w: 300"><img src="images/map/pleasure-garden/perspective.jpg" width="560" height="394" alt="Line perspective of two people and a dog arriving at the pavilion"><figcaption>Arriving at the garden</figcaption></figure>
+      <figure style="--x: 4030; --y: 2100; --w: 260"><img src="images/map/pleasure-garden/playground.jpg" width="560" height="560" alt="Concrete blocks, steel poles and fabric seen from above"><figcaption>Playground</figcaption></figure>
+      <figure style="--x: 3630; --y: 2420; --w: 290"><img src="images/map/pleasure-garden/kitchen.jpg" width="560" height="358" alt="Line perspective of a person cooking in a kitchen open to the garden"><figcaption>Dad’s cooking</figcaption></figure>
+      <figure style="--x: 3570; --y: 2040; --w: 350"><img src="images/map/pleasure-garden/isometric.jpg" width="560" height="369" alt="Isometric, 1:200"><figcaption>Isometric, 1:200</figcaption></figure>
+      <figure style="--x: 3210; --y: 2010; --w: 260"><img src="images/map/pleasure-garden/dining.jpg" width="560" height="560" alt="Black and white view of a person sitting beneath the pavilion roof"><figcaption>Dining and kitchen</figcaption></figure>
+      <figure style="--x: 2790; --y: 1750; --w: 320"><img src="images/map/pleasure-garden/exploded.jpg" width="560" height="392" alt="Exploded isometric"><figcaption>Exploded isometric</figcaption></figure>
+    </section>
+
+    <section class="trail" data-kind="architecture">
+      <h2><a href="projects/weightless-footprints.html">Weightless Footprints</a></h2>
+      <p>Modular housing in Carlton that rests lightly on the ground, adapts as families change and can be moved.</p>
+      <figure style="--x: 1930; --y: 2020; --w: 260"><img src="images/map/weightless-footprints/perspective.jpg" width="436" height="560" alt="Red line perspective drawing of the shared street"><figcaption>Shared street, 1:20 perspective</figcaption></figure>
+      <figure style="--x: 2320; --y: 2110; --w: 310"><img src="images/map/weightless-footprints/axonometric.jpg" width="560" height="527" alt="Axonometric of the red housing among grey terraces"><figcaption>Axonometric</figcaption></figure>
+      <figure style="--x: 2730; --y: 2130; --w: 140"><img src="images/map/weightless-footprints/over-a-century.jpg" width="247" height="560" alt="Stacked axonometrics of one dwelling as it changes over time"><figcaption>The dwelling over a century</figcaption></figure>
+      <figure style="--x: 2940; --y: 2190; --w: 120"><img src="images/map/weightless-footprints/massing.jpg" width="180" height="560" alt="Four arrangements of small blue foam blocks"><figcaption>Massing studies</figcaption></figure>
+      <figure style="--x: 2480; --y: 2540; --w: 340"><img src="images/map/weightless-footprints/section.jpg" width="560" height="309" alt="Section"><figcaption>Section</figcaption></figure>
+      <figure style="--x: 2060; --y: 2530; --w: 270"><img src="images/map/weightless-footprints/aerial.jpg" width="560" height="399" alt="Site analysis, with the site in red"><figcaption>Site analysis, with the site in red</figcaption></figure>
+      <figure style="--x: 1650; --y: 2480; --w: 270"><img src="images/map/weightless-footprints/units.jpg" width="560" height="414" alt="The unit plans"><figcaption>The unit plans</figcaption></figure>
+      <figure style="--x: 1210; --y: 2650; --w: 350"><img src="images/map/weightless-footprints/model-1.jpg" width="560" height="259" alt="Model, from the street"><figcaption>Model, from the street</figcaption></figure>
+      <figure style="--x: 1430; --y: 2160; --w: 320"><img src="images/map/weightless-footprints/model-2.jpg" width="560" height="333" alt="Model, from above"><figcaption>Model, from above</figcaption></figure>
+    </section>
+
+    <section class="trail" data-kind="architecture">
+      <h2><a href="projects/tectonics-studies.html">Tectonics Studies</a></h2>
+      <p>An exhibition building on Flinders Street that opens its ground floor to the city.</p>
+      <figure style="--x: 260; --y: 1800; --w: 310"><img src="images/map/tectonics-studies/render.jpg" width="560" height="559" alt="Pale concrete exhibition building with deep window shrouds and a shallow arch at street level"><figcaption>From the corner of Flinders Street</figcaption></figure>
+      <figure style="--x: 0; --y: 1870; --w: 120"><img src="images/map/tectonics-studies/section.jpg" width="189" height="560" alt="Part section, 1:20"><figcaption>Part section, 1:20</figcaption></figure>
+      <figure style="--x: 740; --y: 2400; --w: 210"><img src="images/map/tectonics-studies/ground.jpg" width="482" height="560" alt="Ground floor plan, 1:100"><figcaption>Ground floor plan, 1:100</figcaption></figure>
+      <figure style="--x: 710; --y: 1990; --w: 230"><img src="images/map/tectonics-studies/axonometric.jpg" width="483" height="560" alt="Façade detail, 1:10 axonometric"><figcaption>Façade detail, 1:10 axonometric</figcaption></figure>
+      <figure style="--x: 1030; --y: 1830; --w: 210"><img src="images/map/tectonics-studies/sketch-2.jpg" width="534" height="560" alt="Sketch section"><figcaption>Sketch section</figcaption></figure>
+      <figure style="--x: 1100; --y: 2170; --w: 180"><img src="images/map/tectonics-studies/sketch-1.jpg" width="373" height="560" alt="Early sketch of the corner"><figcaption>Early sketch of the corner</figcaption></figure>
+    </section>
+  </div>
+  <div class="gauge">
+    <button data-zoom="in" aria-label="Closer">+</button>
+    <i></i>
+    <button data-zoom="out" aria-label="Further away">−</button>
+  </div>
+</div>
+
+<!-- THE GRID. Each project is one block that starts with <a class="card"> and ends with </a>.
      Move a block to change the order. The numbers and counts update by themselves.
      data-kind is either "architecture" or "creative". -->
 <main id="content" class="wall">
