@@ -114,16 +114,20 @@ Pressing any picture on a project page opens it full screen, with all the page's
 
 ## The 3D model
 
-The Unkept page has a 3D model of one archive. It opens full screen and downloads only when someone presses "View in 3D". On the page it is the block that starts with `<div class="model"`. Move that block to move the model, or delete it to remove the model.
+The Unkept page has a 3D model of one archive that comes apart as you scroll. "View in 3D" opens the same model full screen, to turn and zoom. On the page it is the block that starts with `<section class="model apart"`. Move that block to move the model, or delete it to remove the model. The names and short lines that appear at each step are the `<li>` lines inside it.
 
 The files are in the `model` folder:
 
+- `apart.js` is the scrolling version. At the top you can change how long the scroll takes, how springy it feels, and how far each part moves.
+- `model.js` is the full screen view. At the top you can change where the view starts.
+- `scene.js` is how the model is drawn. At the top you can change how strong the lines are.
+- `model.css` is how the page and the screen around it look.
 - `unkept-archive.bin` is the archive itself, a light copy made from the Rhino file.
-- `model.js` is how it opens and moves. At the top you can change where the view starts and how strong the lines are.
-- `model.css` is how the screen around it looks.
-- `three.js` is the free library that draws it. Don't edit it.
+- `three.js` and `motion.js` are the free libraries that draw it and follow the scrolling. Don't edit them.
 
-After changing `model.js` or `model.css`, raise the number after `?v=` beside its name in `projects/unkept.html`.
+The model downloads when someone gets near it. People who ask their device for less motion see a still picture, `images/unkept/model-apart.jpg`, and the list of parts.
+
+After changing one of these files, raise the number after `?v=` beside its name in `projects/unkept.html`. For `scene.js` the number is at the top of `apart.js` and `model.js`: change it in both, then raise their numbers too.
 
 ## Change colours, sizes or spacing
 

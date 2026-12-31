@@ -31,3 +31,23 @@ html:has(.stage[open]) { overflow: hidden; }
 .stage .space p:empty { display: none; }
 @media (prefers-reduced-motion: no-preference) { .stage[open] { animation: appear 0.3s; } }
 @media (max-width: 760px) { .stage .foot { flex-wrap: wrap; gap: 0 24px; font-size: 14px; } .stage .foot p { flex-basis: 100%; } }
+
+/* The archive that comes apart as you scroll. The section is several screens tall, and what is inside .hold stays put while you pass it. */
+.apart.tall { height: calc(var(--length) * 100vh); }
+.apart .hold { display: grid; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr) auto; column-gap: 24px; align-items: end; }
+.apart.tall .hold { position: sticky; top: 0; height: 100vh; height: 100svh; padding: 24px 0 18px; }
+.apart .space { position: relative; grid-column: 1 / -1; min-height: 0; }
+.apart.tall .space { height: 100%; }
+.apart.tall .space img { position: absolute; inset: 0; height: 100%; object-fit: contain; }
+.apart.ready picture { display: none; }
+.apart canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.apart ol { margin: 0; padding: 0 0 11px; list-style: none; color: var(--quiet); }
+.apart li strong { display: block; color: var(--ink); }
+.apart li:not(:last-child) { margin-bottom: 14px; }
+.apart:not(.tall) li:first-child { display: none; }   /* no scrolling to announce in the still version */
+.apart.tall ol { display: grid; }
+.apart.tall li { grid-area: 1 / 1; margin: 0; opacity: 0; }
+.apart.tall li.now { opacity: 1; }
+.apart button { width: auto; }
+@media (prefers-reduced-motion: no-preference) { .apart li { transition: opacity 0.35s; } }
+@media (max-width: 760px) { .apart.tall .hold { padding-bottom: 58px; } }   /* clears the Light / Dark switch */

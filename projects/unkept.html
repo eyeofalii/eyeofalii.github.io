@@ -22,8 +22,9 @@
   <link rel="stylesheet" href="../mode.css?v=5">
   <script src="../mode.js?v=5"></script>
   <script src="../site.js?v=5"></script>
-  <link rel="stylesheet" href="../model/model.css?v=1">
-  <script type="module" src="../model/model.js?v=2"></script>
+  <link rel="stylesheet" href="../model/model.css?v=2">
+  <script type="module" src="../model/model.js?v=3"></script>
+  <script type="module" src="../model/apart.js?v=1"></script>
 </head>
 <body>
 
@@ -99,13 +100,28 @@
       <figcaption>Deposit</figcaption>
     </figure>
 
-    <!-- The 3D model. It opens full screen, and downloads only when pressed. -->
-    <div class="model" id="model" style="--start: 2; --span: 8" data-model="../model/unkept-archive.bin?v=2" data-name="Deposit archive">
-      <button>
-        <img class="drawing" src="../images/unkept/model-3d.jpg" width="1600" height="1000" alt="White 3D model of the deposit archive drawn in thin black lines" loading="lazy">
-        <span class="go">View in 3D</span>
-      </button>
-    </div>
+    <!-- The archive that comes apart as you scroll. One <li> for each step; the movements are in model/apart.js. -->
+    <section class="model apart" id="model" style="--start: 1; --span: 9" data-model="../model/unkept-archive.bin?v=3" data-name="Deposit archive" aria-label="How an archive is put together">
+      <div class="hold">
+        <div class="space">
+          <picture>
+            <source media="(prefers-reduced-motion: reduce)" srcset="../images/unkept/model-apart.jpg">
+            <img class="drawing" src="../images/unkept/model-3d.jpg" width="1600" height="1000" alt="White 3D model of the deposit archive drawn in thin black lines" loading="lazy">
+          </picture>
+        </div>
+        <ol>
+          <li class="now"><strong>One archive</strong> Keep scrolling to take it apart</li>
+          <li><strong>Roof</strong> Corten steel ribs over fibreglass sheets</li>
+          <li><strong>Rails</strong> Aluminium, hung from the beams</li>
+          <li><strong>Louvres</strong> Weathered timber on hinged steel frames</li>
+          <li><strong>Glass</strong> Fixed panes and sliding doors</li>
+          <li><strong>Shelves and crates</strong> For what people decide to keep</li>
+          <li><strong>Floor</strong> Decking on steel sheet</li>
+          <li><strong>Steel frame</strong> It carries everything else</li>
+        </ol>
+        <button><span class="go">View in 3D</span></button>
+      </div>
+    </section>
 
     <figure style="--start: 1; --span: 3">
       <img class="drawing" src="../images/unkept/oblique-canvas.jpg" width="1000" height="1350" alt="Oblique plan of the canvas archive" loading="lazy">
