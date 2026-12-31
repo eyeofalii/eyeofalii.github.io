@@ -14,6 +14,8 @@
   --thumb: 58%;            /* size of the project pictures */
   --zoom: 1.15;            /* how much a project picture grows under the mouse (1 = not at all) */
   --blur: 3px;             /* how blurry the other projects get (0px = not at all) */
+  --name: 32;              /* size of the project names on the map. They grow and shrink with the pictures */
+  --tint: 0.05;            /* the light grey over the squares on the map, so white drawings read as squares (0 = none) */
   --gap: 24px;             /* space between columns */
   --row: 88px;             /* space between pictures on a project page */
   --fade: 0.6s;            /* how long the change between pages takes */
@@ -112,6 +114,119 @@ site-footer div { display: flex; flex-wrap: wrap; gap: 0 24px; margin-bottom: -1
   text-underline-offset: 4px;
 }
 .filter button:hover, .filter button[aria-pressed="true"] { text-decoration: underline; }
+
+/* ---------- The map on the projects page ---------- */
+[data-view="map"] .wall, [data-view="map"] .projects site-footer { display: none; }
+[data-view="grid"] .map, [data-view="grid"] .tools { display: none; }
+
+.views { position: absolute; z-index: 4; top: 18px; left: 50%; translate: -50% 0; display: flex; gap: 20px; }
+
+.tools .filter { gap: 0 28px; }
+[data-view="map"] .tools {
+  position: fixed;
+  z-index: 3;
+  inset: auto 0 0;
+  padding: 40px clamp(16px, 2vw, 28px) 18px;
+  background: linear-gradient(transparent, var(--paper) 60%);
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 0 24px;
+  pointer-events: none;
+}
+[data-view="map"] .tools button { pointer-events: auto; }
+.note { max-width: 40ch; min-height: 4.2em; display: flow-root; align-content: end; }
+
+[data-view="map"] .projects { overflow: hidden; }
+[data-view="map"] .projects site-header { position: relative; z-index: 3; }
+.map { position: fixed; inset: 0; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; }
+.map.moving { cursor: grabbing; }
+.map::after {                        /* pictures blur as they pass under the menu */
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 104px;
+  pointer-events: none;
+  background: linear-gradient(rgb(255 255 255 / 0.8), transparent);
+  -webkit-backdrop-filter: blur(9px);
+  backdrop-filter: blur(9px);
+  -webkit-mask: linear-gradient(#000 50%, transparent);
+  mask: linear-gradient(#000 50%, transparent);
+}
+html:not(.ready) .world { visibility: hidden; }
+.world { position: absolute; top: 0; left: 0; width: 0; height: 0; transform-origin: 0 0; }
+.world svg { position: absolute; width: 1px; height: 1px; overflow: visible; pointer-events: none; }
+.line { fill: none; stroke: var(--ink); stroke-width: calc(1.8px / var(--z, 1)); stroke-linecap: round; opacity: 0; }   /* hidden until you point at a picture */
+.line.on { opacity: 1; }
+
+.world figure, .world h2 { position: absolute; left: calc(var(--x) * 1px); top: calc(var(--y) * 1px); }
+.world figure { width: calc(var(--w) * 1px); aspect-ratio: 1; cursor: pointer; }
+.world img {                         /* the whole picture, cropped to its square */
+  position: absolute;
+  left: calc(var(--whole-x) * -1);
+  top: calc(var(--whole-y) * -1);
+  width: var(--whole-w);
+  height: var(--whole-h);
+  max-width: none;
+  clip-path: inset(var(--whole-y) calc(var(--whole-w) - var(--whole-x) - var(--w) * 1px) calc(var(--whole-h) - var(--whole-y) - var(--w) * 1px) var(--whole-x));
+}
+.near img { clip-path: inset(0); }
+.world figure::before { content: ""; position: absolute; z-index: 1; inset: 0; background: rgb(0 0 0 / var(--tint)); pointer-events: none; }
+.near::before { opacity: 0; }
+.moving figure { cursor: grabbing; }
+.world h2 {                          /* the project's name: fixed under its first picture, and the same scale as the pictures */
+  z-index: 1;
+  margin: 0;
+  font: inherit;
+  font-size: calc(var(--name) * 1px);
+  white-space: nowrap;
+  opacity: 0;                        /* hidden until you point at one of the project's pictures */
+  pointer-events: none;
+}
+.trail.on h2 { opacity: 1; pointer-events: auto; }
+.world h2 a { display: block; padding: 0.3em 0 0.4em; background: var(--paper) content-box; }
+.trail > p { display: none; }
+.world figcaption {                  /* only shown under the picture you have gone to */
+  position: absolute;
+  top: calc(var(--whole-h) - var(--whole-y));
+  left: calc(var(--whole-x) * -1);
+  width: calc(var(--whole-w) * var(--z, 1));
+  margin: 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  scale: calc(1 / var(--z, 1));
+  transform-origin: 0 0;
+  visibility: hidden;
+  opacity: 0;
+}
+.world figcaption > * { padding: 10px 0; }
+.world figcaption a { flex: none; color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+.near { z-index: 2; }
+.near figcaption { visibility: visible; opacity: 1; }
+.world figcaption > * { background: rgb(255 255 255 / 0.85); }
+.trail:has(.near) h2 { visibility: hidden; }
+
+.pointing .trail:not(.on) figure { filter: blur(var(--blur)); }
+.world figure::after { content: ""; position: absolute; z-index: 1; inset: 0; background: var(--paper); opacity: 0; }   /* a white veil, for the pictures that step back */
+.pointing .trail:not(.on) figure::after, .pointing:has(.near) figure:not(.near)::after { opacity: 0.5; }
+.trail.off > *, .line.off, .pointing .line.off { opacity: 0; pointer-events: none; visibility: hidden; }
+
+.gauge { position: absolute; z-index: 1; right: clamp(4px, 1vw, 16px); top: 50%; translate: 0 -50%; display: grid; justify-items: center; background: var(--paper); cursor: default; }
+.gauge i { position: relative; width: 1px; height: 72px; background: var(--line); }
+.gauge i::after { content: ""; position: absolute; left: -5px; bottom: calc(var(--level, 0) * 100%); width: 11px; height: 1px; background: var(--ink); }
+.gauge button, .views button {
+  min-height: 43px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  text-underline-offset: 4px;
+}
+.gauge button { width: 44px; font-size: 20px; }
+.views button:hover, .views button[aria-pressed="true"] { text-decoration: underline; }
 
 /* ---------- Project pages ----------
    The page is 12 columns: 3 for the title, 9 for the pictures.
@@ -213,6 +328,14 @@ html:has(.viewer[open]) { overflow: hidden; }
   .card.off { display: none; }
   .filter { gap: 0 8px; }
   .filter button { font-size: 14px; }
+  .tools .filter { gap: 0; justify-content: space-between; }
+  .tools .filter button { font-size: 13px; }
+  [data-view="map"] .tools { display: block; padding-bottom: 8px; background: linear-gradient(transparent, var(--paper) 30%); }
+  .map:has(.near) .gauge { visibility: hidden; }
+  .gauge { right: 0; background: rgb(255 255 255 / 0.85); }
+  .gauge i { display: none; }
+  .note { min-height: 0; }
+  .views { top: 58px; left: 16px; translate: none; }
 
   .project, .gallery, .columns { display: flex; flex-direction: column; align-items: stretch; gap: 48px; }
   .intro { position: static; }
@@ -228,6 +351,9 @@ html:has(.viewer[open]) { overflow: hidden; }
   .viewer[open] { animation: appear 0.3s; }
   @keyframes appear { from { opacity: 0; } }
   .card { transition: filter 0.4s, opacity 0.4s; }
+  .world figure, .world figure::before, .world figure::after, .world h2, .line, .world figcaption { transition: filter 0.4s, opacity 0.4s, visibility 0.4s; }
+  .world img { transition: clip-path 0.6s cubic-bezier(0.2, 0, 0.1, 1); }
+  .near figcaption { transition-delay: 0.7s; }   /* waits until the picture has stopped growing */
   .card span { transition: scale 0.5s cubic-bezier(0.2, 0, 0.1, 1); }
 
   @view-transition { navigation: auto; }

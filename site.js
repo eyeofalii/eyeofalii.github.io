@@ -188,6 +188,8 @@ function clearPhoto() {
 function markPhoto(project) {
   const photo = here
     ? document.querySelector('.gallery img')
+    : document.documentElement.dataset.view === 'map'
+    ? [...document.querySelectorAll('.trail')].find(trail => nameOf(trail.querySelector('a').href) === project)?.querySelector('figure:first-of-type:not(:has(~ .near)) img')
     : [...document.querySelectorAll('.card:not(.off)')].find(card => nameOf(card.href) === project)?.querySelector('img');
   if (!photo) return;
   const box = photo.getBoundingClientRect();

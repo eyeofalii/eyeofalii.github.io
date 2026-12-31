@@ -15,12 +15,13 @@ Tip: Cmd + Z undoes. Keep a copy of the folder before a big change.
 | File | What it holds |
 | --- | --- |
 | `index.html` | The intro page with the drawing |
-| `projects.html` | All your projects |
+| `projects.html` | All your projects, as a map and as a grid |
 | `about.html`, `contact.html` | About and Contact |
 | `projects/` | One file for each project |
-| `images/` | One folder of pictures for each project, plus `home` for the pictures on the projects page |
+| `images/` | One folder of pictures for each project, plus `home` for the pictures in the grid and `map` for the pictures on the map |
 | `style.css` | Colours, text sizes and spacing. The easy settings are at the top |
 | `site.js` | The words in the menu and footer |
+| `map.js` | How the map moves and how its line is drawn. The easy settings are at the top |
 
 ## Change some words
 
@@ -63,9 +64,27 @@ On phones the pictures stack by themselves, one under another.
 4. In the copy, delete the line with `noindex` near the top, so that search engines can find the page.
 5. Put one picture for the projects page in `images/home`.
 6. In `projects.html`, copy one whole block from `<a class="card"` to `</a>`, then change its link, picture and name. Set `data-kind` to `architecture` or `creative`.
-7. In the project that comes before it, change the `Next:` link near the bottom.
+7. To put it on the map too, copy one whole `<section class="trail"` block and change it the same way. See "Change the map".
+8. In the project that comes before it, change the `Next:` link near the bottom.
 
 The numbers on the projects page and the counts in the filter update by themselves.
+
+## Change the map
+
+The projects page can be looked at as a map or as a grid. On the map, every picture is one line in `projects.html`:
+
+```html
+<figure style="--x: 1470; --y: 1120; --w: 390"><img src="images/map/unkept/exterior.jpg" width="560" height="400" ...
+```
+
+- `--x` is how far the picture is from the left, `--y` how far from the top, and `--w` how big its square is. Change them and the line follows.
+- Every picture is cropped to a square from its middle, and shown whole when someone goes up close. To crop from another part, add `; --focus: 0` (the left or top end) up to `; --focus: 1` (the right or bottom end).
+- The line and the project's name only show when someone points at a picture. The size of the names is `--name` at the top of `style.css`.
+- The line visits a project's pictures in the order they are written. Move a `<figure>` up or down to change its route.
+- Map pictures are small copies, 440 pixels on the short side, so the map stays quick. Keep the same folder and file name as the large one in `images`: the large one is shown when someone goes up close.
+- `width` and `height` are needed here, because the crop is worked out from them.
+
+At the top of `map.js` you can change how close the map starts, how much the line wanders, the size of its loops and how long it takes to draw.
 
 ## Change the intro page
 
@@ -73,7 +92,7 @@ Everything on it is in `index.html`. The words are near the middle, inside `<div
 
 ## Remove or reorder projects
 
-In `projects.html`, delete or move the project's whole block, from `<a class="card"` to `</a>`. Then fix the `Next:` links.
+In `projects.html`, delete or move the project's whole block, from `<a class="card"` to `</a>`, and its `<section class="trail"` block on the map. Then fix the `Next:` links.
 
 ## The full screen viewer
 
