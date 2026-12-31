@@ -123,7 +123,7 @@ The files are in the `model` folder:
 - `model.css` is how the screen around it looks.
 - `three.js` is the free library that draws it. Don't edit it.
 
-After changing `model.js` or `model.css`, raise the `?v=1` number beside its name in `projects/unkept.html`.
+After changing `model.js` or `model.css`, raise the number after `?v=` beside its name in `projects/unkept.html`.
 
 ## Change colours, sizes or spacing
 

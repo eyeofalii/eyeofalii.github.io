@@ -103,14 +103,15 @@ function build(T, parts, space) {
   // Flat paper faces, a little darker on the sides that turn away, so the shape reads.
   const paper = { value: new T.Color() }, shade = { value: new T.Color() }, ink = { value: new T.Color() }, strength = { value: 1 };
   const face = (extra, more = {}) => new T.ShaderMaterial({
-    uniforms: { paper, shade }, side: T.DoubleSide, polygonOffset: true, polygonOffsetFactor: 1.5, polygonOffsetUnits: 2, ...more,
+    uniforms: { paper, shade }, side: T.DoubleSide, ...more,
     vertexShader: `varying vec3 at; void main() { vec4 p = modelMatrix * instanceMatrix * vec4(position, 1.0); at = p.xyz; gl_Position = projectionMatrix * viewMatrix * p; }`,
     fragmentShader: `uniform vec3 paper, shade; varying vec3 at;
       void main() { vec3 n = abs(normalize(cross(dFdx(at), dFdy(at)))); float dark = n.x * 0.55 + n.z * 1.0; gl_FragColor = vec4(mix(paper, shade, dark), ${extra}); }`,
   });
+  // Lines sit a hair in front of their faces, or the two would flicker.
   const line = close => new T.ShaderMaterial({
     uniforms: { ink, strength, close: { value: close } }, transparent: true, depthWrite: false,
-    vertexShader: `uniform float close; varying float fade; void main() { vec4 p = modelViewMatrix * vec4(position, 1.0); fade = clamp(close / -p.z, 0.0, 1.0); gl_Position = projectionMatrix * p; }`,
+    vertexShader: `uniform float close; varying float fade; void main() { vec4 p = modelViewMatrix * vec4(position, 1.0); fade = clamp(close / -p.z, 0.0, 1.0); p.xyz *= 1.0 - max(0.0004, 0.006 / max(0.3, -p.z)); gl_Position = projectionMatrix * p; }`,
     fragmentShader: `uniform vec3 ink; uniform float strength; varying float fade; void main() { gl_FragColor = vec4(ink, strength * fade); }`,
   });
   const solid = face('1.0'), glass = face('0.25', { transparent: true, depthWrite: false }), dark = line(1000), soft = line(CLOSE);
@@ -155,7 +156,16 @@ function build(T, parts, space) {
 
   // Draws only when something changed, so it doesn't drain a phone.
   let asked = 0;
-  const draw = () => { asked = 0; controls.update(); renderer.render(scene, camera); };
+  const draw = () => {
+    asked = 0;
+    controls.update();
+    // Measures depth only around the building, so parts under the roof don't show through it from far away.
+    const far = camera.position.length();
+    camera.near = Math.max(0.3, far - 16);
+    camera.far = far + 16;
+    camera.updateProjectionMatrix();
+    renderer.render(scene, camera);
+  };
   const ask = () => { asked ||= requestAnimationFrame(draw); };
   controls.addEventListener('change', ask);
 
