@@ -19,6 +19,25 @@
   --gap: 24px;             /* space between columns */
   --row: 88px;             /* space between pictures on a project page */
   --fade: 0.6s;            /* how long the change between pages takes */
+
+  color-scheme: light dark;
+  --shade: 0 0 0;          /* what the squares on the map are shaded with */
+}
+
+/* DARK MODE: the same colours for people whose device or browser is set to dark.
+   Pictures marked class="drawing" (black lines on white) are inverted: white lines on the dark page.
+   Photos and renders stay as they are. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #141414;
+    --ink: #ededed;
+    --quiet: #9b9b9b;
+    --line: #333333;
+    --shade: 255 255 255;
+  }
+  /* invert: swaps black and white. brightness: makes faint lines stronger.
+     contrast: brings black up to the colour of the page. hue-rotate and saturate: keep red red. */
+  .drawing { filter: invert(1) brightness(1.8) contrast(0.843) hue-rotate(180deg) saturate(1.25); }
 }
 
 /* The typeface. The file lives in the fonts folder. */
@@ -147,7 +166,7 @@ site-footer div { display: flex; flex-wrap: wrap; gap: 0 24px; margin-bottom: -1
   inset: 0 0 auto;
   height: 104px;
   pointer-events: none;
-  background: linear-gradient(rgb(255 255 255 / 0.8), transparent);
+  background: linear-gradient(color-mix(in srgb, var(--paper) 80%, transparent), transparent);
   -webkit-backdrop-filter: blur(9px);
   backdrop-filter: blur(9px);
   -webkit-mask: linear-gradient(#000 50%, transparent);
@@ -171,7 +190,7 @@ html:not(.ready) .world { visibility: hidden; }
   clip-path: inset(var(--whole-y) calc(var(--whole-w) - var(--whole-x) - var(--w) * 1px) calc(var(--whole-h) - var(--whole-y) - var(--w) * 1px) var(--whole-x));
 }
 .near img { clip-path: inset(0); }
-.world figure::before { content: ""; position: absolute; z-index: 1; inset: 0; background: rgb(0 0 0 / var(--tint)); pointer-events: none; }
+.world figure::before { content: ""; position: absolute; z-index: 1; inset: 0; background: rgb(var(--shade) / var(--tint)); pointer-events: none; }
 .near::before { opacity: 0; }
 .moving figure { cursor: grabbing; }
 .world h2 {                          /* the project's name: fixed under its first picture, and the same scale as the pictures */
@@ -204,11 +223,11 @@ html:not(.ready) .world { visibility: hidden; }
 .world figcaption a { flex: none; color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
 .near { z-index: 2; }
 .near figcaption { visibility: visible; opacity: 1; }
-.world figcaption > * { background: rgb(255 255 255 / 0.85); }
+.world figcaption > * { background: color-mix(in srgb, var(--paper) 85%, transparent); }
 .trail:has(.near) h2 { visibility: hidden; }
 
 .pointing .trail:not(.on) figure { filter: blur(var(--blur)); }
-.world figure::after { content: ""; position: absolute; z-index: 1; inset: 0; background: var(--paper); opacity: 0; }   /* a white veil, for the pictures that step back */
+.world figure::after { content: ""; position: absolute; z-index: 1; inset: 0; background: var(--paper); opacity: 0; }   /* a veil the colour of the page, for the pictures that step back */
 .pointing .trail:not(.on) figure::after, .pointing:has(.near) figure:not(.near)::after { opacity: 0.5; }
 .trail.off > *, .line.off, .pointing .line.off { opacity: 0; pointer-events: none; visibility: hidden; }
 
@@ -332,7 +351,7 @@ html:has(.viewer[open]) { overflow: hidden; }
   .tools .filter button { font-size: 13px; }
   [data-view="map"] .tools { display: block; padding-bottom: 8px; background: linear-gradient(transparent, var(--paper) 30%); }
   .map:has(.near) .gauge { visibility: hidden; }
-  .gauge { right: 0; background: rgb(255 255 255 / 0.85); }
+  .gauge { right: 0; background: color-mix(in srgb, var(--paper) 85%, transparent); }
   .gauge i { display: none; }
   .note { min-height: 0; }
   .views { top: 58px; left: 16px; translate: none; }

@@ -14,7 +14,8 @@
   font-display: block;
 }
 
-:root { color-scheme: light; --paper: #ffffff; --ink: #141414; --quiet: #666666; }
+:root { color-scheme: light dark; --paper: #ffffff; --ink: #141414; --quiet: #666666; }
+@media (prefers-color-scheme: dark) { :root { --paper: #141414; --ink: #ededed; --quiet: #9b9b9b; } }   /* dark mode, the same colours as in style.css */
 * { box-sizing: border-box; }
 html, body { margin: 0; background: var(--paper); }
 body {
@@ -109,7 +110,7 @@ nav a { padding: 11px 0; }
       <path class="line climber" d="M634,588 L651,603 L645,619"/>
       <path class="line climber" d="M638,623 L617,607 L612,620 L601,620"/>
       <path class="line climber" d="M639,623 L627,643 L611,640 L601,648"/>
-      <path class="line climber" style="fill:#141414" d="M638,562 C647,561 650,575 641,577 C631,578 628,563 638,562"/>
+      <path class="line climber" style="fill:var(--ink)" d="M638,562 C647,561 650,575 641,577 C631,578 628,563 638,562"/>
       <!-- Unkept -->
       <path class="line" d="M622,740 L623,723 L634,722 L635,667 L646,667 L646,722 L657,722 L658,667 L669,667 L669,722 L680,722 L681,667 L692,667 L692,722 L703,722 L704,667 L786,666 L785,722 L704,723"/>
       <path class="line" d="M785,722 L806,722 L806,740"/>
@@ -123,9 +124,9 @@ nav a { padding: 11px 0; }
     </g>
     <path class="line" id="tail"/>
     <g id="pencil">
-      <path fill="#141414" d="M30,-10 L112,-10 L112,10 L30,10 L24,5 L30,0 L24,-5 Z"/>
+      <path style="fill:var(--ink)" d="M30,-10 L112,-10 L112,10 L30,10 L24,5 L30,0 L24,-5 Z"/>
       <path class="line" fill="none" stroke-width="2.5" d="M28,-9 L2,0 L28,9 M116,-10 L126,-10 C132,-9 132,9 126,10 L116,10 Z"/>
-      <path fill="#141414" d="M0,0 L11,-4 L11,4 Z"/>
+      <path style="fill:var(--ink)" d="M0,0 L11,-4 L11,4 Z"/>
     </g>
   </svg>
 
