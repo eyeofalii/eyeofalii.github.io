@@ -328,7 +328,7 @@ figcaption { margin-top: 10px; color: var(--quiet); }
   max-width: none;
   max-height: none;
   margin: 0;
-  padding: 18px 0 52px;
+  padding: 18px 0 58px;
   border: 0;
   background: var(--paper);
   color: var(--ink);
@@ -408,7 +408,7 @@ html:has(.viewer[open]) { overflow: hidden; }
   .filter button { font-size: 14px; }
   .tools .filter { gap: 0; justify-content: space-between; }
   .tools .filter button { font-size: 13px; }
-  [data-view="map"] .tools { display: block; padding-bottom: 50px; background: linear-gradient(transparent, var(--paper) 30%); }
+  [data-view="map"] .tools { display: block; padding-bottom: 54px; background: linear-gradient(transparent, var(--paper) 30%); }
   .map:has(.near) .gauge { visibility: hidden; }
   .gauge { right: 0; background: color-mix(in srgb, var(--paper) 85%, transparent); }
   .gauge i { display: none; }

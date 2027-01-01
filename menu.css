@@ -5,13 +5,17 @@
    Info table on the project pages. The links and the tracks are in
    menu.js. The colours come from style.css and mode.css.
    ------------------------------------------------------------ */
+/* --edge is the margin of every page. --gap-out is the space between the open box and the edges
+   of the window. The box is worked out from both, so that Close sits exactly where Menu was. */
+:root { --edge: clamp(16px, 2vw, 28px); --gap-out: clamp(8px, var(--edge) - 15px, 13px); }
+
 .menu {
   --label: 72px;           /* how wide the grey words on the left are */
   --thin: var(--line, #e2e2e2);   /* the thin lines. The home page has no --line of its own */
   position: fixed;
   z-index: 6;
-  right: clamp(16px, 2vw, 28px);
-  bottom: 10px;
+  right: var(--edge);
+  bottom: calc(var(--gap-out) + 1px);
   color: var(--ink);
   font: 15px/1.4 "Instrument Sans", Helvetica, Arial, sans-serif;
 }
@@ -35,9 +39,8 @@
 .menu .knob { display: block; margin: 0 -10px 0 auto; padding: 0 10px; background: color-mix(in srgb, var(--paper) 85%, transparent); }
 .menu:not(.open) .case { display: none; }
 
-/* The box it opens into. --gap-out is the space between the box and the edges of the window. */
+/* The box it opens into */
 .menu.open {
-  --gap-out: 20px;
   right: var(--gap-out);
   bottom: var(--gap-out);
   width: min(360px, 100vw - 2 * var(--gap-out));
@@ -45,7 +48,7 @@
   max-height: calc(100dvh - 2 * var(--gap-out));
   display: flex;
   flex-direction: column;
-  padding: 4px 16px 0;
+  padding: 4px calc(var(--edge) - var(--gap-out) - 1px) 0;
   border: 1px solid var(--thin);
   background: var(--paper);
 }
@@ -92,7 +95,7 @@
   .menu .pages a, .menu .colours button { min-height: 42px; }
   .menu .pages::before, .menu .colours::before { padding-top: 10px; }
 }
-@media (max-width: 760px) { .menu { bottom: 4px; } .menu.open { --gap-out: 12px; } }
+@media (max-width: 480px) { .menu.open { width: calc(100vw - 2 * var(--gap-out)); } }
 @media (prefers-reduced-motion: no-preference) {
   .menu.open { animation: menu-open 0.35s cubic-bezier(0.2, 0, 0.1, 1); }
   [data-view="map"] .tools .filter { transition: opacity 0.3s, visibility 0.3s; }
@@ -101,5 +104,5 @@
 @media print { .menu { display: none; } }
 
 /* The map has words in the same corner: room for the button, and out of the way while the menu is open. */
-@media (min-width: 761px) { [data-view="map"] .tools { padding-right: calc(clamp(16px, 2vw, 28px) + 112px); } }
+@media (min-width: 761px) { [data-view="map"] .tools { padding-right: calc(var(--edge) + 112px); padding-bottom: calc(var(--gap-out) + 1px); } }
 [data-view="map"]:has(.menu.open:not(.closing)) .tools .filter { visibility: hidden; opacity: 0; }
