@@ -47,6 +47,7 @@
 /* The button */
 .menu .knob { display: block; margin: 0 -10px 0 auto; padding: 0 10px; }
 .menu:not(.open) .case { display: none; }
+.menu.open { width: auto; }          /* only as wide as its word, so the words beside it can still be pressed */
 
 /* The box that opens above it. Menu changes to Close, and the words beside it stay in view. */
 .menu .case {
