@@ -189,7 +189,7 @@ The tracks are the list called `tracks` at the top of `menu.js`, and they play i
 
 - Only use music whose licence allows it on a website. If the licence asks to be named, as Creative Commons Attribution does, add `licence: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/',` to the block.
 - To remove a track, delete its block and its file.
-- `LOUDNESS` is how loud it plays, from 0 to 1.
+- `START_LOUDNESS` is how loud it starts, from 0 to 9. Quieter and Louder in the menu change it. They don't show on iPhones, which only use their own volume buttons.
 
 The four tracks here are CC0, which means free for any use. Each one's page is in the list.
 

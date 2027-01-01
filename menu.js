@@ -38,7 +38,7 @@
       page: 'https://opengameart.org/content/yoiyami-core-theme-%E2%80%93-deep-blue-ambient-piano',
     },
   ];
-  const LOUDNESS = 0.4;   // 0 is silent, 1 is full. iPhones leave this to their own buttons
+  const START_LOUDNESS = 5;   // 0 is silent, 9 is full
 
 
   /* ---------- The working parts ---------- */
@@ -50,10 +50,11 @@
   // What was playing, kept while someone moves between pages in this tab.
   const read = (box, name) => { try { return JSON.parse(box().getItem(name)); } catch {} };
   const write = (box, name, value) => { try { box().setItem(name, JSON.stringify(value)); } catch {} };
-  const tab = () => sessionStorage;
+  const tab = () => sessionStorage, always = () => localStorage;
   const kept = read(tab, 'music') || {};
   let now = tracks[kept.now] ? kept.now : 0;
   let from = kept.at || 0;    // where to start once the track is ready
+  let loudness = read(always, 'loudness') ?? START_LOUDNESS;
   let wanted = kept.on;       // someone pressed play and has not pressed pause
 
   const clock = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
@@ -79,6 +80,11 @@
           <button class="back">Previous</button>
           <button class="next">Next</button>
           <span class="time"></span>
+        </div>
+        <div class="keys loud">
+          <button class="quieter">Quieter</button>
+          <button class="louder">Louder</button>
+          <span class="level" aria-live="polite"></span>
         </div>
       </div>
     </div>
@@ -147,7 +153,19 @@
     place();
   });
   $('.next').addEventListener('click', () => go(1));
-  sound.volume = LOUDNESS;
+  // iPhones only change loudness with their own buttons and ignore this, so there these words are left out.
+  function setLoudness(to) {
+    loudness = Math.min(9, Math.max(0, to));
+    sound.volume = (loudness / 9) ** 1.6;
+    $('.level').textContent = `Volume ${loudness}`;
+  }
+  const turn = by => { setLoudness(loudness + by); write(always, 'loudness', loudness); };
+  $('.quieter').addEventListener('click', () => turn(-1));
+  $('.louder').addEventListener('click', () => turn(1));
+  setLoudness(loudness);
+  sound.volume = 0.5;
+  if (sound.volume !== 0.5) $('.loud').remove();
+  else setLoudness(loudness);
 
   /* ---------- Opening and closing ---------- */
   const calm = matchMedia('(prefers-reduced-motion: reduce)');

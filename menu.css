@@ -98,7 +98,7 @@ body:has(.menu [aria-expanded="true"]) .tools { background: none; }
 .menu .pages { display: block; }
 .menu .pages div { display: flex; align-items: baseline; gap: 9px; }
 .menu .pages a { padding: 3px 0; font-size: 25px; line-height: 1.25; text-decoration-thickness: 1px; text-underline-offset: 5px; }
-.menu .pages small, .menu .by, .menu .time { color: var(--soft); font-variant-numeric: tabular-nums; }
+.menu .pages small, .menu .by, .menu .time, .menu .level { color: var(--soft); font-variant-numeric: tabular-nums; }
 .menu .pages small { font-size: 13px; }
 .menu .colours button, .menu .keys button { min-height: 35px; margin-right: 20px; }
 .menu .case > .player::before { margin-bottom: 8px; }
