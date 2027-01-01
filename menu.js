@@ -1,11 +1,20 @@
 /* ------------------------------------------------------------
-   THE MUSIC PLAYER
-   The round button in the bottom right corner of every page.
-   Nothing plays, and no music is downloaded, until someone presses play.
-   The tracks play in the order they are written here. The files are
-   in the music folder. How it looks is in music.css.
+   THE MENU IN THE CORNER
+   The black bar in the bottom right corner of every page. It opens
+   into the pages, the Light / Dark switch and the music player.
+   How it looks is in menu.css. What Light and Dark do is in mode.js.
    ------------------------------------------------------------ */
 {
+  // The pages, in order. Add a line to add a link.
+  const pages = [
+    ['Projects', 'projects.html'],
+    ['Drawings', 'drawings.html'],
+    ['About', 'about.html'],
+    ['Contact', 'contact.html'],
+  ];
+
+  // The music. Nothing plays, and no music is downloaded, until someone presses play.
+  // The tracks play in the order they are written here. The files are in the music folder.
   const tracks = [
     {
       file: 'first-light-particles.mp3', length: 132,          // seconds
@@ -33,7 +42,8 @@
 
 
   /* ---------- The working parts ---------- */
-  const folder = new URL('music/', document.currentScript.src).href;
+  const site = new URL('.', document.currentScript.src).href;
+  const folder = `${site}music/`;
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const sound = new Audio();
   sound.preload = 'none';
@@ -58,6 +68,8 @@
     next:  ['x...x', 'xx..x', 'xxx.x', 'xx..x', 'x...x'],
     close: ['x...x', '.x.x.', '..x..', '.x.x.', 'x...x'],
     loud:  ['..x..', 'xxx.x', 'xxx.x', 'xxx.x', '..x..'],
+    light: ['...x...', '.x...x.', '..xxx..', 'x.xxx.x', '..xxx..', '.x...x.', '...x...'],
+    dark:  ['..xxx..', '.xxx...', 'xxx....', 'xxx....', 'xxx...x', '.xxxxx.', '..xxx..'],
     note:  ['..xxxx', '..x..x', '..x..x', '..x..x', 'xxx.xxx', 'xx..xx.'],
   };
   const draw = name => {
@@ -69,24 +81,33 @@
   const clock = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 
   const STEPS = 44;   // dots in the long row
-  const music = document.createElement('section');
-  music.className = 'music';
-  music.setAttribute('aria-label', 'Music');
-  music.innerHTML = `
-    <div class="case" id="music-player">
-      <canvas aria-hidden="true"></canvas>
-      <div aria-live="polite"><div class="name"></div><div class="by"><a class="who" target="_blank" rel="noopener"></a> <a class="terms" target="_blank" rel="noopener"></a></div></div>
-      <input class="where" type="range" min="0" max="${STEPS - 1}" value="0" style="--count: ${STEPS}" aria-label="Place in the track">
-      <div class="time"><span></span><span></span></div>
-      <div class="keys">
-        <button class="back" aria-label="Previous track">${draw('back')}</button>
-        <button class="play"></button>
-        <button class="next" aria-label="Next track">${draw('next')}</button>
-        <label class="loud">${draw('loud')}<input type="range" min="0" max="9" style="--count: 10" aria-label="Volume"></label>
+  const menu = document.createElement('section');
+  menu.className = 'menu';
+  menu.setAttribute('aria-label', 'Menu');
+  // Which link gets the red dot. A project's page belongs to Projects.
+  const here = location.pathname.includes('/projects/') ? 'projects.html' : location.pathname.split('/').pop();
+  const link = ([name, file]) => `<a href="${site}${file}"${here.replace('.html', '') === file.replace('.html', '') ? ' aria-current="page"' : ''}>${name}</a>`;
+  menu.innerHTML = `
+    <div class="case" id="menu-case">
+      <nav class="pages" aria-label="Pages">${pages.map(link).join('')}</nav>
+      <div class="colours" role="group" aria-label="Colours of the site">
+        <button data-colours="light">${draw('light')}Light</button><button data-colours="dark">${draw('dark')}Dark</button>
+      </div>
+      <div class="player" role="group" aria-label="Music">
+        <canvas aria-hidden="true"></canvas>
+        <div aria-live="polite"><div class="name"></div><div class="by"><a class="who" target="_blank" rel="noopener"></a> <a class="terms" target="_blank" rel="noopener"></a></div></div>
+        <input class="where" type="range" min="0" max="${STEPS - 1}" value="0" style="--count: ${STEPS}" aria-label="Place in the track">
+        <div class="time"><span></span><span></span></div>
+        <div class="keys">
+          <button class="back" aria-label="Previous track">${draw('back')}</button>
+          <button class="play"></button>
+          <button class="next" aria-label="Next track">${draw('next')}</button>
+          <label class="loud">${draw('loud')}<input type="range" min="0" max="9" style="--count: 10" aria-label="Volume"></label>
+        </div>
       </div>
     </div>
-    <button class="knob" aria-expanded="false" aria-controls="music-player"><canvas aria-hidden="true"></canvas>${draw('close')}</button>`;
-  const $ = name => music.querySelector(name);
+    <button class="knob" aria-expanded="false" aria-controls="menu-case"><span><canvas aria-hidden="true"></canvas>${draw('close')}</span>Menu</button>`;
+  const $ = name => menu.querySelector(name);
   const where = $('.where'), loud = $('.loud input'), play = $('.play'), knob = $('.knob');
 
   /* ---------- The round screens of dots ---------- */
@@ -112,7 +133,7 @@
       }
     } };
   };
-  const large = screen($('.case canvas'), 25, 96), small = screen($('.knob canvas'), 11, 34);
+  const large = screen($('.player canvas'), 25, 96), small = screen($('.knob canvas'), 11, 34);
 
   // A sign in the middle of a screen, each of its dots "times" dots wide.
   const sign = (name, across, times = 1) => {
@@ -131,7 +152,7 @@
 
   let frame = 0, last = 0;
   function paint() {
-    const open = music.classList.contains('open');
+    const open = menu.classList.contains('open');
     const face = open ? large : small;
     if (sound.paused) face.paint(sign(open ? 'start' : wanted ? 'play' : 'note', face.across));
     else if (calm.matches) face.paint(sign('note', face.across, open ? 2 : 1));
@@ -157,7 +178,7 @@
     }
     play.innerHTML = draw(playing ? 'pause' : 'play');
     play.setAttribute('aria-label', playing ? 'Pause' : 'Play');
-    knob.setAttribute('aria-label', playing ? 'Music, playing' : 'Music');
+    knob.setAttribute('aria-label', playing ? 'Menu, music playing' : 'Menu');
     place();
     paint();
     if (playing && !frame) frame = requestAnimationFrame(tick);
@@ -170,7 +191,7 @@
     const seconds = dragging ? where.value / (STEPS - 1) * length() : at();
     where.style.setProperty('--now', where.value);
     where.setAttribute('aria-valuetext', `${clock(seconds)} of ${clock(Math.round(length()))}`);
-    const [gone, all] = music.querySelectorAll('.time span');
+    const [gone, all] = menu.querySelectorAll('.time span');
     gone.textContent = clock(seconds);
     all.textContent = clock(Math.round(length()));
   }
@@ -239,18 +260,23 @@
 
   /* ---------- Opening and closing ---------- */
   function open(yes) {
-    music.classList.toggle('open', yes);
+    menu.classList.toggle('open', yes);
     knob.setAttribute('aria-expanded', yes);
     paint();
   }
-  knob.addEventListener('click', () => open(!music.classList.contains('open')));
-  music.addEventListener('keydown', event => {
+  knob.addEventListener('click', () => open(!menu.classList.contains('open')));
+  menu.addEventListener('keydown', event => {
     event.stopPropagation();       // so the arrow keys move the dots, not the pictures or the map behind
-    if (event.key !== 'Escape' || !music.classList.contains('open')) return;
+    if (event.key !== 'Escape' || !menu.classList.contains('open')) return;
     event.preventDefault();
     open(false);
     knob.focus();
   });
+
+  // Pressing anywhere else on the page closes it too.
+  addEventListener('pointerdown', event => {
+    if (menu.classList.contains('open') && !menu.contains(event.target)) open(false);
+  }, true);
 
   /* ---------- Moving between pages ---------- */
   addEventListener('pagehide', () => {
@@ -268,7 +294,7 @@
     show();
   });
   document.addEventListener('DOMContentLoaded', () => {
-    document.body.append(music);
+    document.body.append(menu);
     show();
     if (wanted) start().catch(show);         // some browsers want another press first: then the button shows play
   });

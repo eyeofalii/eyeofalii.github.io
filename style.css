@@ -36,7 +36,7 @@
 body {
   margin: 0;
   min-height: 100vh;
-  padding: 18px clamp(16px, 2vw, 28px) 64px;   /* the bottom leaves room for the Light / Dark switch */
+  padding: 18px clamp(16px, 2vw, 28px) 64px;   /* the bottom leaves room for the menu in the corner */
   display: flex;
   flex-direction: column;
   background: var(--paper);
@@ -122,7 +122,7 @@ site-footer div { display: flex; flex-wrap: wrap; gap: 0 24px; margin-bottom: -1
 
 .views { position: absolute; z-index: 4; top: 18px; left: 50%; translate: -50% 0; display: flex; gap: 20px; }
 
-.tools .filter { order: 0; gap: 0 28px; }   /* stays on the right, clear of the Light / Dark switch */
+.tools .filter { flex: none; order: 0; gap: 0 28px; }
 [data-view="map"] .tools {
   position: fixed;
   z-index: 3;
@@ -136,7 +136,7 @@ site-footer div { display: flex; flex-wrap: wrap; gap: 0 24px; margin-bottom: -1
   pointer-events: none;
 }
 [data-view="map"] .tools button { pointer-events: auto; }
-.note { max-width: 40ch; min-height: 4.2em; margin-bottom: 52px; display: flow-root; align-content: end; }
+.note { max-width: 40ch; min-height: 4.2em; margin-bottom: 11px; display: flow-root; align-content: end; }
 
 [data-view="map"] .projects { overflow: hidden; }
 [data-view="map"] .projects site-header { position: relative; z-index: 3; }

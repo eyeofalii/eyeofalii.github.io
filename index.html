@@ -104,9 +104,8 @@ nav a { padding: 4px 0; }
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
   ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.6s; }
-  /* Swiping down slides into the projects page (the slide itself is in projects.html). These two stay where they are. */
-  :root:active-view-transition-type(down) .mode { view-transition-name: mode; }
-  :root:active-view-transition-type(down) .music { view-transition-name: music; }
+  /* Swiping down slides into the projects page (the slide itself is in projects.html). The menu in the corner stays where it is. */
+  :root:active-view-transition-type(down) .menu { view-transition-name: menu; }
 }
 
 /* The steam from the coffee. */
@@ -133,7 +132,7 @@ nav a { padding: 4px 0; }
 
 /* Phones, and any window taller than it is wide: the same sheet, 390 units wide, with the words in one column. */
 @media (max-width: 760px), (max-aspect-ratio: 1/1) {
-  body { padding-bottom: 56px; }   /* room for the Light / Dark switch */
+  body { padding-bottom: 56px; }   /* room for the menu in the corner */
   main { --u: min(100vw / 390, max((100svh - 350px) / 372, 0.8px)); --small: clamp(13.5px, 1.9vw, 17px); width: calc(390 * var(--u)); height: auto; padding-top: calc(376 * var(--u)); }
   svg { height: calc(372 * var(--u)); }
   .words { position: static; display: block; margin: 0 calc(24 * var(--u)); }
@@ -143,10 +142,10 @@ nav a { padding: 4px 0; }
   .seeing { left: calc(209 * var(--u)); top: calc(236 * var(--u)); }
 }
 </style>
-<link rel="stylesheet" href="mode.css?v=8">
-<link rel="stylesheet" href="music.css?v=8">
-<script src="mode.js?v=8"></script>
-<script src="music.js?v=8"></script>
+<link rel="stylesheet" href="mode.css?v=9">
+<link rel="stylesheet" href="menu.css?v=9">
+<script src="mode.js?v=9"></script>
+<script src="menu.js?v=9"></script>
 </head>
 <body>
 <main>
@@ -553,7 +552,7 @@ nav a { padding: 4px 0; }
      too small for the whole page, this starts once you are at its end. */
   const page = document.querySelector('main');
   const atEnd = () => scrollY + innerHeight >= document.documentElement.scrollHeight - 80;   // or nearly
-  const elsewhere = e => e.ctrlKey || e.target.closest?.('.music, .mode') || visualViewport?.scale > 1.01;
+  const elsewhere = e => e.ctrlKey || e.target.closest?.('.menu') || visualViewport?.scale > 1.01;
   let swiped = false;
   function pull(far) {
     if (calm) return;

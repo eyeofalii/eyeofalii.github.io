@@ -1,7 +1,7 @@
 /* ------------------------------------------------------------
    LIGHT AND DARK
    The site follows the visitor's device, until they press Light
-   or Dark in the bottom left corner. mode.js remembers their choice.
+   or Dark in the menu in the corner. mode.js remembers their choice.
    The light colours are at the top of style.css.
    ------------------------------------------------------------ */
 :root { color-scheme: light; --shade: 0 0 0; }
@@ -20,28 +20,3 @@
    invert: swaps black and white. brightness: makes faint lines stronger.
    contrast: brings black up to the colour of the page. hue-rotate and saturate: keep red red. */
 [data-mode="dark"] .drawing { filter: invert(1) brightness(1.8) contrast(0.843) hue-rotate(180deg) saturate(1.25); }
-
-/* The switch. It stays on screen on every page. */
-.mode {
-  position: fixed;
-  z-index: 5;
-  left: calc(clamp(16px, 2vw, 28px) - 10px);
-  bottom: 10px;
-  display: flex;
-  background: color-mix(in srgb, var(--paper) 85%, transparent);
-  color: var(--ink);
-  font: 15px/1.4 "Instrument Sans", Helvetica, Arial, sans-serif;
-}
-.mode button {
-  min-height: 44px;
-  padding: 0 10px;
-  border: 0;
-  background: none;
-  color: inherit;
-  font: inherit;
-  cursor: pointer;
-  text-underline-offset: 4px;
-}
-.mode button:hover, .mode button[aria-pressed="true"] { text-decoration: underline; }
-@media (max-width: 760px) { .mode { bottom: 4px; font-size: 14px; } }
-@media print { .mode { display: none; } }

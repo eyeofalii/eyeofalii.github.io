@@ -21,29 +21,30 @@ Tip: Cmd + Z undoes. Keep a copy of the folder before a big change.
 | `projects/` | One file for each project |
 | `images/` | One folder of pictures for each project, plus `home` for the pictures in the grid, `map` for the pictures on the map, `small` for the small copies on the Drawings page, and `drawings` for pictures that are only on that page |
 | `style.css` | Colours, text sizes and spacing. The easy settings are at the top |
-| `site.js` | The words in the menu and footer |
+| `site.js` | The links at the top of every page, and the footer |
 | `map.js` | How the map moves and how its line is drawn. The easy settings are at the top |
 | `press.js` | The drawing on the Unkept page that you can press. See "A drawing you can press" |
 | `drawings.js` | Counts and sorts the Drawings page |
-| `mode.css`, `mode.js` | The dark colours, and the Light / Dark switch |
-| `music.css`, `music.js`, `music/` | The music player, its settings and its tracks. See "The music player" |
+| `menu.css`, `menu.js` | The black menu in the corner: page links, Light / Dark and the music player. See "The menu in the corner" |
+| `music/` | The music tracks |
+| `mode.css`, `mode.js` | The dark colours, and what Light and Dark do |
 | `model/` | The 3D models on the Unkept and Politics of the Birrarung pages. See "The 3D models" |
 
-## After changing `style.css`, `site.js`, `map.js`, `mode.css`, `mode.js`, `music.css`, `music.js`, `drawings.js` or `press.js`
+## After changing `style.css`, `site.js`, `map.js`, `mode.css`, `mode.js`, `menu.css`, `menu.js`, `drawings.js` or `press.js`
 
 Phones and browsers keep a saved copy of these files for about ten minutes. If a page is new but its saved style is old, the page can look broken. To avoid that, every page asks for them with a number:
 
 ```html
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
 ```
 
-After you change one of them, search the whole folder for `?v=8` and replace it with `?v=9` on every page, then `?v=10` the next time, and so on.
+After you change one of them, search the whole folder for `?v=9` and replace it with `?v=10` on every page, then `?v=11` the next time, and so on.
 
 ## Change some words
 
 Open the page and edit the text between the tags. In `<p>Some text</p>`, change only `Some text`.
 
-The menu and footer appear on every page, so they are written once, at the top of `site.js`. If your email or Instagram changes, edit it in `site.js` and in `contact.html`.
+The links at the top of the page and the footer appear on every page, so they are written once, at the top of `site.js`. If your email or Instagram changes, edit it in `site.js` and in `contact.html`.
 
 ## Swap a picture
 
@@ -164,11 +165,17 @@ A model downloads when someone gets near it. People who ask their device for les
 
 After changing one of these files, raise the number after `?v=` beside its name in both project pages. For `scene.js` the number is at the top of `apart.js` and `model.js`: change it in both, then raise their numbers too.
 
+## The menu in the corner
+
+The black bar in the bottom right corner is on every page. It opens into three things: links to the pages, the Light / Dark switch, and the music player. A red dot marks the page you are on. Pressing anywhere else closes it.
+
+The links are the list called `pages` at the top of `menu.js`. Copy a line to add one: the words first, then the file.
+
 ## The music player
 
-The round button in the bottom right corner is on every page. Nothing plays, and no music is downloaded, until someone presses play. The song and the moment are remembered from page to page, but some browsers ask for another press after a page change.
+It is inside the menu in the corner. Nothing plays, and no music is downloaded, until someone presses play. The song and the moment are remembered from page to page, but some browsers ask for another press after a page change.
 
-The tracks are the list at the top of `music.js`, and they play in that order. To add one, put the MP3 in the `music` folder and copy one block from `{` to `},`:
+The tracks are the list called `tracks` at the top of `menu.js`, and they play in that order. To add one, put the MP3 in the `music` folder and copy one block from `{` to `},`:
 
 ```js
 {
@@ -183,7 +190,7 @@ The tracks are the list at the top of `music.js`, and they play in that order. T
 - `START_LOUDNESS` is how loud it starts, from 0 to 9.
 - The dots ripple with the music. The measurements are in `music/levels.json`. A track without them gets slow, even ripples.
 
-The four tracks here are CC0, which means free for any use. Each one's page is in the list. The colours are at the top of `music.css`. The dotted typeface is Doto, free to use under the licence in `fonts/OFL-Doto.txt`.
+The four tracks here are CC0, which means free for any use. Each one's page is in the list. The colours are at the top of `menu.css`. The dotted typeface is Doto, free to use under the licence in `fonts/OFL-Doto.txt`.
 
 ## Change colours, sizes or spacing
 
@@ -195,7 +202,7 @@ Open `style.css`. The settings at the top control the whole site. For example, c
 
 ## Light and dark
 
-The site follows the visitor's phone, computer or browser. The Light / Dark switch in the bottom left corner is on every page, and a visitor's choice stays until they press the other one. The dark colours are in `mode.css`, and the switch is in `mode.js`.
+The site follows the visitor's phone, computer or browser. The Light / Dark switch is in the menu in the corner of every page, and a visitor's choice stays until they press the other one. The dark colours are in `mode.css`, and what the switch does is in `mode.js`.
 
 In the dark, a drawing with black lines on white is turned into white lines on the dark page. This only happens to pictures marked as a drawing, and the picture file itself never changes:
 

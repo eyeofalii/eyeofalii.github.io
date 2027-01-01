@@ -1,5 +1,5 @@
 /* ------------------------------------------------------------
-   THE MENU AND THE FOOTER
+   THE LINKS AT THE TOP, AND THE FOOTER
    They appear on every page, so they are written once, here.
    Change a word below and every page changes.
    ${root} means "the main folder of the site". Leave it in place.
@@ -36,7 +36,7 @@ wait.setAttribute('blocking', 'render');
 wait.href = '#content';
 document.head.append(wait);
 
-// Puts the menu and footer into <site-header> and <site-footer>.
+// Puts the links and the footer into <site-header> and <site-footer>.
 customElements.define('site-header', class extends HTMLElement {
   connectedCallback() { this.innerHTML = header; }
 });
@@ -92,7 +92,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.body.append(viewer);
 
   const strip = viewer.querySelector('.strip');
-  const corners = document.querySelectorAll('.mode, .music');   // the Light / Dark switch and the music
+  const corner = document.querySelector('.menu');   // the menu in the corner
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   let now = 0;
   let shown = pictures.map((_, i) => i);   // on the Drawings page, only the kind that is picked
@@ -145,7 +145,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const room = pictures[i].closest('.room');   // pictures opened from a drawing (press.js) stay together
     shown = pictures.map((_, n) => n).filter(n => !pictures[n].closest('[hidden]') && pictures[n].closest('.room') === room);
     [...strip.children].forEach((slide, n) => slide.hidden = !shown.includes(n));
-    viewer.append(...corners);   // they stay on screen here too
+    viewer.append(corner);   // it stays on screen here too
     viewer.showModal();
     strip.focus();
     go(i, 'instant');
@@ -178,7 +178,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Leaving the viewer puts you back on the page at the picture you were looking at.
   function land() {
-    document.body.append(...corners);
+    document.body.append(corner);
     history.scrollRestoration = 'auto';
     openers[now].focus({ preventScroll: true });
     const box = openers[now].getBoundingClientRect();
