@@ -1,5 +1,5 @@
 /* ------------------------------------------------------------
-   THE LINKS AT THE TOP, AND THE FOOTER
+   THE NAME AT THE TOP, AND THE FOOTER
    They appear on every page, so they are written once, here.
    Change a word below and every page changes.
    ${root} means "the main folder of the site". Leave it in place.
@@ -7,12 +7,7 @@
 const root = new URL('.', document.currentScript.src).href;
 
 const header = `
-  <a href="${root}index.html">Achmad Ali Reza</a>
-  <nav>
-    <a href="${root}projects.html">Projects</a>
-    <a href="${root}about.html">About</a>
-    <a href="${root}contact.html">Contact</a>
-  </nav>`;
+  <a href="${root}index.html">Achmad Ali Reza</a>`;
 
 const footer = `
   <p>Architecture and creative work by Achmad Ali Reza, a Bachelor of Design (Architecture) student at the University of Melbourne.</p>
@@ -36,7 +31,7 @@ wait.setAttribute('blocking', 'render');
 wait.href = '#content';
 document.head.append(wait);
 
-// Puts the links and the footer into <site-header> and <site-footer>.
+// Puts the name and the footer into <site-header> and <site-footer>.
 customElements.define('site-header', class extends HTMLElement {
   connectedCallback() { this.innerHTML = header; }
 });

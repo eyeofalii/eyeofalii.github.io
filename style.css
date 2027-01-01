@@ -65,7 +65,6 @@ h1 {
 /* ---------- Menu and footer (their words are in site.js) ---------- */
 site-header, site-footer { display: flex; flex-wrap: wrap; justify-content: space-between; }
 site-header { align-items: center; gap: 0 32px; min-height: 43px; }
-site-header nav { display: flex; gap: 20px; }
 site-header a, site-footer a { display: inline-block; padding: 11px 0; }
 
 site-footer { margin-top: auto; padding-top: 120px; align-items: flex-end; gap: 20px 48px; }
@@ -414,10 +413,9 @@ html:has(.viewer[open]) { overflow: hidden; }
   .gauge { right: 0; background: color-mix(in srgb, var(--paper) 85%, transparent); }
   .gauge i { display: none; }
   .note { min-height: 0; margin-bottom: 0; }
-  .views { top: 58px; left: 16px; translate: none; }
+  .views { left: auto; right: 16px; translate: none; gap: 16px; }
 
   .sheets { display: block; }
-  .views ~ .sheets { padding-top: 84px; }
   .kinds { position: static; margin-bottom: 48px; }
   .sorts { flex-flow: row wrap; gap: 0 20px; }
   .sorts button { min-height: 44px; }

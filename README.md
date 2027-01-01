@@ -21,7 +21,7 @@ Tip: Cmd + Z undoes. Keep a copy of the folder before a big change.
 | `projects/` | One file for each project |
 | `images/` | One folder of pictures for each project, plus `home` for the pictures in the grid, `map` for the pictures on the map, `small` for the small copies on the Drawings page, and `drawings` for pictures that are only on that page |
 | `style.css` | Colours, text sizes and spacing. The easy settings are at the top |
-| `site.js` | The links at the top of every page, and the footer |
+| `site.js` | Your name at the top of every page, and the footer |
 | `map.js` | How the map moves and how its line is drawn. The easy settings are at the top |
 | `press.js` | The drawing on the Unkept page that you can press. See "A drawing you can press" |
 | `drawings.js` | Counts and sorts the Drawings page |
@@ -44,7 +44,7 @@ After you change one of them, search the whole folder for `?v=9` and replace it 
 
 Open the page and edit the text between the tags. In `<p>Some text</p>`, change only `Some text`.
 
-The links at the top of the page and the footer appear on every page, so they are written once, at the top of `site.js`. If your email or Instagram changes, edit it in `site.js` and in `contact.html`.
+Your name at the top and the footer appear on every page, so they are written once, at the top of `site.js`. The links to the pages are in the menu in the corner. If your email or Instagram changes, edit it in `site.js` and in `contact.html`.
 
 ## Swap a picture
 
