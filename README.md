@@ -105,6 +105,8 @@ At the top of `map.js` you can change how close the map starts, how much the lin
 
 Everything on it is in `index.html`. The words are near the middle, inside `<div class="words">`. Under "Easy to change" you can set how long the line takes to draw, the time between blinks, and which projects the eye looks at. For a new project, add a line there and put a square picture, 480 by 480 pixels, in `images/eye`. Its name has to match the project's file name.
 
+The eye also answers the three links. Point at one, or tap it, and the eye sees what is behind it: your project pictures for See my projects, a climber for About, a letter for Contact. Then it shuts as the page opens. The words after "Looking at" are in each link, in `data-sees="..."`. Under "Easy to change", `lookFor` is how long the eye looks after a tap before the page opens.
+
 ## Remove or reorder projects
 
 In `projects.html`, delete or move the project's whole block, from `<a class="card"` to `</a>`, and its `<section class="trail"` block on the map. Then fix the `Next:` links.

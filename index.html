@@ -111,6 +111,21 @@ nav a { padding: 11px 0; }
   @keyframes steam { from { transform: translate(-1.5px, 3px); opacity: 1; } to { transform: translate(2px, -5px); opacity: 0.35; } }
 }
 
+/* What the eye sees when you point at About or Contact: a climber, and a letter. */
+#scene, #scene .letter { visibility: hidden; }
+#scene > g { display: none; }
+#scene .line { stroke-width: 5; }
+#scene.about, #scene.contact, #scene.contact .letter { visibility: visible; }
+#scene.about .about, #scene.contact .contact { display: inline; }
+#iris:has(#scene:is(.about, .contact)) #pupil circle { fill: var(--ink); }   /* so the pupil also shows in the dark */
+#iris:has(#scene:is(.about, .contact)) #pupil circle + circle { fill: var(--paper); }
+@media (prefers-reduced-motion: no-preference) {
+  #scene.about .body { animation: climb 1.6s ease-in-out infinite; }
+  #scene.contact .letter { animation: letter 1.8s 0.2s cubic-bezier(0.3, 0, 0.2, 1) infinite alternate both; }
+  @keyframes climb { 0%, 100% { transform: translateY(7px) rotate(0deg); } 50% { transform: translateY(-7px) rotate(-3deg); } }
+  @keyframes letter { 0%, 15% { transform: translateY(36px); } 75%, 100% { transform: translateY(-6px); } }
+}
+
 /* Small windows: slightly smaller words, so they stay above the line. */
 @media (max-width: 1000px), (max-height: 600px) {
   .words p { font-size: max(14px, calc(21 * var(--u))); }
@@ -147,7 +162,30 @@ nav a { padding: 11px 0; }
     <g id="eye" role="button" tabindex="0" aria-label="Blink, and look at another project">
       <path id="hit" fill="transparent" d="M150,402 C240,235 500,215 640,412 C540,510 290,530 150,402"/>
       <g clip-path="url(#lids)"><g id="iris">
-        <g clip-path="url(#round)"><image id="view" x="-114" y="-114" width="228" height="228" preserveAspectRatio="xMidYMid slice"/></g>
+        <g clip-path="url(#round)"><image id="view" x="-114" y="-114" width="228" height="228" preserveAspectRatio="xMidYMid slice"/>
+          <g id="scene">
+            <circle r="114" style="fill:var(--paper)"/>
+            <g class="about">
+              <path class="line" d="M-50,-130 L-50,130 M-130,-62 L-50,-64 M-130,-8 L-50,-10 M-130,46 L-50,44"/>
+              <g class="body"><g transform="translate(-50 -20) scale(1.3) translate(-600 -603)">
+                <path class="line" d="M599,558 L617,572 L633,588"/>
+                <path class="line" style="stroke-width:9" d="M633,589 C637,600 639,611 639,622"/>
+                <path class="line" d="M634,588 L651,603 L645,619"/>
+                <path class="line" d="M638,623 L617,607 L612,620 L601,620"/>
+                <path class="line" d="M639,623 L627,643 L611,640 L601,648"/>
+                <circle cx="639" cy="569" r="9" style="fill:var(--ink)"/>
+              </g></g>
+            </g>
+            <g class="contact" transform="translate(-14 -12) scale(0.92)">
+              <path class="line" d="M-78,-22 L-22,-66 L34,-22"/>
+              <g class="letter">
+                <path class="line" style="fill:var(--paper)" d="M-64,14 L-64,-50 L20,-50 L20,14 Z"/>
+                <path class="line" d="M-48,-30 L4,-30 M-48,-13 L-12,-13"/>
+              </g>
+              <path class="line" style="fill:var(--paper)" d="M-78,-22 L-22,20 L34,-22 L34,54 L-78,54 Z"/>
+            </g>
+          </g>
+        </g>
         <circle class="line" r="112"/>
         <g id="pupil"><circle r="42" fill="#141414"/><circle cx="15" cy="-16" r="9" fill="#fff"/></g>
       </g></g>
@@ -199,9 +237,9 @@ nav a { padding: 11px 0; }
     <p>I like to boulder, and I loveeee coffee.</p>
     <p>This is where I keep the things I design, make and photograph.</p>
     <nav>
-      <a href="projects.html">See my projects</a>
-      <a href="about.html">About</a>
-      <a href="contact.html">Contact</a>
+      <a href="projects.html" data-sees="all my projects">See my projects</a>
+      <a href="about.html" data-sees="me">About</a>
+      <a href="contact.html" data-sees="your message">Contact</a>
     </nav>
   </div>
 
@@ -212,6 +250,8 @@ nav a { padding: 11px 0; }
   /* ---------- Easy to change ---------- */
   const drawTime = 5200;    // how long the line takes, in thousandths of a second
   const blinkEvery = 4500;  // time between blinks
+  const lookFor = 1000;     // after a tap on a link, how long the eye looks before the page opens
+  const flickEvery = 450;   // pointing at See my projects: time between the pictures
   const projects = [        // what the eye looks at, in order
     ['the-threshold-of-hope', 'The Threshold of Hope'],
     ['unkept', 'Unkept'],
@@ -363,24 +403,28 @@ nav a { padding: 11px 0; }
     setTimeout(done, drawTime * 0.52);   // the eye opens as soon as it has been drawn
   }
 
+  let ready = calm;   // true once the eye has been drawn
+
   /* ---------- Blinking, and what the eye sees ---------- */
   let current = 0, busy = false, hold = false;
+  let sight = null;   // while you point at a link, what the eye sees instead of a project
   projects.forEach(([file]) => { new Image().src = `images/eye/${file}.jpg`; });
   function show(i) {
     const [file, name] = projects[current = i % projects.length];
+    $('scene').removeAttribute('class');
     $('view').setAttribute('href', `images/eye/${file}.jpg`);
     $('seeing').textContent = name;
     $('seeing').href = `projects/${file}.html`;
   }
   function blink(next = current + 1) {
-    if (calm) return show(next);
+    if (calm) return sight ? sight() : show(next);
     if (busy) return;
     busy = true;
     const begin = performance.now();
     let changed = false;
     const frame = now => {
       const t = Math.max(0, now - begin) / 420;
-      if (t >= 0.45 && !changed) { changed = true; show(next); $('iris').style.opacity = 1; document.querySelector('.seeing').classList.remove('waiting'); }
+      if (t >= 0.45 && !changed) { changed = true; if (sight) sight(); else show(next); $('iris').style.opacity = 1; document.querySelector('.seeing').classList.remove('waiting'); }
       lid(t >= 1 ? 0 : t < 0.4 ? Math.sin(t / 0.4 * Math.PI / 2) : t < 0.5 ? 1 : Math.cos((t - 0.5) / 0.5 * Math.PI / 2));
       if (t < 1) requestAnimationFrame(frame); else busy = false;
     };
@@ -396,30 +440,111 @@ nav a { padding: 11px 0; }
 
   /* ---------- Looking at the pointer ---------- */
   const look = { x: 0.55, y: 0.1 }, aim = { x: 0.55, y: 0.1 };
-  let moving = false;
+  let moving = false, pupil = 1, focus = 1;   // the size of the pupil, and the size it is going to
   function gaze() {
-    look.x = mix(look.x, aim.x, 0.14); look.y = mix(look.y, aim.y, 0.14);
+    look.x = mix(look.x, aim.x, 0.14); look.y = mix(look.y, aim.y, 0.14); pupil = mix(pupil, focus, 0.14);
     place();
-    moving = Math.hypot(look.x - aim.x, look.y - aim.y) > 0.002;
+    moving = Math.hypot(look.x - aim.x, look.y - aim.y) + Math.abs(pupil - focus) > 0.002;
     if (moving) requestAnimationFrame(gaze);
   }
   function place() {
     $('iris').setAttribute('transform', `translate(${400 + look.x * 92} ${372 + look.y * 34})`);
-    $('pupil').setAttribute('transform', `translate(${look.x * 34} ${look.y * 26})`);
+    const out = 3 - 2 * pupil;   // a small pupil sits closer to the edge, clear of the picture
+    $('pupil').setAttribute('transform', `translate(${look.x * 34 * out} ${look.y * 26 * out}) scale(${pupil})`);
   }
-  if (!calm) addEventListener('pointermove', e => {
+  function lookAt(x, y) {
+    if (calm) return;
     const box = $('hit').getBoundingClientRect();
-    const dx = e.clientX - (box.left + box.width / 2), dy = e.clientY - (box.top + box.height / 2);
+    const dx = x - (box.left + box.width / 2), dy = y - (box.top + box.height / 2);
     const far = Math.hypot(dx, dy) || 1, pull = Math.min(1, far / (box.width * 0.8));
     aim.x = dx / far * pull; aim.y = dy / far * pull;
     if (!moving) { moving = true; requestAnimationFrame(gaze); }
+  }
+  addEventListener('pointermove', e => lookAt(e.clientX, e.clientY));
+
+  /* ---------- The links: the eye sees what is behind them ----------
+     Projects flicks through your pictures, About shows a climber and Contact
+     a letter (both are drawn above, in the group called "scene"). The words
+     after "Looking at" are in each link, in data-sees="...". */
+  let pointed = null, since = 0, flick, resting, turn = 0, going = false;
+  // Blinks as soon as the eye is free, unless something newer has happened by then.
+  function blinkSoon() {
+    const mine = ++turn;
+    const go = () => { if (mine !== turn) return; if (busy || !ready) requestAnimationFrame(go); else blink(current); };
+    go();
+  }
+  function see(link) {
+    clearTimeout(resting);
+    if (going || pointed === link) return;
+    pointed = link; since = performance.now(); hold = true;
+    clearInterval(flick);
+    const kind = link.getAttribute('href').replace('.html', '');
+    sight = () => {
+      clearInterval(flick);
+      $('scene').setAttribute('class', kind);
+      $('seeing').textContent = link.dataset.sees;
+      $('seeing').href = link.href;
+      if (kind !== 'projects') return;
+      let n = current;
+      const next = () => $('view').setAttribute('href', `images/eye/${projects[n = (n + 1) % projects.length][0]}.jpg`);
+      next();
+      if (!calm) flick = setInterval(next, flickEvery);
+    };
+    if (!calm) focus = 0.5;
+    const box = link.getBoundingClientRect();
+    lookAt(box.left + box.width / 2, box.top + box.height / 2);
+    blinkSoon();
+  }
+  function unsee() {
+    clearTimeout(resting);
+    if (!pointed) return;
+    pointed = sight = null; hold = false; focus = 1;
+    clearInterval(flick);
+    if (!calm && !moving) { moving = true; requestAnimationFrame(gaze); }
+    blinkSoon();
+  }
+  // Shuts the eye, and opens the page behind the link.
+  async function enter(link) {
+    going = true;
+    const pause = ms => new Promise(done => setTimeout(done, ms));
+    await pause(lookFor - (performance.now() - since));
+    while (busy) await pause(16);
+    busy = true; turn++;
+    const begin = performance.now();
+    const frame = now => {
+      if (!going) return;
+      const t = Math.min(1, Math.max(0, now - begin) / 240);
+      lid(t);
+      if (t < 1) return requestAnimationFrame(frame);
+      location.href = link.href;
+      resting = setTimeout(reopen, 4000);   // in case the page does not open
+    };
+    requestAnimationFrame(frame);
+  }
+  function reopen() {
+    if (!going) return;
+    going = busy = false;
+    lid(0); unsee();
+  }
+  addEventListener('pageshow', e => { if (e.persisted) reopen(); });   // the Back button brought this page back
+  document.querySelectorAll('nav a').forEach(link => {
+    link.addEventListener('pointerenter', () => see(link));
+    link.addEventListener('pointerleave', e => { if (!going) { clearTimeout(resting); resting = setTimeout(unsee, e.pointerType === 'touch' ? 500 : 90); } });
+    link.addEventListener('focus', () => { if (link.matches(':focus-visible')) see(link); });
+    link.addEventListener('blur', () => { if (!going) unsee(); });
+    link.addEventListener('click', e => {
+      // Opens normally for a new tab, for less motion, and while the line is still being drawn.
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || calm || !ready) return;
+      e.preventDefault();
+      if (going) return;
+      see(link); enter(link);
+    });
   });
 
   // Tells the next page that you did not come from a project (see site.js).
   addEventListener('pageswap', () => { try { sessionStorage.setItem('from', 'home'); } catch {} });
 
   /* ---------- Start ---------- */
-  let ready = calm;
   lid(0); lay(); place(); show(0);
   isTall.addEventListener('change', lay);
   if (!calm) {
