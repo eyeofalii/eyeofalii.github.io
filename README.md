@@ -117,6 +117,8 @@ At the top of `map.js` you can change how close the map starts, how much the lin
 
 `src` is the small copy and `data-full` is the big one that opens full screen. Use `<span>` in place of the link when there is no project page. Big pictures that are only on this page are in `images/drawings`.
 
+Add `class="long"` to a very long, thin picture, here and on its project page. It gets two rows, and full screen you scroll down it.
+
 The counts update by themselves. To link straight to one kind, add its name to the address: `drawings.html?show=models`.
 
 ## Change the intro page
