@@ -38,7 +38,7 @@
 
 /* See-through and blurred, like the top of the map. A lower number lets more of the pictures through,
    but makes the words harder to read. */
-.menu .knob, .menu .case, .name-spot > a, .drop {
+.menu .knob, .menu .case, .name-spot > a {
   background: color-mix(in srgb, var(--paper) 60%, transparent);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
@@ -120,9 +120,12 @@
 }
 @media print { .menu, .drop { display: none; } .name-spot { position: static; } }
 
+/* A soft glow in the colour of the page, so that words with nothing behind them can be read on top of pictures. */
+.name-spot { --glow: 0 0 1px var(--paper), 0 0 2px var(--paper), 0 0 3px var(--paper), 0 0 4px var(--paper), 0 0 6px var(--paper), 0 0 6px var(--paper), 0 0 10px var(--paper), 0 0 10px var(--paper), 0 0 16px var(--paper); }
+
 /* ---------- The pages that drop down from the name at the top ----------
-   The same box as the menu. Like the menu, the name floats: it stays on screen as the
-   page scrolls. The box opens below it, and the name itself does not move. */
+   Only words: no box behind them and no line around them. Like the menu, the name floats: it stays
+   on screen as the page scrolls. The words open below it, and the name itself does not move. */
 .name-spot { --side: calc(var(--edge) - var(--gap-out)); --pad: min(10px, var(--side) - 2px); position: fixed; z-index: 5; top: 18px; left: var(--edge); }
 .name-spot > a { position: relative; z-index: 1; margin: 0 calc(-1 * var(--pad)); padding-inline: var(--pad); }
 [data-view="map"] .name-spot > a { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }   /* the map already fades under the name */
@@ -131,8 +134,8 @@
   top: 100%;
   left: calc(-1 * var(--side));
   width: calc(100% + 2 * var(--side));
-  padding: 4px calc(var(--side) - 1px);
-  border: 1px solid color-mix(in srgb, var(--ink) 16%, transparent);
+  padding: 5px var(--side);
+  text-shadow: var(--glow);
   visibility: hidden;
   opacity: 0;
 }
@@ -141,6 +144,18 @@
 @media (prefers-reduced-motion: no-preference) { .drop { translate: 0 -10px; transition: opacity 0.3s, translate 0.35s cubic-bezier(0.2, 0, 0.1, 1), visibility 0.3s; transition-delay: 0.12s; } }
 .name-spot:not(.shut):has(:focus-visible) .drop { visibility: visible; opacity: 1; translate: 0 0; }
 @media (hover: hover) { .name-spot:not(.shut):hover .drop { visibility: visible; opacity: 1; translate: 0 0; transition-delay: 0.08s; } }
+/* The name loses its own see-through patch while they are showing, so that all of it is only words. */
+.name-spot:not(.shut):has(:focus-visible) > a { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; text-shadow: var(--glow); }
+@media (hover: hover) { .name-spot:not(.shut):hover > a { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; text-shadow: var(--glow); } }
+/* The title and the words in the left column, and the numbers in the grid, step aside while the pages are showing, so that words never sit on words. */
+@media (prefers-reduced-motion: no-preference) { .intro, .kinds, .columns h1, .card span::before { transition: opacity 0.3s; transition-delay: 0.12s; } }
+body:has(.name-spot:not(.shut) :focus-visible) :is(.intro, .kinds, .columns h1), body:has(.name-spot:not(.shut) :focus-visible) .card span::before { opacity: 0; }
+@media (hover: hover) { body:has(.name-spot:not(.shut):hover) :is(.intro, .kinds, .columns h1), body:has(.name-spot:not(.shut):hover) .card span::before { opacity: 0; transition-delay: 0.08s; } }
+@media (max-width: 760px) {          /* one column: everything passes under the name */
+  main:not(.wall) { transition: opacity 0.3s; }
+  body:has(.name-spot:not(.shut) :focus-visible) main { opacity: 0.1; }
+  @media (hover: hover) { body:has(.name-spot:not(.shut):hover) main { opacity: 0.1; } }
+}
 
 /* The map has words on the same line: room for the button. On phones those words are above the +, so the box opens above them. */
 @media (min-width: 761px) { [data-view="map"] .tools { padding-right: calc(var(--edge) + 44px); padding-bottom: calc(var(--gap-out) + 1px); } }
