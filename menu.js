@@ -176,15 +176,32 @@
   loud.addEventListener('input', () => { loudness = +loud.value; write(always, 'loudness', loudness); setLoudness(); });
 
   /* ---------- Opening and closing ---------- */
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  let isOpen = false, leaving = null;   // leaving: the box on its way out
   function open(yes) {
-    menu.classList.toggle('open', yes);
+    if (yes === isOpen) return;
+    isOpen = yes;
     knob.setAttribute('aria-expanded', yes);
-    knob.textContent = yes ? 'Close (×)' : 'Menu (+)';
+    menu.classList.toggle('closing', !yes);
+    if (leaving) return leaving.reverse();             // pressed again halfway: it turns around
+    if (yes || calm.matches) return settle();
+    leaving = menu.animate([{ opacity: 1, translate: '0 0' }, { opacity: 0, translate: '0 10px' }], { duration: 300, easing: 'cubic-bezier(0.4, 0, 0.6, 1)', fill: 'both' });
+    leaving.onfinish = () => {
+      settle();
+      leaving.cancel();
+      leaving = null;
+      if (!isOpen) knob.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 250, easing: 'ease-out' });
+    };
   }
-  knob.addEventListener('click', () => open(!menu.classList.contains('open')));
+  function settle() {
+    menu.classList.toggle('open', isOpen);
+    menu.classList.remove('closing');
+    knob.textContent = isOpen ? 'Close (×)' : 'Menu (+)';
+  }
+  knob.addEventListener('click', () => open(!isOpen));
   menu.addEventListener('keydown', event => {
     event.stopPropagation();       // so the arrow keys move the lines, not the pictures or the map behind
-    if (event.key !== 'Escape' || !menu.classList.contains('open')) return;
+    if (event.key !== 'Escape' || !isOpen) return;
     event.preventDefault();
     open(false);
     knob.focus();
@@ -192,7 +209,7 @@
 
   // Pressing anywhere else on the page closes it too.
   addEventListener('pointerdown', event => {
-    if (menu.classList.contains('open') && !menu.contains(event.target)) open(false);
+    if (isOpen && !menu.contains(event.target)) open(false);
   }, true);
 
   /* ---------- Moving between pages ---------- */

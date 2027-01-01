@@ -95,10 +95,11 @@
 @media (max-width: 760px) { .menu { bottom: 4px; } .menu.open { --gap-out: 12px; } }
 @media (prefers-reduced-motion: no-preference) {
   .menu.open { animation: menu-open 0.35s cubic-bezier(0.2, 0, 0.1, 1); }
+  [data-view="map"] .tools .filter { transition: opacity 0.3s, visibility 0.3s; }
   @keyframes menu-open { from { opacity: 0; translate: 0 10px; } }
 }
 @media print { .menu { display: none; } }
 
 /* The map has words in the same corner: room for the button, and out of the way while the menu is open. */
 @media (min-width: 761px) { [data-view="map"] .tools { padding-right: calc(clamp(16px, 2vw, 28px) + 112px); } }
-[data-view="map"]:has(.menu.open) .tools .filter { visibility: hidden; }
+[data-view="map"]:has(.menu.open:not(.closing)) .tools .filter { visibility: hidden; opacity: 0; }
