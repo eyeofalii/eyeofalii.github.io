@@ -35,10 +35,10 @@ Tip: Cmd + Z undoes. Keep a copy of the folder before a big change.
 Phones and browsers keep a saved copy of these files for about ten minutes. If a page is new but its saved style is old, the page can look broken. To avoid that, every page asks for them with a number:
 
 ```html
-<link rel="stylesheet" href="style.css?v=11">
+<link rel="stylesheet" href="style.css?v=12">
 ```
 
-After you change one of them, search the whole folder for `?v=11` and replace it with `?v=12` on every page, then `?v=13` the next time, and so on.
+After you change one of them, search the whole folder for `?v=12` and replace it with `?v=13` on every page, then `?v=14` the next time, and so on.
 
 ## Change some words
 
@@ -168,6 +168,8 @@ After changing one of these files, raise the number after `?v=` beside its name 
 ## The menu in the corner
 
 "Menu (+)" in the bottom right corner is on every page. It opens into three things, laid out like the Info table: links to the pages, the Light / Dark switch, and the music player. The page you are on is underlined. Pressing anywhere else closes it.
+
+The same links drop down from your name at the top when the mouse is on it. Pressing the name still opens the home page.
 
 The links are the list called `pages` at the top of `menu.js`. Copy a line to add one: the words first, then the file.
 

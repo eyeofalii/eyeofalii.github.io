@@ -212,6 +212,23 @@
     if (isOpen && !menu.contains(event.target)) open(false);
   }, true);
 
+  /* ---------- The same pages under the name at the top ----------
+     They drop down when the mouse is on the name, or when someone gets there
+     with the Tab key. Phones have no mouse: there the name only opens the home page. */
+  function underName() {
+    const name = document.querySelector('site-header > a');
+    if (!name) return;                       // the home page has no name at the top
+    const spot = document.createElement('div');
+    spot.className = 'name-spot';
+    name.replaceWith(spot);
+    spot.append(name);
+    spot.insertAdjacentHTML('beforeend', `<nav class="drop" aria-label="Pages">${pages.map(link).join('')}</nav>`);
+    const back = () => spot.classList.remove('shut');
+    addEventListener('keydown', event => event.key === 'Escape' && spot.classList.add('shut'));   // Escape puts them away
+    spot.addEventListener('pointerleave', back);
+    spot.addEventListener('focusout', event => spot.contains(event.relatedTarget) || back());
+  }
+
   /* ---------- Moving between pages ---------- */
   addEventListener('pagehide', () => {
     write(tab, 'music', { now, at: at(), on: wanted });
@@ -229,6 +246,7 @@
   });
   document.addEventListener('DOMContentLoaded', () => {
     document.body.append(menu);
+    underName();
     show();
     if (wanted) start().catch(show);         // some browsers want another press first: then the button shows play
   });

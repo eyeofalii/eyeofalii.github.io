@@ -101,7 +101,31 @@
   [data-view="map"] .tools .filter { transition: opacity 0.3s, visibility 0.3s; }
   @keyframes menu-open { from { opacity: 0; translate: 0 10px; } }
 }
-@media print { .menu { display: none; } }
+@media print { .menu, .drop { display: none; } }
+
+/* ---------- The pages that drop down from the name at the top ----------
+   The same box as the menu. The name stays where it is, and the box appears around it. */
+.name-spot { position: relative; z-index: 5; }
+.name-spot > a { position: relative; z-index: 1; }
+.drop {
+  --top: calc(18px - var(--gap-out));          /* 18px is the space above the name, in style.css */
+  --side: calc(var(--edge) - var(--gap-out));
+  position: absolute;
+  top: calc(-1 * var(--top));
+  left: calc(-1 * var(--side));
+  min-width: calc(100% + 2 * var(--side));
+  padding: calc(var(--top) + 42px) calc(var(--side) - 1px) 4px;
+  border: 1px solid var(--line);
+  background: linear-gradient(var(--line), var(--line)) 50% calc(var(--top) + 42px) / calc(100% - 2 * var(--side) + 2px) 1px no-repeat var(--paper);   /* the thin line under the name */
+  visibility: hidden;
+  opacity: 0;
+}
+.drop a { display: flex; align-items: center; min-height: 35px; padding: 0; }
+.drop a:first-child { margin-top: 5px; }
+.drop [aria-current] { text-decoration: underline; text-underline-offset: 4px; }
+@media (prefers-reduced-motion: no-preference) { .drop { translate: 0 -10px; transition: opacity 0.3s, translate 0.35s cubic-bezier(0.2, 0, 0.1, 1), visibility 0.3s; transition-delay: 0.12s; } }
+.name-spot:not(.shut):has(:focus-visible) .drop { visibility: visible; opacity: 1; translate: 0 0; }
+@media (hover: hover) { .name-spot:not(.shut):hover .drop { visibility: visible; opacity: 1; translate: 0 0; transition-delay: 0.08s; } }
 
 /* The map has words in the same corner: room for the button, and out of the way while the menu is open. */
 @media (min-width: 761px) { [data-view="map"] .tools { padding-right: calc(var(--edge) + 112px); padding-bottom: calc(var(--gap-out) + 1px); } }
