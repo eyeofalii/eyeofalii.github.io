@@ -1,146 +1,104 @@
 /* ------------------------------------------------------------
    THE MENU IN THE CORNER
-   The black bar in the bottom right corner, and what opens above
-   it: the pages, Light / Dark and the music player. The links and
-   the tracks are in menu.js.
+   "Menu (+)" in the bottom right corner, and what opens above it:
+   the pages, Light / Dark and the music player, laid out like the
+   Info table on the project pages. The links and the tracks are in
+   menu.js. The colours come from style.css and mode.css.
    ------------------------------------------------------------ */
 .menu {
-  --case: #000000;         /* the menu itself: black in light and in dark */
-  --lit: #ffffff;          /* dots that are on, and the words */
-  --soft: #a6a6a6;         /* the small words */
-  --dim: #262626;          /* behind Light / Dark */
-  --red: #e0202b;          /* the red dots: the page you are on, and where you are in the track */
+  --label: 72px;           /* how wide the grey words on the left are */
+  --thin: var(--line, #e2e2e2);   /* the thin lines. The home page has no --line of its own */
   position: fixed;
   z-index: 6;
-  right: clamp(12px, 2vw, 28px);
+  right: clamp(16px, 2vw, 28px);
   bottom: 10px;
-  color: var(--lit);
-  font: 13px/1.4 "Instrument Sans", Helvetica, Arial, sans-serif;
-  pointer-events: none;
+  color: var(--ink);
+  font: 15px/1.4 "Instrument Sans", Helvetica, Arial, sans-serif;
 }
-.menu > * { pointer-events: auto; }
-
-/* The dotted typeface. The file lives in the fonts folder. */
-@font-face {
-  font-family: "Doto";
-  src: url("fonts/doto.woff2") format("woff2");
-  font-weight: 100 900;
-  font-display: swap;
-}
-
 .menu button {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
+  min-height: 44px;
+  margin: 0;
   padding: 0;
   border: 0;
-  border-radius: 50%;
   background: none;
   color: inherit;
+  font: inherit;
+  text-align: left;
   cursor: pointer;
+  text-underline-offset: 4px;
 }
-.menu button:hover { text-decoration: none; }   /* the full screen viewer underlines its own buttons */
-.menu :focus-visible { outline: 1px solid var(--lit); outline-offset: -4px; }
-.menu button svg, .menu label svg { position: static; display: block; flex: none; width: auto; height: auto; overflow: visible; fill: currentColor; }   /* the intro page has its own rules for drawings */
-.menu canvas { position: static; display: block; cursor: inherit; }
+.menu a { color: inherit; text-decoration: none; text-underline-offset: 4px; }
+.menu a:hover, .menu button:hover, .menu .pages [aria-current], .menu [aria-pressed="true"] { text-decoration: underline; }
+.menu :focus-visible { outline: 1px solid var(--ink); outline-offset: 2px; }
 
-/* The bar */
-.menu .knob {
+/* The button */
+.menu .knob { display: block; margin: 0 -10px 0 auto; padding: 0 10px; background: color-mix(in srgb, var(--paper) 85%, transparent); }
+.menu:not(.open) .case { display: none; }
+
+/* The box it opens into. --gap-out is the space between the box and the edges of the window. */
+.menu.open {
+  --gap-out: 20px;
+  right: var(--gap-out);
+  bottom: var(--gap-out);
+  width: min(360px, 100vw - 2 * var(--gap-out));
+  max-height: calc(100vh - 2 * var(--gap-out));
+  max-height: calc(100dvh - 2 * var(--gap-out));
   display: flex;
-  align-items: center;
-  gap: 8px;
-  width: auto;
-  margin-left: auto;
-  padding: 0 18px 0 7px;
-  border-radius: 22px;
-  background: var(--case);
+  flex-direction: column;
+  padding: 4px 16px 0;
+  border: 1px solid var(--thin);
+  background: var(--paper);
 }
-.menu .knob, .menu .pages a { font: 800 18px/1.15 "Doto", ui-monospace, monospace; font-variation-settings: "ROND" 100; }
-.menu .knob:focus-visible { outline: 1px solid var(--ink, #141414); outline-offset: 3px; }
-.menu .knob span { display: grid; place-items: center; }
-.menu .knob span > * { grid-area: 1 / 1; }
-.menu .knob svg, .menu.open .knob canvas { visibility: hidden; }
-.menu.open .knob svg { visibility: visible; }
-[data-mode="dark"] .menu .knob, [data-mode="dark"] .menu .case { box-shadow: 0 0 0 1px #333333; }
+.menu .case { min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+.menu.open .knob { flex: none; background: none; }
 
-/* What opens above it */
-.menu .case {
-  position: absolute;
-  right: 0;
-  bottom: 54px;
-  width: 296px;
-  max-height: calc(100vh - 76px);
-  max-height: calc(100dvh - 76px);
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  scrollbar-width: none;
-  padding: 12px 16px 8px;
-  border-radius: 28px;
-  background: var(--case);
-  transform-origin: bottom right;
-}
-.menu:not(.open) .case { visibility: hidden; opacity: 0; }
-
-/* The pages */
-.menu .pages { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; margin: 0; }
-.menu .pages a { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0; color: inherit; text-decoration: none; text-underline-offset: 4px; }
-.menu .pages a:hover { text-decoration: underline; }
-.menu .pages [aria-current]::after { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--red); }
-
-/* Light and Dark */
-.menu .colours { display: grid; grid-template-columns: 1fr 1fr; margin: 8px 0 20px; border-radius: 22px; background: var(--dim); }
-.menu .colours button { display: flex; align-items: center; justify-content: center; gap: 10px; width: auto; border-radius: 22px; font: inherit; }
-.menu .colours svg { scale: 0.75; }
-.menu .colours button[aria-pressed="true"] { background: var(--lit); color: var(--case); }
-.menu .colours button[aria-pressed="true"]:focus-visible { outline-color: var(--case); }
+/* Three rows, each with a grey word on the left */
+.menu .pages, .menu .colours, .menu .player { display: grid; grid-template-columns: var(--label) minmax(0, 1fr); gap: 0; margin: 0; padding: 4px 0; border-bottom: 1px solid var(--thin); }
+.menu .pages::before, .menu .colours::before, .menu .player::before { content: attr(data-label); grid-row: 1 / span 9; padding-top: 7px; color: var(--quiet); }
+.menu .pages > *, .menu .player > * { grid-column: 2; }
+.menu .pages a { display: flex; align-items: center; min-height: 35px; padding: 0; }
+.menu .colours { grid-template-columns: var(--label) auto 1fr; }
+.menu .colours button { min-height: 35px; padding-right: 20px; }
 
 /* The player */
-.menu .player { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 0 14px; align-items: center; }
-.menu .name { font: 800 18px/1.15 "Doto", ui-monospace, monospace; font-variation-settings: "ROND" 100; }
-.menu .by { margin-top: 8px; color: var(--soft); }
-.menu .by a { color: inherit; text-decoration: none; }
-.menu .by a:hover { color: var(--lit); text-decoration: underline; text-underline-offset: 3px; }
+.menu .track { padding-top: 7px; }
+.menu .by, .menu .time { color: var(--quiet); font-variant-numeric: tabular-nums; }
+.menu .where { margin-top: 2px; }
+.menu .time { display: flex; justify-content: space-between; margin-top: -8px; font-size: 14px; }
+.menu .keys { display: flex; flex-wrap: wrap; gap: 0 20px; }
+.menu .loud { flex: 1 0 100%; display: flex; align-items: center; gap: 20px; }
 
-/* The two rows of dots you can drag: where you are in the track, and how loud it is. */
+/* The two lines you can drag: where you are in the track, and how loud it is. */
 .menu input {
-  --dot: 6px;
-  --thumb: var(--lit);
   -webkit-appearance: none;
   appearance: none;
   display: block;
-  width: calc(var(--dot) * var(--count));
+  width: 100%;
   height: 36px;
   margin: 0;
   border-radius: 0;
   cursor: pointer;
   touch-action: none;
   background:
-    linear-gradient(var(--case), var(--case)) calc(var(--dot) * var(--now)) 0 / var(--dot) 100% no-repeat,
-    linear-gradient(rgb(0 0 0 / 0.68), rgb(0 0 0 / 0.68)) calc(var(--dot) * var(--now)) 0 / 100% 100% no-repeat,
-    radial-gradient(circle, var(--lit) 1.6px, transparent 2.1px) 0 50% / var(--dot) var(--dot) repeat-x,
-    var(--case);
+    linear-gradient(var(--ink), var(--ink)) 0 50% / calc(100% * var(--part, 0)) 1px no-repeat,
+    linear-gradient(var(--thin), var(--thin)) 0 50% / 100% 1px no-repeat;
 }
 .menu input::-webkit-slider-runnable-track { height: 36px; background: none; }
-.menu input::-webkit-slider-thumb { -webkit-appearance: none; width: var(--dot); height: 36px; border: 0; border-radius: 0; background: radial-gradient(circle, var(--thumb) 2.6px, transparent 3.1px); }
+.menu input::-webkit-slider-thumb { -webkit-appearance: none; width: 11px; height: 36px; border: 0; background: linear-gradient(var(--ink), var(--ink)) 50% 50% / 1px 11px no-repeat; }
 .menu input::-moz-range-track { background: none; }
-.menu input::-moz-range-thumb { width: var(--dot); height: 36px; border: 0; border-radius: 0; background: radial-gradient(circle, var(--thumb) 2.6px, transparent 3.1px); }
-.menu .where { --thumb: var(--red); grid-column: 1 / -1; margin-top: 6px; }
+.menu input::-moz-range-thumb { width: 11px; height: 36px; border: 0; border-radius: 0; background: linear-gradient(var(--ink), var(--ink)) 50% 50% / 1px 11px no-repeat; }
 
-.menu .time { grid-column: 1 / -1; margin-top: -8px; display: flex; justify-content: space-between; color: var(--soft); font: 700 14px/1.2 "Doto", ui-monospace, monospace; font-variation-settings: "ROND" 100; }
-
-.menu .keys { grid-column: 1 / -1; margin: 4px -10px 0; display: flex; align-items: center; }
-.menu .keys .play { background: var(--lit); color: var(--case); }
-.menu .keys .play:focus-visible { outline-offset: 3px; }
-.menu .loud { margin-left: auto; padding-right: 10px; display: flex; align-items: center; gap: 8px; }
-.menu .loud input { --dot: 7px; }
-
-@media (prefers-reduced-motion: no-preference) {
-  .menu .case { transition: opacity 0.25s, scale 0.35s cubic-bezier(0.2, 0, 0.1, 1), visibility 0.25s; }
-  .menu:not(.open) .case { scale: 0.92; }
+@media (pointer: coarse) {          /* fingers need a little more room */
+  .menu .pages a, .menu .colours button { min-height: 42px; }
+  .menu .pages::before, .menu .colours::before { padding-top: 10px; }
 }
-@media (max-width: 760px) { .menu { bottom: 4px; } .menu .case { bottom: 50px; } }
+@media (max-width: 760px) { .menu { bottom: 4px; } .menu.open { --gap-out: 12px; } }
+@media (prefers-reduced-motion: no-preference) {
+  .menu.open { animation: menu-open 0.35s cubic-bezier(0.2, 0, 0.1, 1); }
+  @keyframes menu-open { from { opacity: 0; translate: 0 10px; } }
+}
 @media print { .menu { display: none; } }
 
-/* Room for the bar beside the words that share its corner. */
-@media (min-width: 761px) { [data-view="map"] .tools { padding-right: calc(clamp(12px, 2vw, 28px) + 136px); } }
+/* The map has words in the same corner: room for the button, and out of the way while the menu is open. */
+@media (min-width: 761px) { [data-view="map"] .tools { padding-right: calc(clamp(16px, 2vw, 28px) + 112px); } }
+[data-view="map"]:has(.menu.open) .tools .filter { visibility: hidden; }

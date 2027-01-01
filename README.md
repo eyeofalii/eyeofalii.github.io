@@ -25,7 +25,7 @@ Tip: Cmd + Z undoes. Keep a copy of the folder before a big change.
 | `map.js` | How the map moves and how its line is drawn. The easy settings are at the top |
 | `press.js` | The drawing on the Unkept page that you can press. See "A drawing you can press" |
 | `drawings.js` | Counts and sorts the Drawings page |
-| `menu.css`, `menu.js` | The black menu in the corner: page links, Light / Dark and the music player. See "The menu in the corner" |
+| `menu.css`, `menu.js` | The menu in the corner: page links, Light / Dark and the music player. See "The menu in the corner" |
 | `music/` | The music tracks |
 | `mode.css`, `mode.js` | The dark colours, and what Light and Dark do |
 | `model/` | The 3D models on the Unkept and Politics of the Birrarung pages. See "The 3D models" |
@@ -167,7 +167,7 @@ After changing one of these files, raise the number after `?v=` beside its name 
 
 ## The menu in the corner
 
-The black bar in the bottom right corner is on every page. It opens into three things: links to the pages, the Light / Dark switch, and the music player. A red dot marks the page you are on. Pressing anywhere else closes it.
+"Menu (+)" in the bottom right corner is on every page. It opens into three things, laid out like the Info table: links to the pages, the Light / Dark switch, and the music player. The page you are on is underlined. Pressing anywhere else closes it.
 
 The links are the list called `pages` at the top of `menu.js`. Copy a line to add one: the words first, then the file.
 
@@ -188,9 +188,8 @@ The tracks are the list called `tracks` at the top of `menu.js`, and they play i
 - Only use music whose licence allows it on a website. If the licence asks to be named, as Creative Commons Attribution does, add `licence: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/',` to the block.
 - To remove a track, delete its block and its file.
 - `START_LOUDNESS` is how loud it starts, from 0 to 9.
-- The dots ripple with the music. The measurements are in `music/levels.json`. A track without them gets slow, even ripples.
 
-The four tracks here are CC0, which means free for any use. Each one's page is in the list. The colours are at the top of `menu.css`. The dotted typeface is Doto, free to use under the licence in `fonts/OFL-Doto.txt`.
+The four tracks here are CC0, which means free for any use. Each one's page is in the list.
 
 ## Change colours, sizes or spacing
 
