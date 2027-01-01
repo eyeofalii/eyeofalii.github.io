@@ -16,25 +16,27 @@ Tip: Cmd + Z undoes. Keep a copy of the folder before a big change.
 | --- | --- |
 | `index.html` | The intro page with the drawing |
 | `projects.html` | All your projects, as a map and as a grid |
+| `drawings.html` | Every picture from every project, sorted by kind. See "The Drawings page" |
 | `about.html`, `contact.html` | About and Contact |
 | `projects/` | One file for each project |
-| `images/` | One folder of pictures for each project, plus `home` for the pictures in the grid and `map` for the pictures on the map |
+| `images/` | One folder of pictures for each project, plus `home` for the pictures in the grid, `map` for the pictures on the map, `small` for the small copies on the Drawings page, and `drawings` for pictures that are only on that page |
 | `style.css` | Colours, text sizes and spacing. The easy settings are at the top |
 | `site.js` | The words in the menu and footer |
 | `map.js` | How the map moves and how its line is drawn. The easy settings are at the top |
+| `drawings.js` | Counts and sorts the Drawings page |
 | `mode.css`, `mode.js` | The dark colours, and the Light / Dark switch |
 | `music.css`, `music.js`, `music/` | The music player, its settings and its tracks. See "The music player" |
 | `model/` | The 3D models on the Unkept and Politics of the Birrarung pages. See "The 3D models" |
 
-## After changing `style.css`, `site.js`, `map.js`, `mode.css`, `mode.js`, `music.css` or `music.js`
+## After changing `style.css`, `site.js`, `map.js`, `mode.css`, `mode.js`, `music.css`, `music.js` or `drawings.js`
 
 Phones and browsers keep a saved copy of these files for about ten minutes. If a page is new but its saved style is old, the page can look broken. To avoid that, every page asks for them with a number:
 
 ```html
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 ```
 
-After you change one of them, search the whole folder for `?v=6` and replace it with `?v=7` on every page, then `?v=8` the next time, and so on.
+After you change one of them, search the whole folder for `?v=7` and replace it with `?v=8` on every page, then `?v=9` the next time, and so on.
 
 ## Change some words
 
@@ -80,7 +82,8 @@ On phones the pictures stack by themselves, one under another.
 5. Put one picture for the projects page in `images/home`.
 6. In `projects.html`, copy one whole block from `<a class="card"` to `</a>`, then change its link, picture and name. Set `data-kind` to `architecture` or `creative`.
 7. To put it on the map too, copy one whole `<section class="trail"` block and change it the same way. See "Change the map".
-8. In the project that comes before it, change the `Next:` link near the bottom.
+8. To show its pictures on the Drawings page too, see "The Drawings page".
+9. In the project that comes before it, change the `Next:` link near the bottom.
 
 The numbers on the projects page and the counts in the filter update by themselves.
 
@@ -100,6 +103,21 @@ The projects page can be looked at as a map or as a grid. On the map, every pict
 - `width` and `height` are needed here, because the crop is worked out from them.
 
 At the top of `map.js` you can change how close the map starts, how much the line wanders, the size of its loops and how long it takes to draw.
+
+## The Drawings page
+
+`drawings.html` shows every picture from every project, sorted into plans, sections, axonometrics and so on. Each kind is one `<section>`. To add a picture:
+
+1. Put a small copy, about 560 pixels on the long side, in `images/small`, in the same folder as the big one.
+2. Copy one whole `<figure>` line in the right section, and change the pictures, the words and the link:
+
+```html
+<figure><img class="drawing" src="images/small/unkept/roof-plan.jpg" data-full="images/unkept/roof-plan.jpg" alt="What the picture shows" loading="lazy"><figcaption>Roof plan <a href="projects/unkept.html">Unkept</a></figcaption></figure>
+```
+
+`src` is the small copy and `data-full` is the big one that opens full screen. Use `<span>` in place of the link when there is no project page. Big pictures that are only on this page are in `images/drawings`.
+
+The counts update by themselves. To link straight to one kind, add its name to the address: `drawings.html?show=models`.
 
 ## Change the intro page
 

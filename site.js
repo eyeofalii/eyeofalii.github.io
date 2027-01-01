@@ -79,7 +79,7 @@ document.addEventListener('DOMContentLoaded', () => {
 // The viewer. Pressing a picture on a project page opens it full screen, in a
 // strip with all the others. Swipe, use the arrow keys, or press Previous and Next.
 document.addEventListener('DOMContentLoaded', () => {
-  const pictures = [...document.querySelectorAll('.gallery figure img')];
+  const pictures = [...document.querySelectorAll('.gallery figure img, .sheets figure img')];
   if (!pictures.length) return;
 
   const viewer = document.createElement('dialog');
@@ -95,12 +95,20 @@ document.addEventListener('DOMContentLoaded', () => {
   const corners = document.querySelectorAll('.mode, .music');   // the Light / Dark switch and the music
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   let now = 0;
+  let shown = pictures.map((_, i) => i);   // on the Drawings page, only the kind that is picked
 
   const openers = pictures.map((picture, i) => {
     const slide = document.createElement('div');
     const copy = picture.cloneNode();
     copy.removeAttribute('style');
     copy.loading = 'lazy';
+    if (picture.dataset.full) {          // the Drawings page shows small copies, and opens the big ones
+      copy.src = copy.dataset.full;
+      if (copy.dataset.fullNight) copy.dataset.night = copy.dataset.fullNight;
+      delete copy.dataset.day;
+      copy.removeAttribute('width');
+      copy.removeAttribute('height');
+    }
     slide.append(copy);
     strip.append(slide);
 
@@ -116,19 +124,26 @@ document.addEventListener('DOMContentLoaded', () => {
   function show(i) {
     now = i;
     const count = n => String(n).padStart(2, '0');
-    viewer.querySelector('span').textContent = `${count(i + 1)} / ${count(pictures.length)}`;
-    viewer.querySelector('p').textContent = pictures[i].closest('figure').querySelector('figcaption')?.textContent || '';
-    viewer.querySelector('[data-do="back"]').disabled = i === 0;
-    viewer.querySelector('[data-do="next"]').disabled = i === pictures.length - 1;
+    const place = shown.indexOf(i);
+    viewer.querySelector('span').textContent = `${count(place + 1)} / ${count(shown.length)}`;
+    viewer.querySelector('p').replaceChildren(...[...pictures[i].closest('figure').querySelector('figcaption')?.childNodes || []].map(part => part.cloneNode(true)));
+    viewer.querySelector('[data-do="back"]').disabled = place === 0;
+    viewer.querySelector('[data-do="next"]').disabled = place === shown.length - 1;
   }
 
   function go(i, behavior = calm.matches ? 'instant' : 'smooth') {
-    i = Math.max(0, Math.min(pictures.length - 1, i));
-    strip.scrollTo({ left: i * strip.clientWidth, behavior });
+    strip.scrollTo({ left: shown.indexOf(i) * strip.clientWidth, behavior });
     show(i);
   }
 
+  function step(way) {
+    const i = shown[shown.indexOf(now) + way];
+    if (i !== undefined) go(i);
+  }
+
   function open(i) {
+    shown = pictures.map((_, n) => n).filter(n => !pictures[n].closest('[hidden]'));
+    [...strip.children].forEach((slide, n) => slide.hidden = !shown.includes(n));
     viewer.append(...corners);   // they stay on screen here too
     viewer.showModal();
     strip.focus();
@@ -142,7 +157,7 @@ document.addEventListener('DOMContentLoaded', () => {
   strip.addEventListener('scroll', () => {
     clearTimeout(settle);
     settle = setTimeout(() => {
-      const i = Math.round(strip.scrollLeft / strip.clientWidth);
+      const i = shown[Math.round(strip.scrollLeft / strip.clientWidth)];
       if (viewer.open && i !== now) show(i);
     }, 80);
   });
@@ -151,13 +166,13 @@ document.addEventListener('DOMContentLoaded', () => {
   viewer.addEventListener('click', event => {
     const what = event.target.dataset.do;
     if (what === 'close') viewer.close();
-    if (what === 'back') go(now - 1);
-    if (what === 'next') go(now + 1);
+    if (what === 'back') step(-1);
+    if (what === 'next') step(1);
   });
   viewer.addEventListener('keydown', event => {
     if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
     event.preventDefault();
-    go(now + (event.key === 'ArrowRight' ? 1 : -1));
+    step(event.key === 'ArrowRight' ? 1 : -1);
   });
 
   // Leaving the viewer puts you back on the page at the picture you were looking at.
