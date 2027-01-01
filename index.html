@@ -81,21 +81,22 @@ a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 1px; 
 a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 1px solid var(--ink); outline-offset: 6px; }
 
-/* The page is one drawing, 1440 by 900 units. --u is the size of one unit,
-   so the words and the line always stay together. */
-main { --u: min(100vw / 1440, max(100svh / 900, 0.6px)); position: relative; width: calc(1440 * var(--u)); height: calc(900 * var(--u)); }
+/* The page is one sheet, 1440 by 900 units: the drawing above, the words in four
+   columns under the ground line. --u is the size of one unit, --small the size of all the words. */
+main { --u: min(100vw / 1440, max(100svh / 900, 0.6px)); --small: clamp(13px, calc(14.5 * var(--u)), 17px); position: relative; width: calc(1440 * var(--u)); height: calc(900 * var(--u)); font-size: var(--small); line-height: 1.5; }
 svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 .line { fill: none; stroke: var(--ink); stroke-linecap: round; stroke-linejoin: round; }
 #eye { pointer-events: all; cursor: pointer; }
 #eye:focus-visible { outline-offset: 0; }
 
-.words { position: absolute; left: calc(842 * var(--u)); top: calc(242 * var(--u)); }
-h1 { margin: 0; font-size: calc(106 * var(--u)); line-height: 1; font-weight: 600; letter-spacing: -0.035em; white-space: nowrap; }
-.words p { margin: calc(44 * var(--u)) 0 0; width: calc(440 * var(--u)); font-size: max(15px, calc(21 * var(--u))); line-height: 1.45; text-wrap: pretty; }
-.words p + p { margin-top: 0.7em; }
-nav { display: flex; gap: 0 24px; margin-top: calc(18 * var(--u)); font-size: max(15px, calc(21 * var(--u))); }
-nav a { padding: 11px 0; }
-.seeing { position: absolute; left: calc(400 * var(--u)); top: calc(520 * var(--u)); translate: -50% 0; margin: 0; padding: 10px 0; font-size: max(13px, calc(16 * var(--u))); color: var(--quiet); white-space: nowrap; transition: opacity 0.6s; }
+.words { position: absolute; left: calc(28 * var(--u)); right: calc(28 * var(--u)); top: calc(674 * var(--u)); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 calc(32 * var(--u)); }
+h1, .words p { margin: 0; font-size: inherit; line-height: inherit; }
+h1 { font-weight: 600; }
+.words p { max-width: 38ch; text-wrap: pretty; }
+.words p + p { margin-top: 0.5em; }
+nav { display: flex; flex-direction: column; align-items: start; margin-top: -4px; }
+nav a { padding: 4px 0; }
+.seeing { position: absolute; left: calc(380 * var(--u)); top: calc(506 * var(--u)); translate: -50% 0; margin: 0; padding: 10px 0; color: var(--quiet); white-space: nowrap; transition: opacity 0.6s; }
 .seeing.waiting { opacity: 0; }
 .seeing a { color: var(--ink); padding: 10px 0; }
 
@@ -130,21 +131,16 @@ nav a { padding: 11px 0; }
   @keyframes letter { 0%, 15% { transform: translateY(36px); } 75%, 100% { transform: translateY(-6px); } }
 }
 
-/* Small windows: slightly smaller words, so they stay above the line. */
-@media (max-width: 1000px), (max-height: 600px) {
-  .words p { font-size: max(14px, calc(21 * var(--u))); }
-  nav { margin-top: 0; gap: 0 14px; font-size: max(14px, calc(21 * var(--u))); }
-}
-
-/* Phones, and any window taller than it is wide: the same drawing, 390 by 824 units. */
+/* Phones, and any window taller than it is wide: the same sheet, 390 units wide, with the words in one column. */
 @media (max-width: 760px), (max-aspect-ratio: 1/1) {
-  body { padding-bottom: 48px; }   /* room for the Light / Dark switch */
-  main { --u: min(100vw / 390, max((100svh - 48px) / 824, 0.8px)); width: calc(390 * var(--u)); height: calc(824 * var(--u)); }
-  .words { left: calc(42 * var(--u)); top: calc(289 * var(--u)); }
-  h1 { font-size: calc(66 * var(--u)); }
-  .words p { margin-top: calc(28 * var(--u)); width: calc(296 * var(--u)); font-size: calc(16 * var(--u)); }
-  nav { margin-top: calc(6 * var(--u)); gap: 0 24px; font-size: calc(16 * var(--u)); }
-  .seeing { left: calc(209 * var(--u)); top: calc(240 * var(--u)); font-size: calc(13.5 * var(--u)); }
+  body { padding-bottom: 56px; }   /* room for the Light / Dark switch */
+  main { --u: min(100vw / 390, max((100svh - 350px) / 372, 0.8px)); --small: clamp(13.5px, 1.9vw, 17px); width: calc(390 * var(--u)); height: auto; padding-top: calc(376 * var(--u)); }
+  svg { height: calc(372 * var(--u)); }
+  .words { position: static; display: block; margin: 0 calc(24 * var(--u)); }
+  .words p, .words p + p { max-width: 46ch; margin-top: 0.5em; }
+  nav { flex-direction: row; gap: 0 24px; margin-top: 4px; }
+  nav a { padding: 11px 0; }
+  .seeing { left: calc(209 * var(--u)); top: calc(236 * var(--u)); }
 }
 </style>
 <link rel="stylesheet" href="mode.css?v=6">
@@ -235,11 +231,17 @@ nav a { padding: 11px 0; }
   <p class="seeing">Looking at <a id="seeing" href="projects/the-threshold-of-hope.html">The Threshold of Hope</a></p>
 
   <div class="words">
-    <h1>Hi, I'm Ali.</h1>
-    <p>I'm Indonesian, and I study architecture at the University of Melbourne.</p>
-    <p>I'm looking for an architecture internship in 2027: in Melbourne from late January, or in Indonesia after July.</p>
-    <p>I like to boulder, and I loveeee coffee.</p>
-    <p>This is where I keep the things I design, make and photograph.</p>
+    <div>
+      <h1>Hi, I'm Ali.</h1>
+      <p>I'm Indonesian, and I study architecture at the University of Melbourne.</p>
+    </div>
+    <div>
+      <p>I'm looking for an architecture internship in 2027: in Melbourne from late January, or in Indonesia after July.</p>
+    </div>
+    <div>
+      <p>I like to boulder, and I loveeee coffee.</p>
+      <p>This is where I keep the things I design, make and photograph.</p>
+    </div>
     <nav>
       <a href="projects.html" data-sees="all my projects">See my projects</a>
       <a href="about.html" data-sees="me">About</a>
@@ -270,20 +272,20 @@ nav a { padding: 11px 0; }
 
   /* ---------- The two layouts ---------- */
   const wide = {
-    box: '0 0 1440 900', thin: 3, thick: 5, reach: 230,
-    arrive: 'M1330,-900 C1327,-300 1336,40 1329,340 C1328,360 1324,369 1312,367 C1180,355 1000,377 842,366 C816,364 797,354 778,339 C728,300 672,255 620,205',
-    leave: 'M150,402 C108,365 82,384 82,450 C78,540 92,660 84,738 C81,768 92,781 112,780',
-    finish: 'M806,780 C870,784 930,776 1000,788 C1080,802 1140,812 1220,806',
-    tail: 'M1319,806 C1328,806 1336,804 1342,799', cup: [0.9, 1232.6, 806],
-    eye: [1, 0, 0], town: [1, 0, 40], flip: 1, pencil: [1342, 799, -62, 0.95],
+    box: '0 0 1440 900', thin: 1.3, thick: 2.1, reach: 150,
+    arrive: 'M2900,330 L840,330 C740,330 650,293.5 578,224.5',       // at eye level, from the right edge
+    leave: 'M155,401.8 C110,361 28,372 28,450 L28,624 C28,634 34,640 44,640 L736,640',   // down to the ground
+    finish: 'M1152.4,640 L1290,640',
+    tail: 'M1350.5,640 C1358,640 1364,638 1369,634', cup: [0.55, 1297.7, 640],
+    eye: [0.9, 20, 40], town: [0.6, 668.8, 196], pencil: [1369, 634, -62, 0.6],
   };
   const tall = {
-    box: '0 0 390 824', thin: 1.8, thick: 2.8, reach: 100,
-    arrive: 'M352,-900 C353,-300 349,-20 351,86 C352,116 342.1,99.5 323.4,81.6',
-    leave: 'M79,184 C58,165.5 29,172 26,212 C22,262 28,312 24,344 C23,360 30,364 44,362 C140,355 240,367 338,360 C354,359 361,368 360,386 C357,490 363,628 359,718 C358,740 354,745 340,744',
-    finish: 'M48.5,744 C30,744 20,762 28,780 C38,806 80,796 130,804 C170,810 196,806 229,808',
-    tail: 'M288.5,808 C298,809 304,808 310,805', cup: [0.54, 236.6, 808],
-    eye: [0.52, 1, -25], town: [0.42, 387, 433.2], flip: -1, pencil: [310, 805, -28, 0.46],
+    box: '0 0 390 372', thin: 1.1, thick: 1.7, reach: 60,
+    arrive: 'M1400,128 L392,128 C366,128 340,97.5 323.4,81.6',
+    leave: 'M79,184 C60,166 24,172 24,210 L24,342 C24,347 27,350 32,350 L44,350',
+    finish: 'M279.9,350 L296,350',
+    tail: 'M340,350 C345,350 349,349 352,346', cup: [0.4, 301.6, 350],
+    eye: [0.52, 1, -25], town: [0.34, 5.9, 98.4], pencil: [352, 346, -62, 0.38],
   };
 
   const $ = id => document.getElementById(id);
@@ -354,7 +356,7 @@ nav a { padding: 11px 0; }
     const [es, ex, ey] = plan.eye, [ts, tx, ty] = plan.town;
     $('eye').setAttribute('transform', `translate(${ex} ${ey}) scale(${es})`);
     $('eye').style.strokeWidth = plan.thick / es;
-    $('town').setAttribute('transform', `translate(${tx} ${ty}) scale(${ts * plan.flip} ${ts})`);
+    $('town').setAttribute('transform', `translate(${tx} ${ty}) scale(${ts})`);
     $('town').style.strokeWidth = plan.thin / ts;
     document.querySelectorAll('.climber').forEach(path => { path.style.strokeWidth = (path.classList.contains('torso') ? 2.8 : 1.5) * plan.thin / ts; });
     const [cs, cx, cy] = plan.cup;
@@ -376,7 +378,7 @@ nav a { padding: 11px 0; }
     });
     const total = parts.reduce((sum, p) => sum + p.length * p.scale, 0);
     const box = svg.getBoundingClientRect(), unit = box.width / svg.viewBox.baseVal.width;
-    const first = Math.max(0, 900 - box.top / unit - 20);   // skip the part above the window
+    const first = Math.max(0, $('arrive').getPointAtLength(0).x - (innerWidth - box.left) / unit - 20);   // skip the part outside the window
     const begin = performance.now();
     $('iris').style.opacity = 0;
     document.querySelector('.seeing').classList.add('waiting');
