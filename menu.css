@@ -1,17 +1,15 @@
 /* ------------------------------------------------------------
    THE MENU IN THE CORNER
-   The + in the bottom right corner, and what opens above it:
-   the pages, Light / Dark and the music player, laid out like the
-   Info table on the project pages. The links and the tracks are in
+   The + in the bottom right corner, and what opens above it: the
+   pages, Light / Dark and the music player. Only words, on a soft
+   layer in the colour of the page. The links and the tracks are in
    menu.js. The colours come from style.css and mode.css.
    ------------------------------------------------------------ */
 /* --edge is the margin of every page. --gap-out is the space between the open box and the edges
-   of the window. The box is worked out from both, so that its lines end where the + ends. */
+   of the window. */
 :root { --edge: clamp(16px, 2vw, 28px); --gap-out: clamp(8px, var(--edge) - 15px, 13px); }
 
 .menu {
-  --label: 72px;           /* how wide the grey words on the left are */
-  --thin: color-mix(in srgb, var(--ink) 16%, transparent);       /* the thin lines */
   --soft: color-mix(in srgb, var(--quiet) 25%, var(--ink));      /* the grey words, a little stronger because pictures show through */
   position: fixed;
   z-index: 6;
@@ -38,11 +36,33 @@
 
 /* See-through and blurred, like the top of the map. A lower number lets more of the pictures through,
    but makes the words harder to read. */
-.menu .knob, .menu .case, .name-spot > a {
+.menu .knob, .name-spot > a {
   background: color-mix(in srgb, var(--paper) 60%, transparent);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
 }
+
+/* The soft layer behind the open menu. Phones: the whole screen. Computers: the right side, fading out to the left. */
+.menu .veil {
+  --fade-out: linear-gradient(90deg, transparent, #000 35%);
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: clamp(560px, 62vw, 860px);
+  background: color-mix(in srgb, var(--paper) 82%, transparent);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  -webkit-mask: var(--fade-out);
+  mask: var(--fade-out);
+  opacity: 0;
+  visibility: hidden;
+}
+.menu:has([aria-expanded="true"]) .veil { opacity: 1; visibility: visible; }
+.menu:has([aria-expanded="true"]) .knob { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+@media (max-width: 760px) { .menu .veil { width: auto; left: 0; -webkit-mask: none; mask: none; touch-action: none; } }
+/* The line at the top and the map's filters stay in front of the layer. They step back once it has faded. */
+@media (prefers-reduced-motion: no-preference) { .name-spot, .views, .tools, [data-view="map"] .projects site-header { transition: z-index 0s 0.35s; } }
+body:has(.menu [aria-expanded="true"]) :is(.name-spot, .views, .tools, .projects site-header) { z-index: 7; transition: none; }
+body:has(.menu [aria-expanded="true"]) .tools { background: none; }
 
 /* The button: a + made of two lines. --size is how big it is */
 .menu .knob { --size: 16px; position: relative; display: block; width: 44px; margin: 0 calc((var(--size) - 44px) / 2) 0 auto; }
@@ -54,68 +74,44 @@
 .menu:not(.open) .case { display: none; }
 .menu.open { width: auto; }          /* only as wide as the +, so the words beside it can still be pressed */
 
-/* The box that opens above it. The + turns into an ×, and the words beside it stay in view. */
+/* The words that open above it. The + turns into an ×, and the words beside it stay in view. */
 .menu .case {
-  --above: 44px;           /* the height of the line that Menu is on */
+  --above: 62px;           /* the height of the line that the + is on, and some air */
   box-sizing: border-box;
   position: absolute;
-  right: calc(var(--gap-out) - var(--edge));
+  right: 0;
   bottom: var(--above);
-  width: min(360px, 100vw - 2 * var(--gap-out));
-  max-height: calc(100vh - var(--above) - 2 * var(--gap-out) - 1px);
-  max-height: calc(100dvh - var(--above) - 2 * var(--gap-out) - 1px);
-  padding: 4px calc(var(--edge) - var(--gap-out) - 1px);
-  border: 1px solid var(--thin);
+  width: 330px;
+  max-height: calc(100vh - var(--above) - 60px);
+  max-height: calc(100dvh - var(--above) - 60px);
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: none;
+  pointer-events: none;    /* a press beside the words reaches the soft layer and closes the menu */
 }
+.menu .case :is(a, button) { pointer-events: auto; }
 
-/* Three rows, each with a grey word on the left */
-.menu .pages, .menu .colours, .menu .player { display: grid; grid-template-columns: var(--label) minmax(0, 1fr); gap: 0; margin: 0; padding: 4px 0; border-bottom: 1px solid var(--thin); }
-.menu .pages::before, .menu .colours::before, .menu .player::before { content: attr(data-label); grid-row: 1 / span 9; padding-top: 7px; color: var(--soft); }
-.menu .pages > *, .menu .player > * { grid-column: 2; }
-.menu .pages a { display: flex; align-items: center; min-height: 35px; padding: 0; }
-.menu .colours { grid-template-columns: var(--label) auto 1fr; }
-.menu .colours button { min-height: 35px; padding-right: 20px; }
+/* Three groups, each with a small grey word above it */
+.menu .case > * { margin: 0 0 20px; }
+.menu .case > :last-child { margin: 0; }
+.menu .case > *::before { content: attr(data-label); display: block; margin-bottom: 4px; color: var(--soft); font-size: 13px; }
+.menu .pages { display: block; }
+.menu .pages div { display: flex; align-items: baseline; gap: 9px; }
+.menu .pages a { padding: 3px 0; font-size: 25px; line-height: 1.25; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+.menu .pages small, .menu .by, .menu .time { color: var(--soft); font-variant-numeric: tabular-nums; }
+.menu .pages small { font-size: 13px; }
+.menu .colours button, .menu .keys button { min-height: 35px; margin-right: 20px; }
+.menu .case > .player::before { margin-bottom: 8px; }
 
-/* The player */
-.menu .player { border-bottom: 0; }
-.menu .track { padding-top: 7px; }
-.menu .by, .menu .time { color: var(--soft); font-variant-numeric: tabular-nums; }
-.menu .where { margin-top: 2px; }
-.menu .time { display: flex; justify-content: space-between; margin-top: -8px; font-size: 14px; }
-.menu .keys { display: flex; flex-wrap: wrap; gap: 0 20px; }
-.menu .loud { flex: 1 0 100%; display: flex; align-items: center; gap: 20px; }
-
-/* The two lines you can drag: where you are in the track, and how loud it is. */
-.menu input {
-  -webkit-appearance: none;
-  appearance: none;
-  display: block;
-  width: 100%;
-  height: 36px;
-  margin: 0;
-  border-radius: 0;
-  cursor: pointer;
-  touch-action: none;
-  background:
-    linear-gradient(var(--ink), var(--ink)) 0 50% / calc(100% * var(--part, 0)) 1px no-repeat,
-    linear-gradient(var(--thin), var(--thin)) 0 50% / 100% 1px no-repeat;
-}
-.menu input::-webkit-slider-runnable-track { height: 36px; background: none; }
-.menu input::-webkit-slider-thumb { -webkit-appearance: none; width: 11px; height: 36px; border: 0; background: linear-gradient(var(--ink), var(--ink)) 50% 50% / 1px 11px no-repeat; }
-.menu input::-moz-range-track { background: none; }
-.menu input::-moz-range-thumb { width: 11px; height: 36px; border: 0; border-radius: 0; background: linear-gradient(var(--ink), var(--ink)) 50% 50% / 1px 11px no-repeat; }
-
+@media (max-width: 480px) { .menu .case { width: calc(100vw - 2 * var(--edge)); } }
 @media (pointer: coarse) {          /* fingers need a little more room */
-  .menu .pages a, .menu .colours button { min-height: 42px; }
-  .menu .pages::before, .menu .colours::before { padding-top: 10px; }
+  .menu .pages a { padding: 6px 0; }
+  .menu .colours button, .menu .keys button { min-height: 42px; }
 }
-@media (max-width: 480px) { .menu .case { width: calc(100vw - 2 * var(--gap-out)); } }
 @media (prefers-reduced-motion: no-preference) {
   .menu .knob::before, .menu .knob::after { transition: rotate 0.35s cubic-bezier(0.2, 0, 0.1, 1); }
   .menu.open .case { animation: menu-open 0.35s cubic-bezier(0.2, 0, 0.1, 1); }
+  .menu .veil { transition: opacity 0.35s, visibility 0.35s; }
   @keyframes menu-open { from { opacity: 0; translate: 0 10px; } }
 }
 @media print { .menu, .drop { display: none; } .name-spot { position: static; } }
@@ -157,7 +153,7 @@ body:has(.name-spot:not(.shut) :focus-visible) :is(.intro, .kinds, .columns h1),
   @media (hover: hover) { body:has(.name-spot:not(.shut):hover) main { opacity: 0.1; } }
 }
 
-/* The map has words on the same line: room for the button. On phones those words are above the +, so the box opens above them. */
+/* The map has words on the same line: room for the button. On phones those words are above the +, so the menu opens above them. */
 @media (min-width: 761px) { [data-view="map"] .tools { padding-right: calc(var(--edge) + 44px); padding-bottom: calc(var(--gap-out) + 1px); } }
-@media (max-width: 760px) { [data-view="map"] .menu .case { --above: 100px; } }
-@media (max-width: 339px) { [data-view="map"] .menu .case { --above: 142px; } }   /* there the words need two lines */
+@media (max-width: 760px) { [data-view="map"] .menu .case { --above: 112px; } }
+@media (max-width: 339px) { [data-view="map"] .menu .case { --above: 154px; } }   /* there the words need two lines */

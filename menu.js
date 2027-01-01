@@ -6,9 +6,10 @@
    ------------------------------------------------------------ */
 {
   // The pages, in order. Add a line to add a link.
+  // The number is the small count beside the word: change it when you add a project or a drawing.
   const pages = [
-    ['Projects', 'projects.html'],
-    ['Drawings', 'drawings.html'],
+    ['Projects', 'projects.html', '08'],
+    ['Drawings', 'drawings.html', '142'],
     ['About', 'about.html'],
     ['Contact', 'contact.html'],
   ];
@@ -37,7 +38,7 @@
       page: 'https://opengameart.org/content/yoiyami-core-theme-%E2%80%93-deep-blue-ambient-piano',
     },
   ];
-  const START_LOUDNESS = 5;   // 0 is silent, 9 is full
+  const LOUDNESS = 0.4;   // 0 is silent, 1 is full. iPhones leave this to their own buttons
 
 
   /* ---------- The working parts ---------- */
@@ -49,43 +50,41 @@
   // What was playing, kept while someone moves between pages in this tab.
   const read = (box, name) => { try { return JSON.parse(box().getItem(name)); } catch {} };
   const write = (box, name, value) => { try { box().setItem(name, JSON.stringify(value)); } catch {} };
-  const tab = () => sessionStorage, always = () => localStorage;
+  const tab = () => sessionStorage;
   const kept = read(tab, 'music') || {};
   let now = tracks[kept.now] ? kept.now : 0;
   let from = kept.at || 0;    // where to start once the track is ready
-  let loudness = read(always, 'loudness') ?? START_LOUDNESS;
   let wanted = kept.on;       // someone pressed play and has not pressed pause
 
   const clock = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 
-  const STEPS = 100;   // the steps in the line that shows where you are in the track
   const menu = document.createElement('section');
   menu.className = 'menu';
   menu.setAttribute('aria-label', 'Menu');
   // Which link is underlined. A project's page belongs to Projects.
   const here = location.pathname.includes('/projects/') ? 'projects.html' : location.pathname.split('/').pop();
   const link = ([name, file]) => `<a href="${site}${file}"${here.replace('.html', '') === file.replace('.html', '') ? ' aria-current="page"' : ''}>${name}</a>`;
+  const count = number => number ? `<small>(${number})</small>` : '';
   menu.innerHTML = `
+    <div class="veil"></div>
     <div class="case" id="menu-case">
-      <nav class="pages" aria-label="Pages" data-label="Pages">${pages.map(link).join('')}</nav>
+      <nav class="pages" aria-label="Pages" data-label="Pages">${pages.map(page => `<div>${link(page)}${count(page[2])}</div>`).join('')}</nav>
       <div class="colours" role="group" aria-label="Colours of the site" data-label="Colours">
         <button data-colours="light">Light</button><button data-colours="dark">Dark</button>
       </div>
       <div class="player" role="group" aria-label="Music" data-label="Music">
         <div class="track" aria-live="polite"><div class="name"></div><div class="by"><a class="who" target="_blank" rel="noopener"></a> <a class="terms" target="_blank" rel="noopener"></a></div></div>
-        <input class="where" type="range" min="0" max="${STEPS}" value="0" aria-label="Place in the track">
-        <div class="time"><span></span><span></span></div>
         <div class="keys">
           <button class="play"></button>
           <button class="back">Previous</button>
           <button class="next">Next</button>
-          <label class="loud">Volume <input type="range" min="0" max="9"></label>
+          <span class="time"></span>
         </div>
       </div>
     </div>
     <button class="knob" aria-expanded="false" aria-controls="menu-case" aria-label="Menu"></button>`;
   const $ = name => menu.querySelector(name);
-  const where = $('.where'), loud = $('.loud input'), play = $('.play'), knob = $('.knob');
+  const play = $('.play'), knob = $('.knob');
 
   /* ---------- Playing ---------- */
   function show() {
@@ -101,17 +100,9 @@
     play.textContent = playing ? 'Pause' : 'Play';
     place();
   }
-  const length = () => sound.duration || tracks[now].length;
   const at = () => sound.readyState ? sound.currentTime : from;
-  let dragging = false;
-  function place() {
-    if (!dragging) where.value = Math.round(at() / length() * STEPS);
-    const seconds = dragging ? where.value / STEPS * length() : at();
-    where.style.setProperty('--part', where.value / STEPS);
-    where.setAttribute('aria-valuetext', `${clock(seconds)} of ${clock(Math.round(length()))}`);
-    const [gone, all] = menu.querySelectorAll('.time span');
-    gone.textContent = clock(seconds);
-    all.textContent = clock(Math.round(length()));
+  function place() {                           // how far the track is, in grey beside Next
+    $('.time').textContent = sound.paused && !at() ? '' : clock(at());
   }
   function start() {
     const address = folder + tracks[now].file;
@@ -156,24 +147,7 @@
     place();
   });
   $('.next').addEventListener('click', () => go(1));
-  where.addEventListener('input', () => { dragging = true; place(); });
-  where.addEventListener('change', () => {
-    const seconds = where.value / STEPS * length();
-    dragging = false;
-    if (sound.readyState) sound.currentTime = seconds; else from = seconds;
-    place();
-  });
-
-  // Phones that only change loudness with their own buttons ignore this, so there the volume line is left out.
-  const setLoudness = () => {
-    sound.volume = (loudness / 9) ** 1.6;
-    loud.value = loudness;
-    loud.style.setProperty('--part', loudness / 9);
-  };
-  sound.volume = 0.5;
-  if (sound.volume !== 0.5) $('.loud').remove();
-  else setLoudness();
-  loud.addEventListener('input', () => { loudness = +loud.value; write(always, 'loudness', loudness); setLoudness(); });
+  sound.volume = LOUDNESS;
 
   /* ---------- Opening and closing ---------- */
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
@@ -195,14 +169,15 @@
   const settle = () => menu.classList.toggle('open', isOpen);
   knob.addEventListener('click', () => open(!isOpen));
   menu.addEventListener('keydown', event => {
-    event.stopPropagation();       // so the arrow keys move the lines, not the pictures or the map behind
+    event.stopPropagation();       // so the keys do nothing to the pictures or the map behind
     if (event.key !== 'Escape' || !isOpen) return;
     event.preventDefault();
     open(false);
     knob.focus();
   });
 
-  // Pressing anywhere else on the page closes it too.
+  // Pressing anywhere else closes it too. On the soft layer, that is all a press does.
+  $('.veil').addEventListener('click', () => open(false));
   addEventListener('pointerdown', event => {
     if (isOpen && !menu.contains(event.target)) open(false);
   }, true);

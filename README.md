@@ -167,11 +167,11 @@ After changing one of these files, raise the number after `?v=` beside its name 
 
 ## The menu in the corner
 
-The + in the bottom right corner is on every page. Pressing it turns it into an ×, and a box opens above it with three things, laid out like the Info table: links to the pages, the Light / Dark switch, and the music player. The page you are on is underlined. Pressing anywhere else closes it.
+The + in the bottom right corner is on every page. Pressing it turns it into an ×, and a soft, see-through layer comes over the page with three things on it, in plain words: links to the pages, the Light / Dark switch, and the music player. The page you are on is underlined. Pressing anywhere else closes it. On a phone the layer covers the screen, and on a computer it covers the right side and fades out to the left. How see-through it is, is the 82% beside `.menu .veil` in `menu.css`.
 
 The same links drop down from your name at the top when the mouse is on it. They are only words, with no box. A soft glow in the colour of the page keeps them readable on top of pictures, and the title in the left column fades away while they are showing. Your name floats like the menu: it stays on screen as the page scrolls. Pressing the name still opens the home page.
 
-The links are the list called `pages` at the top of `menu.js`. Copy a line to add one: the words first, then the file.
+The links are the list called `pages` at the top of `menu.js`. Copy a line to add one: the words first, then the file, then the small count beside it if you want one. When you add a project or a drawing, change its count there too.
 
 ## The music player
 
@@ -189,7 +189,7 @@ The tracks are the list called `tracks` at the top of `menu.js`, and they play i
 
 - Only use music whose licence allows it on a website. If the licence asks to be named, as Creative Commons Attribution does, add `licence: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/',` to the block.
 - To remove a track, delete its block and its file.
-- `START_LOUDNESS` is how loud it starts, from 0 to 9.
+- `LOUDNESS` is how loud it plays, from 0 to 1.
 
 The four tracks here are CC0, which means free for any use. Each one's page is in the list.
 
