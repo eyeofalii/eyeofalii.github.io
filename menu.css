@@ -1,12 +1,12 @@
 /* ------------------------------------------------------------
    THE MENU IN THE CORNER
-   "Menu (+)" in the bottom right corner, and what opens above it:
+   The + in the bottom right corner, and what opens above it:
    the pages, Light / Dark and the music player, laid out like the
    Info table on the project pages. The links and the tracks are in
    menu.js. The colours come from style.css and mode.css.
    ------------------------------------------------------------ */
 /* --edge is the margin of every page. --gap-out is the space between the open box and the edges
-   of the window. The box is worked out from both, so that its lines end where the word Menu ends. */
+   of the window. The box is worked out from both, so that its lines end where the + ends. */
 :root { --edge: clamp(16px, 2vw, 28px); --gap-out: clamp(8px, var(--edge) - 15px, 13px); }
 
 .menu {
@@ -44,12 +44,17 @@
   backdrop-filter: blur(12px);
 }
 
-/* The button */
-.menu .knob { display: block; margin: 0 -10px 0 auto; padding: 0 10px; }
+/* The button: a + made of two lines. --size is how big it is */
+.menu .knob { --size: 16px; position: relative; display: block; width: 44px; margin: 0 calc((var(--size) - 44px) / 2) 0 auto; }
+.menu .knob::before, .menu .knob::after { content: ""; position: absolute; inset: 0; margin: auto; width: var(--size); height: 1.5px; background: var(--ink); }   /* the two lines of the + */
+.menu .knob::after { rotate: 90deg; }
+.menu .knob[aria-expanded="true"]::before { rotate: 45deg; }
+.menu .knob[aria-expanded="true"]::after { rotate: 135deg; }
+.menu .knob:hover::before, .menu .knob:hover::after { height: 2.5px; }
 .menu:not(.open) .case { display: none; }
-.menu.open { width: auto; }          /* only as wide as its word, so the words beside it can still be pressed */
+.menu.open { width: auto; }          /* only as wide as the +, so the words beside it can still be pressed */
 
-/* The box that opens above it. Menu changes to Close, and the words beside it stay in view. */
+/* The box that opens above it. The + turns into an ×, and the words beside it stay in view. */
 .menu .case {
   --above: 44px;           /* the height of the line that Menu is on */
   box-sizing: border-box;
@@ -109,6 +114,7 @@
 }
 @media (max-width: 480px) { .menu .case { width: calc(100vw - 2 * var(--gap-out)); } }
 @media (prefers-reduced-motion: no-preference) {
+  .menu .knob::before, .menu .knob::after { transition: rotate 0.35s cubic-bezier(0.2, 0, 0.1, 1); }
   .menu.open .case { animation: menu-open 0.35s cubic-bezier(0.2, 0, 0.1, 1); }
   @keyframes menu-open { from { opacity: 0; translate: 0 10px; } }
 }
@@ -136,7 +142,7 @@
 .name-spot:not(.shut):has(:focus-visible) .drop { visibility: visible; opacity: 1; translate: 0 0; }
 @media (hover: hover) { .name-spot:not(.shut):hover .drop { visibility: visible; opacity: 1; translate: 0 0; transition-delay: 0.08s; } }
 
-/* The map has words on the same line: room for the button. On phones those words are above Menu, so the box opens above them. */
-@media (min-width: 761px) { [data-view="map"] .tools { padding-right: calc(var(--edge) + 112px); padding-bottom: calc(var(--gap-out) + 1px); } }
+/* The map has words on the same line: room for the button. On phones those words are above the +, so the box opens above them. */
+@media (min-width: 761px) { [data-view="map"] .tools { padding-right: calc(var(--edge) + 44px); padding-bottom: calc(var(--gap-out) + 1px); } }
 @media (max-width: 760px) { [data-view="map"] .menu .case { --above: 100px; } }
 @media (max-width: 339px) { [data-view="map"] .menu .case { --above: 142px; } }   /* there the words need two lines */

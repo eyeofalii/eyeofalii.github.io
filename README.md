@@ -35,10 +35,10 @@ Tip: Cmd + Z undoes. Keep a copy of the folder before a big change.
 Phones and browsers keep a saved copy of these files for about ten minutes. If a page is new but its saved style is old, the page can look broken. To avoid that, every page asks for them with a number:
 
 ```html
-<link rel="stylesheet" href="style.css?v=16">
+<link rel="stylesheet" href="style.css?v=17">
 ```
 
-After you change one of them, search the whole folder for `?v=16` and replace it with `?v=17` on every page, then `?v=18` the next time, and so on.
+After you change one of them, search the whole folder for `?v=17` and replace it with `?v=18` on every page, then `?v=19` the next time, and so on.
 
 ## Change some words
 
@@ -167,7 +167,7 @@ After changing one of these files, raise the number after `?v=` beside its name 
 
 ## The menu in the corner
 
-"Menu (+)" in the bottom right corner is on every page. Pressing it changes the word to "Close (×)", and a box opens above it with three things, laid out like the Info table: links to the pages, the Light / Dark switch, and the music player. The page you are on is underlined. Pressing anywhere else closes it.
+The + in the bottom right corner is on every page. Pressing it turns it into an ×, and a box opens above it with three things, laid out like the Info table: links to the pages, the Light / Dark switch, and the music player. The page you are on is underlined. Pressing anywhere else closes it.
 
 The same links drop down from your name at the top when the mouse is on it. Your name floats like the menu: it stays on screen as the page scrolls. Pressing the name still opens the home page.
 

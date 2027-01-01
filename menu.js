@@ -1,6 +1,6 @@
 /* ------------------------------------------------------------
    THE MENU IN THE CORNER
-   "Menu (+)" in the bottom right corner of every page. It opens into
+   The + in the bottom right corner of every page. It opens into
    the pages, the Light / Dark switch and the music player.
    How it looks is in menu.css. What Light and Dark do is in mode.js.
    ------------------------------------------------------------ */
@@ -83,7 +83,7 @@
         </div>
       </div>
     </div>
-    <button class="knob" aria-expanded="false" aria-controls="menu-case">Menu (+)</button>`;
+    <button class="knob" aria-expanded="false" aria-controls="menu-case" aria-label="Menu"></button>`;
   const $ = name => menu.querySelector(name);
   const where = $('.where'), loud = $('.loud input'), play = $('.play'), knob = $('.knob');
 
@@ -182,9 +182,7 @@
   function open(yes) {
     if (yes === isOpen) return;
     isOpen = yes;
-    knob.setAttribute('aria-expanded', yes);
-    knob.textContent = yes ? 'Close (×)' : 'Menu (+)';   // the word changes at once, in the same place
-    if (!calm.matches) knob.animate([{ color: 'transparent' }, {}], { duration: 300, easing: 'ease-out' });
+    knob.setAttribute('aria-expanded', yes);           // menu.css turns the + into an × when this is true
     if (leaving) return leaving.reverse();             // pressed again halfway: it turns around
     if (yes || calm.matches) return settle();
     leaving = box.animate([{ opacity: 1, translate: '0 0' }, { opacity: 0, translate: '0 10px' }], { duration: 300, easing: 'cubic-bezier(0.4, 0, 0.6, 1)', fill: 'both' });
