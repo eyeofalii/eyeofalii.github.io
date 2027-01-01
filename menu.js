@@ -177,27 +177,24 @@
 
   /* ---------- Opening and closing ---------- */
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const box = $('.case');
   let isOpen = false, leaving = null;   // leaving: the box on its way out
   function open(yes) {
     if (yes === isOpen) return;
     isOpen = yes;
     knob.setAttribute('aria-expanded', yes);
-    menu.classList.toggle('closing', !yes);
+    knob.textContent = yes ? 'Close (×)' : 'Menu (+)';   // the word changes at once, in the same place
+    if (!calm.matches) knob.animate([{ color: 'transparent' }, {}], { duration: 300, easing: 'ease-out' });
     if (leaving) return leaving.reverse();             // pressed again halfway: it turns around
     if (yes || calm.matches) return settle();
-    leaving = menu.animate([{ opacity: 1, translate: '0 0' }, { opacity: 0, translate: '0 10px' }], { duration: 300, easing: 'cubic-bezier(0.4, 0, 0.6, 1)', fill: 'both' });
+    leaving = box.animate([{ opacity: 1, translate: '0 0' }, { opacity: 0, translate: '0 10px' }], { duration: 300, easing: 'cubic-bezier(0.4, 0, 0.6, 1)', fill: 'both' });
     leaving.onfinish = () => {
       settle();
       leaving.cancel();
       leaving = null;
-      if (!isOpen) knob.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 250, easing: 'ease-out' });
     };
   }
-  function settle() {
-    menu.classList.toggle('open', isOpen);
-    menu.classList.remove('closing');
-    knob.textContent = isOpen ? 'Close (×)' : 'Menu (+)';
-  }
+  const settle = () => menu.classList.toggle('open', isOpen);
   knob.addEventListener('click', () => open(!isOpen));
   menu.addEventListener('keydown', event => {
     event.stopPropagation();       // so the arrow keys move the lines, not the pictures or the map behind
