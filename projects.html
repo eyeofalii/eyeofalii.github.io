@@ -25,6 +25,35 @@
   <script src="music.js?v=6"></script>
   <script src="site.js?v=6"></script>
   <script src="map.js?v=6"></script>
+  <!-- Arriving by swiping down on the home page: this page slides up from below. -->
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      :root:active-view-transition-type(down)::view-transition-old(root) { animation: leave-up 0.8s cubic-bezier(0.5, 0, 0.1, 1) both; mix-blend-mode: normal; }
+      :root:active-view-transition-type(down)::view-transition-new(root) { animation: come-up 0.8s cubic-bezier(0.5, 0, 0.1, 1) both; mix-blend-mode: normal; }
+      :root:active-view-transition-type(down) .mode { view-transition-name: mode; }
+      :root:active-view-transition-type(down) .music { view-transition-name: music; }
+      @keyframes leave-up { to { transform: translateY(-100%); } }
+      @keyframes come-up { from { transform: translateY(100%); } }
+    }
+  </style>
+  <script>
+  {
+    let swiped = false;
+    try { swiped = sessionStorage.getItem('swiped'); sessionStorage.removeItem('swiped'); } catch {}
+    if (swiped) {
+      addEventListener('pagereveal', event => event.viewTransition?.types?.add('down'), { once: true });
+      // A trackpad keeps rolling after the swipe. Waits for it to stop, so that it does not move the map.
+      let last = performance.now() + 500;
+      const settle = event => {
+        if (event.timeStamp - last > 120) return removeEventListener('wheel', settle, true);
+        last = Math.max(last, event.timeStamp);
+        event.preventDefault();
+        event.stopImmediatePropagation();
+      };
+      addEventListener('wheel', settle, { capture: true, passive: false });
+    }
+  }
+  </script>
 </head>
 <body class="projects">
 

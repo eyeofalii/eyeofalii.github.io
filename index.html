@@ -56,6 +56,7 @@
 }
 </script>
 <link rel="icon" href="images/favicon.svg">
+<link rel="prefetch" href="projects.html">
 <style>
 @font-face {
   font-family: "Instrument Sans";
@@ -102,6 +103,9 @@ nav a { padding: 11px 0; }
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
   ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.6s; }
+  /* Swiping down slides into the projects page (the slide itself is in projects.html). These two stay where they are. */
+  :root:active-view-transition-type(down) .mode { view-transition-name: mode; }
+  :root:active-view-transition-type(down) .music { view-transition-name: music; }
 }
 
 /* The steam from the coffee. */
@@ -252,6 +256,7 @@ nav a { padding: 11px 0; }
   const blinkEvery = 4500;  // time between blinks
   const lookFor = 1000;     // after a tap on a link, how long the eye looks before the page opens
   const flickEvery = 450;   // pointing at See my projects: time between the pictures
+  const swipeFor = 160;     // how far to swipe or scroll down before the projects page opens
   const projects = [        // what the eye looks at, in order
     ['the-threshold-of-hope', 'The Threshold of Hope'],
     ['unkept', 'Unkept'],
@@ -524,7 +529,7 @@ nav a { padding: 11px 0; }
   function reopen() {
     if (!going) return;
     going = busy = false;
-    lid(0); unsee();
+    lid(0); unsee(); pull(0);
   }
   addEventListener('pageshow', e => { if (e.persisted) reopen(); });   // the Back button brought this page back
   document.querySelectorAll('nav a').forEach(link => {
@@ -541,8 +546,60 @@ nav a { padding: 11px 0; }
     });
   });
 
-  // Tells the next page that you did not come from a project (see site.js).
-  addEventListener('pageswap', () => { try { sessionStorage.setItem('from', 'home'); } catch {} });
+  /* ---------- Swiping down opens the projects page ----------
+     The page follows the swipe a little, then slides away. Where the window is
+     too small for the whole page, this starts once you are at its end. */
+  const page = document.querySelector('main');
+  const atEnd = () => scrollY + innerHeight >= document.documentElement.scrollHeight - 80;   // or nearly
+  const elsewhere = e => e.ctrlKey || e.target.closest?.('.music, .mode') || visualViewport?.scale > 1.01;
+  let swiped = false;
+  function pull(far) {
+    if (calm) return;
+    page.style.transition = far ? 'translate 0.12s ease-out' : 'translate 0.5s cubic-bezier(0.2, 0, 0.1, 1)';
+    page.style.translate = far ? `0 ${-90 * (1 - Math.exp(-far / 160))}px` : '';
+  }
+  function slideDown() {
+    if (going) return;
+    going = swiped = true;
+    try { sessionStorage.setItem('swiped', 'yes'); } catch {}
+    location.href = 'projects.html';
+    resting = setTimeout(reopen, 4000);   // in case the page does not open
+  }
+  // A trackpad or a mouse wheel. A trackpad keeps rolling after the fingers lift, so
+  // a swipe only counts if it began at the end of the page.
+  let rolled = 0, lastRoll = performance.now() + 300, counts = false, still;
+  addEventListener('wheel', e => {
+    const quiet = e.timeStamp - lastRoll;
+    lastRoll = Math.max(lastRoll, e.timeStamp);
+    if (going || elsewhere(e) || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    if (quiet > 120) counts = atEnd();
+    if (!counts) return;
+    rolled = Math.max(0, rolled + e.deltaY * (e.deltaMode === 1 ? 18 : 1));
+    pull(rolled);
+    clearTimeout(still);
+    if (rolled >= swipeFor) return slideDown();
+    still = setTimeout(() => { rolled = 0; pull(0); }, 400);
+  }, { passive: true });
+  // A finger.
+  let finger = null, dragged = 0;
+  addEventListener('touchstart', e => {
+    finger = e.touches.length === 1 && !going && !elsewhere(e) && atEnd() ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
+    dragged = 0;
+  }, { passive: true });
+  addEventListener('touchmove', e => {
+    if (!finger) return;
+    const up = finger.y - e.touches[0].clientY, side = Math.abs(finger.x - e.touches[0].clientX);
+    dragged = up > side ? up : 0;
+    pull(Math.max(0, dragged));
+  }, { passive: true });
+  addEventListener('touchend', () => { if (finger && dragged >= swipeFor / 2) slideDown(); else if (finger && !going) pull(0); finger = null; });
+  addEventListener('touchcancel', () => { if (finger && !going) pull(0); finger = null; });
+
+  addEventListener('pageswap', e => {
+    if (swiped) e.viewTransition?.types?.add('down');
+    swiped = false;
+    try { sessionStorage.setItem('from', 'home'); } catch {}   // tells the next page that you did not come from a project (see site.js)
+  });
 
   /* ---------- Start ---------- */
   lid(0); lay(); place(); show(0);

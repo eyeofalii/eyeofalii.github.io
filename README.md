@@ -107,6 +107,8 @@ Everything on it is in `index.html`. The words are near the middle, inside `<div
 
 The eye also answers the three links. Point at one, or tap it, and the eye sees what is behind it: your project pictures for See my projects, a climber for About, a letter for Contact. Then it shuts as the page opens. The words after "Looking at" are in each link, in `data-sees="..."`. Under "Easy to change", `lookFor` is how long the eye looks after a tap before the page opens.
 
+Swiping or scrolling down on the intro page slides into the projects page. `swipeFor` is how far to swipe before that happens. A larger number makes it harder to do by accident.
+
 ## Remove or reorder projects
 
 In `projects.html`, delete or move the project's whole block, from `<a class="card"` to `</a>`, and its `<section class="trail"` block on the map. Then fix the `Next:` links.
