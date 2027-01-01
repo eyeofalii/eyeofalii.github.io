@@ -35,10 +35,10 @@ Tip: Cmd + Z undoes. Keep a copy of the folder before a big change.
 Phones and browsers keep a saved copy of these files for about ten minutes. If a page is new but its saved style is old, the page can look broken. To avoid that, every page asks for them with a number:
 
 ```html
-<link rel="stylesheet" href="style.css?v=15">
+<link rel="stylesheet" href="style.css?v=16">
 ```
 
-After you change one of them, search the whole folder for `?v=15` and replace it with `?v=16` on every page, then `?v=17` the next time, and so on.
+After you change one of them, search the whole folder for `?v=16` and replace it with `?v=17` on every page, then `?v=18` the next time, and so on.
 
 ## Change some words
 

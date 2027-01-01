@@ -12,7 +12,7 @@
 .menu {
   --label: 72px;           /* how wide the grey words on the left are */
   --thin: color-mix(in srgb, var(--ink) 16%, transparent);       /* the thin lines */
-  --soft: color-mix(in srgb, var(--quiet) 65%, var(--ink));      /* the grey words, a little stronger because pictures show through */
+  --soft: color-mix(in srgb, var(--quiet) 25%, var(--ink));      /* the grey words, a little stronger because pictures show through */
   position: fixed;
   z-index: 6;
   right: var(--edge);
@@ -36,11 +36,12 @@
 .menu a:hover, .menu button:hover, .menu .pages [aria-current], .menu [aria-pressed="true"] { text-decoration: underline; }
 .menu :focus-visible { outline: 1px solid var(--ink); outline-offset: 2px; }
 
-/* See-through and blurred, like the top of the map. A higher number lets less of the pictures through. */
+/* See-through and blurred, like the top of the map. A lower number lets more of the pictures through,
+   but makes the words harder to read. */
 .menu .knob, .menu .case, .name-spot > a, .drop {
-  background: color-mix(in srgb, var(--paper) 80%, transparent);
-  -webkit-backdrop-filter: blur(9px);
-  backdrop-filter: blur(9px);
+  background: color-mix(in srgb, var(--paper) 60%, transparent);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
 }
 
 /* The button */
