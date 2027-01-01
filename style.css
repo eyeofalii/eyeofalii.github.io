@@ -233,13 +233,13 @@ html:not(.ready) .world { visibility: hidden; }
    Every picture from every project, sorted by kind. 3 columns for the
    list of kinds, 9 for the pictures.                                  */
 .sheets { padding-top: 48px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap); align-items: start; }
-.kinds { grid-column: 1 / 4; position: sticky; top: 28px; display: flex; flex-direction: column; gap: 20px; }
+.kinds { grid-column: 1 / 4; position: sticky; top: 76px; display: flex; flex-direction: column; gap: 20px; }
 .sorts { display: flex; flex-direction: column; align-items: flex-start; }
 .sorts button { min-height: 32px; text-align: left; }
 .sorts button:hover, .sorts button[aria-pressed="true"] { text-decoration: underline; }
 .sorts small { font-size: inherit; color: var(--quiet); }
 
-.all { grid-column: 4 / 13; display: flex; flex-direction: column; gap: 88px; scroll-margin-top: 32px; }
+.all { grid-column: 4 / 13; display: flex; flex-direction: column; gap: 88px; scroll-margin-top: 76px; }
 .all h2 { margin-bottom: 24px; font-size: inherit; font-weight: 500; }
 .all section > div { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--sheet), 1fr)); gap: 48px var(--gap); align-items: end; }
 .all figure { display: grid; grid-template-rows: auto 1fr; align-self: stretch; }
@@ -265,7 +265,7 @@ html:not(.ready) .world { visibility: hidden; }
   align-items: start;
 }
 
-.intro { grid-column: 1 / 4; position: sticky; top: 28px; display: flex; flex-direction: column; gap: 16px; }
+.intro { grid-column: 1 / 4; position: sticky; top: 76px; display: flex; flex-direction: column; gap: 16px; }
 .intro > p { max-width: 32ch; }
 
 .info summary { display: inline-block; padding: 11px 0; cursor: pointer; list-style: none; }

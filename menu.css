@@ -101,22 +101,23 @@
   [data-view="map"] .tools .filter { transition: opacity 0.3s, visibility 0.3s; }
   @keyframes menu-open { from { opacity: 0; translate: 0 10px; } }
 }
-@media print { .menu, .drop { display: none; } }
+@media print { .menu, .drop { display: none; } .name-spot { position: static; } }
 
 /* ---------- The pages that drop down from the name at the top ----------
-   The same box as the menu. The name stays where it is, and the box appears around it. */
-.name-spot { position: relative; z-index: 5; }
-.name-spot > a { position: relative; z-index: 1; }
+   The same box as the menu. Like the menu, the name floats: it stays on screen as the
+   page scrolls. The box appears around it, and the name itself does not move. */
+.name-spot { --side: calc(var(--edge) - var(--gap-out)); --pad: min(10px, var(--side) - 2px); position: fixed; z-index: 5; top: 18px; left: var(--edge); }
+.name-spot > a { position: relative; z-index: 1; margin: 0 calc(-1 * var(--pad)); padding-inline: var(--pad); background: color-mix(in srgb, var(--paper) 85%, transparent); }
+[data-view="map"] .name-spot > a { background: none; }   /* the map already fades under the name */
 .drop {
   --top: calc(18px - var(--gap-out));          /* 18px is the space above the name, in style.css */
-  --side: calc(var(--edge) - var(--gap-out));
   position: absolute;
   top: calc(-1 * var(--top));
   left: calc(-1 * var(--side));
-  min-width: calc(100% + 2 * var(--side));
-  padding: calc(var(--top) + 42px) calc(var(--side) - 1px) 4px;
+  width: calc(100% + 2 * var(--side));
+  padding: calc(var(--top) + 43px) calc(var(--side) - 1px) 4px;
   border: 1px solid var(--line);
-  background: linear-gradient(var(--line), var(--line)) 50% calc(var(--top) + 42px) / calc(100% - 2 * var(--side) + 2px) 1px no-repeat var(--paper);   /* the thin line under the name */
+  background: linear-gradient(var(--line), var(--line)) 50% calc(var(--top) + 43px) / calc(100% - 2 * var(--side) + 2px) 1px no-repeat var(--paper);   /* the thin line under the name */
   visibility: hidden;
   opacity: 0;
 }
