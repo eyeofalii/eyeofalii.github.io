@@ -88,7 +88,7 @@ svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible
 #eye { pointer-events: all; cursor: pointer; }
 #eye:focus-visible { outline-offset: 0; }
 
-.words { position: absolute; left: calc(842 * var(--u)); top: calc(328 * var(--u)); }
+.words { position: absolute; left: calc(842 * var(--u)); top: calc(242 * var(--u)); }
 h1 { margin: 0; font-size: calc(106 * var(--u)); line-height: 1; font-weight: 600; letter-spacing: -0.035em; white-space: nowrap; }
 .words p { margin: calc(44 * var(--u)) 0 0; width: calc(440 * var(--u)); font-size: max(15px, calc(21 * var(--u))); line-height: 1.45; text-wrap: pretty; }
 .words p + p { margin-top: 0.7em; }
@@ -111,14 +111,20 @@ nav a { padding: 11px 0; }
   @keyframes steam { from { transform: translate(-1.5px, 3px); opacity: 1; } to { transform: translate(2px, -5px); opacity: 0.35; } }
 }
 
-/* Phones, and any window taller than it is wide: the same drawing, 390 by 756 units. */
+/* Small windows: slightly smaller words, so they stay above the line. */
+@media (max-width: 1000px), (max-height: 600px) {
+  .words p { font-size: max(14px, calc(21 * var(--u))); }
+  nav { margin-top: 0; gap: 0 14px; font-size: max(14px, calc(21 * var(--u))); }
+}
+
+/* Phones, and any window taller than it is wide: the same drawing, 390 by 824 units. */
 @media (max-width: 760px), (max-aspect-ratio: 1/1) {
   body { padding-bottom: 48px; }   /* room for the Light / Dark switch */
-  main { --u: min(100vw / 390, max((100svh - 48px) / 756, 0.8px)); width: calc(390 * var(--u)); height: calc(756 * var(--u)); }
+  main { --u: min(100vw / 390, max((100svh - 48px) / 824, 0.8px)); width: calc(390 * var(--u)); height: calc(824 * var(--u)); }
   .words { left: calc(42 * var(--u)); top: calc(289 * var(--u)); }
   h1 { font-size: calc(66 * var(--u)); }
   .words p { margin-top: calc(28 * var(--u)); width: calc(296 * var(--u)); font-size: calc(16 * var(--u)); }
-  nav { margin-top: calc(6 * var(--u)); font-size: calc(16 * var(--u)); }
+  nav { margin-top: calc(6 * var(--u)); gap: 0 24px; font-size: calc(16 * var(--u)); }
   .seeing { left: calc(209 * var(--u)); top: calc(240 * var(--u)); font-size: calc(13.5 * var(--u)); }
 }
 </style>
@@ -189,6 +195,7 @@ nav a { padding: 11px 0; }
   <div class="words">
     <h1>Hi, I'm Ali.</h1>
     <p>I'm Indonesian, and I study architecture at the University of Melbourne.</p>
+    <p>I'm looking for an architecture internship in 2027: in Melbourne from late January, or in Indonesia after July.</p>
     <p>I like to boulder, and I loveeee coffee.</p>
     <p>This is where I keep the things I design, make and photograph.</p>
     <nav>
@@ -219,19 +226,19 @@ nav a { padding: 11px 0; }
   /* ---------- The two layouts ---------- */
   const wide = {
     box: '0 0 1440 900', thin: 3, thick: 5, reach: 230,
-    arrive: 'M1330,-900 C1327,-300 1336,100 1329,426 C1328,446 1324,455 1312,453 C1180,441 1000,463 842,452 C822,451 812,440 800,424 C746,352 672,255 620,205',
+    arrive: 'M1330,-900 C1327,-300 1336,40 1329,340 C1328,360 1324,369 1312,367 C1180,355 1000,377 842,366 C816,364 797,354 778,339 C728,300 672,255 620,205',
     leave: 'M150,402 C108,365 82,384 82,450 C78,540 92,660 84,738 C81,768 92,781 112,780',
     finish: 'M806,780 C870,784 930,776 1000,788 C1080,802 1140,812 1220,806',
     tail: 'M1319,806 C1328,806 1336,804 1342,799', cup: [0.9, 1232.6, 806],
     eye: [1, 0, 0], town: [1, 0, 40], flip: 1, pencil: [1342, 799, -62, 0.95],
   };
   const tall = {
-    box: '0 0 390 756', thin: 1.8, thick: 2.8, reach: 100,
+    box: '0 0 390 824', thin: 1.8, thick: 2.8, reach: 100,
     arrive: 'M352,-900 C353,-300 349,-20 351,86 C352,116 342.1,99.5 323.4,81.6',
-    leave: 'M79,184 C58,165.5 29,172 26,212 C22,262 28,312 24,344 C23,360 30,364 44,362 C140,355 240,367 338,360 C354,359 361,368 360,386 C357,470 363,560 359,650 C358,672 354,677 340,676',
-    finish: 'M48.5,676 C30,676 20,694 28,712 C38,738 80,728 130,736 C170,742 196,738 229,740',
-    tail: 'M288.5,740 C298,741 304,740 310,737', cup: [0.54, 236.6, 740],
-    eye: [0.52, 1, -25], town: [0.42, 387, 365.2], flip: -1, pencil: [310, 737, -28, 0.46],
+    leave: 'M79,184 C58,165.5 29,172 26,212 C22,262 28,312 24,344 C23,360 30,364 44,362 C140,355 240,367 338,360 C354,359 361,368 360,386 C357,490 363,628 359,718 C358,740 354,745 340,744',
+    finish: 'M48.5,744 C30,744 20,762 28,780 C38,806 80,796 130,804 C170,810 196,806 229,808',
+    tail: 'M288.5,808 C298,809 304,808 310,805', cup: [0.54, 236.6, 808],
+    eye: [0.52, 1, -25], town: [0.42, 387, 433.2], flip: -1, pencil: [310, 805, -28, 0.46],
   };
 
   const $ = id => document.getElementById(id);
