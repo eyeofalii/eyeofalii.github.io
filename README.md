@@ -23,20 +23,21 @@ Tip: Cmd + Z undoes. Keep a copy of the folder before a big change.
 | `style.css` | Colours, text sizes and spacing. The easy settings are at the top |
 | `site.js` | The words in the menu and footer |
 | `map.js` | How the map moves and how its line is drawn. The easy settings are at the top |
+| `press.js` | The drawing on the Unkept page that you can press. See "A drawing you can press" |
 | `drawings.js` | Counts and sorts the Drawings page |
 | `mode.css`, `mode.js` | The dark colours, and the Light / Dark switch |
 | `music.css`, `music.js`, `music/` | The music player, its settings and its tracks. See "The music player" |
 | `model/` | The 3D models on the Unkept and Politics of the Birrarung pages. See "The 3D models" |
 
-## After changing `style.css`, `site.js`, `map.js`, `mode.css`, `mode.js`, `music.css`, `music.js` or `drawings.js`
+## After changing `style.css`, `site.js`, `map.js`, `mode.css`, `mode.js`, `music.css`, `music.js`, `drawings.js` or `press.js`
 
 Phones and browsers keep a saved copy of these files for about ten minutes. If a page is new but its saved style is old, the page can look broken. To avoid that, every page asks for them with a number:
 
 ```html
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 ```
 
-After you change one of them, search the whole folder for `?v=7` and replace it with `?v=8` on every page, then `?v=9` the next time, and so on.
+After you change one of them, search the whole folder for `?v=8` and replace it with `?v=9` on every page, then `?v=10` the next time, and so on.
 
 ## Change some words
 
@@ -103,6 +104,15 @@ The projects page can be looked at as a map or as a grid. On the map, every pict
 - `width` and `height` are needed here, because the crop is worked out from them.
 
 At the top of `map.js` you can change how close the map starts, how much the line wanders, the size of its loops and how long it takes to draw.
+
+## A drawing you can press
+
+On the Unkept page, pressing a building on the axonometric, or its name below it, opens that building's pictures. It is all in `projects/unkept.html`, in `<section class="press">`:
+
+- Each `<button>` in `<nav class="numbers">` is one building. `data-shape` is its outline: the corners, in pixels on the drawing, going around the building.
+- Each `<section class="room">` holds the pictures of one building. Its `id` is the same word as `data-room` on the button. To add a picture, copy one whole `<figure>` line: `src` is the small copy in `images/small`, `data-full` is the big one.
+
+How much the rest of the drawing fades is in `style.css`, under "A drawing you can press".
 
 ## The Drawings page
 

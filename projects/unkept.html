@@ -18,12 +18,13 @@
   <meta property="og:image:alt" content="Unkept from the park, louvres closed">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../images/favicon.svg">
-  <link rel="stylesheet" href="../style.css?v=7">
-  <link rel="stylesheet" href="../mode.css?v=7">
-  <link rel="stylesheet" href="../music.css?v=7">
-  <script src="../mode.js?v=7"></script>
-  <script src="../music.js?v=7"></script>
-  <script src="../site.js?v=7"></script>
+  <link rel="stylesheet" href="../style.css?v=8">
+  <link rel="stylesheet" href="../mode.css?v=8">
+  <link rel="stylesheet" href="../music.css?v=8">
+  <script src="../mode.js?v=8"></script>
+  <script src="../music.js?v=8"></script>
+  <script src="../site.js?v=8"></script>
+  <script src="../press.js?v=8"></script>
   <link rel="stylesheet" href="../model/model.css?v=4">
   <script type="module" src="../model/model.js?v=5"></script>
   <script type="module" src="../model/apart.js?v=2"></script>
@@ -68,10 +69,77 @@
       <figcaption>Melbourne’s water before colonisation, in red</figcaption>
     </figure>
 
-    <figure style="--start: 1; --span: 9">
-      <img class="drawing" src="../images/unkept/axonometric.jpg" width="2000" height="1116" alt="Axonometric of archives and platforms along raised walkways, with the railway and city behind" loading="lazy">
-      <figcaption>Axonometric. 1 canvas, 2 deposit, 3, 5 and 7 platforms, 4 study, 6 staff room and toilet</figcaption>
-    </figure>
+    <!-- The drawing you can press. Each button opens the <section class="room"> with the same name. How it works is in press.js. -->
+    <section class="press" style="--start: 1; --span: 9" aria-label="Axonometric with seven buildings">
+      <figure>
+        <img class="drawing" src="../images/unkept/axonometric.jpg" width="2000" height="1116" alt="Axonometric of archives and platforms along raised walkways, with the railway and city behind" loading="lazy">
+        <figcaption>Axonometric. Press a building to see inside</figcaption>
+      </figure>
+      <nav class="numbers" aria-label="Buildings on the axonometric">
+        <button type="button" data-room="canvas" data-shape="993,658 1064,630 1064,611 1088,603 1113,617 1185,591 1197,597 1252,635 1267,640 1267,675 1067,746 993,699" aria-controls="canvas" aria-expanded="false"><span>1</span> Canvas</button>
+        <button type="button" data-room="deposit" data-shape="717,757 787,732 787,708 812,699 837,713 910,690 920,690 985,735 985,784 792,842 717,798" aria-controls="deposit" aria-expanded="false"><span>2</span> Deposit</button>
+        <button type="button" data-room="platform-1" data-shape="860,812 898,797 898,750 1000,711 1013,711 1013,734 1042,742 1042,757 1082,768 1082,783 1120,793 1120,850 1150,864 1053,898 1075,912 1027,929 1010,926 860,826" aria-controls="platform-1" aria-expanded="false"><span>3</span> Platform 1</button>
+        <button type="button" data-room="study" data-shape="369,763 440,737 440,715 463,706 487,720 563,695 573,700 635,743 635,785 442,852 425,845 369,807" aria-controls="study" aria-expanded="false"><span>4</span> Study</button>
+        <button type="button" data-room="platform-2" data-shape="583,703 593,699 593,629 624,617 650,606 665,606 775,655 775,718 785,724 785,733 717,758 671,769" aria-controls="platform-2" aria-expanded="false"><span>5</span> Platform 2</button>
+        <button type="button" data-room="staff" data-shape="145,519 243,484 327,539 327,589 228,623 145,570" aria-controls="staff" aria-expanded="false"><span>6</span> Staff room and toilet</button>
+        <button type="button" data-room="platform-3" data-shape="1082,736 1100,728 1100,700 1121,690 1255,652 1276,634 1284,634 1284,704 1197,739 1213,754 1177,768 1177,810 1082,749" aria-controls="platform-3" aria-expanded="false"><span>7</span> Platform 3</button>
+      </nav>
+
+      <section class="room" id="canvas" aria-label="Canvas" hidden>
+        <div>
+          <figure><img src="../images/small/unkept/canvas.jpg" data-full="../images/unkept/canvas.jpg" width="558" height="560" alt="Dark interior of the canvas, with drawings hung on gridded walls and worktables" loading="lazy"><figcaption>Canvas</figcaption></figure>
+          <figure><img class="drawing" src="../images/small/unkept/oblique-canvas.jpg" data-full="../images/unkept/oblique-canvas.jpg" width="415" height="560" alt="Oblique plan of the canvas archive" loading="lazy"><figcaption>Oblique plan, canvas</figcaption></figure>
+          <figure><img class="drawing" src="../images/small/unkept/plan-canvas.jpg" data-full="../images/unkept/plan-canvas.jpg" width="367" height="560" alt="Floor plan of the canvas, with stools between hung panels" loading="lazy"><figcaption>Floor plan, canvas</figcaption></figure>
+          <figure><img class="drawing" src="../images/small/unkept/section-elevation.jpg" data-full="../images/unkept/section-elevation.jpg" width="560" height="238" alt="Long section and river elevation, with the canvas enlarged" loading="lazy"><figcaption>Section and elevation, with the canvas enlarged</figcaption></figure>
+        </div>
+      </section>
+
+      <section class="room" id="deposit" aria-label="Deposit" hidden>
+        <div>
+          <figure><img src="../images/small/unkept/deposit.jpg" data-full="../images/unkept/deposit.jpg" width="560" height="351" alt="Interior of the archive with shelves of boxes and mannequins" loading="lazy"><figcaption>Deposit</figcaption></figure>
+          <figure><img src="../images/small/unkept/sunset.jpg" data-full="../images/unkept/sunset.jpg" width="420" height="560" alt="Hazy sunlit interior with shelves" loading="lazy"><figcaption>Deposit at sunset</figcaption></figure>
+          <figure><img class="drawing" src="../images/small/unkept/oblique-deposit.jpg" data-full="../images/unkept/oblique-deposit.jpg" width="415" height="560" alt="Oblique plan of the deposit archive" loading="lazy"><figcaption>Oblique plan, deposit</figcaption></figure>
+          <figure><img class="drawing" src="../images/small/unkept/plan-deposit.jpg" data-full="../images/unkept/plan-deposit.jpg" width="367" height="560" alt="Floor plan of the deposit, with rows of shelves" loading="lazy"><figcaption>Floor plan, deposit</figcaption></figure>
+        </div>
+        <p><a href="#model">See this archive come apart in 3D</a></p>
+      </section>
+
+      <section class="room" id="platform-1" aria-label="Platform 1" hidden>
+        <div>
+          <figure><img src="../images/small/unkept/night.jpg" data-full="../images/unkept/night.jpg" width="429" height="560" alt="Dark platform with hanging lights, easels and sculptures" loading="lazy"><figcaption>Platform 1 at night</figcaption></figure>
+          <figure><img class="drawing" src="../images/small/unkept/section-100.jpg" data-full="../images/unkept/section-100.jpg" width="560" height="472" alt="Section through a platform beside the water, with a boat moored next to it" loading="lazy"><figcaption>Section through platform 1</figcaption></figure>
+          <figure><img class="drawing" src="../images/small/unkept/plan-platform-1.jpg" data-full="../images/unkept/plan-platform-1.jpg" width="560" height="395" alt="Floor plan of platform 1, with two rows of hanging beams" loading="lazy"><figcaption>Floor plan, platform 1</figcaption></figure>
+        </div>
+      </section>
+
+      <section class="room" id="study" aria-label="Study" hidden>
+        <div>
+          <figure><img class="drawing" src="../images/small/unkept/oblique-study.jpg" data-full="../images/unkept/oblique-study.jpg" width="415" height="560" alt="Oblique plan of the study archive" loading="lazy"><figcaption>Oblique plan, study</figcaption></figure>
+          <figure><img class="drawing" src="../images/small/unkept/plan-study.jpg" data-full="../images/unkept/plan-study.jpg" width="367" height="560" alt="Floor plan of the study, with two rows of desks" loading="lazy"><figcaption>Floor plan, study</figcaption></figure>
+        </div>
+      </section>
+
+      <section class="room" id="platform-2" aria-label="Platform 2" hidden>
+        <div>
+          <figure><img class="drawing" src="../images/small/unkept/axo-platform-2.jpg" data-full="../images/unkept/axo-platform-2.jpg" width="560" height="443" alt="Platform 2 enlarged from the axonometric, with people and stacked crates under a light steel frame" loading="lazy"><figcaption>Axonometric, platform 2</figcaption></figure>
+          <figure><img class="drawing" src="../images/small/unkept/plan-platform-2.jpg" data-full="../images/unkept/plan-platform-2.jpg" width="560" height="336" alt="Floor plan of platform 2, with three trusses over a square deck" loading="lazy"><figcaption>Floor plan, platform 2</figcaption></figure>
+        </div>
+      </section>
+
+      <section class="room" id="staff" aria-label="Staff room and toilet" hidden>
+        <div>
+          <figure><img class="drawing" src="../images/small/unkept/axo-staff.jpg" data-full="../images/unkept/axo-staff.jpg" width="560" height="430" alt="Staff building enlarged from the axonometric, a plain box at the end of the walkway" loading="lazy"><figcaption>Axonometric, staff room and toilet</figcaption></figure>
+          <figure><img class="drawing" src="../images/small/unkept/plan-staff.jpg" data-full="../images/unkept/plan-staff.jpg" width="560" height="525" alt="Floor plan of the staff building, with a long table and toilets" loading="lazy"><figcaption>Floor plan, staff room and toilet</figcaption></figure>
+        </div>
+      </section>
+
+      <section class="room" id="platform-3" aria-label="Platform 3" hidden>
+        <div>
+          <figure><img class="drawing" src="../images/small/unkept/platform-axo.jpg" data-full="../images/unkept/platform-axo.jpg" width="560" height="545" alt="Axonometric of a platform with people gathered under a light steel frame" loading="lazy"><figcaption>Axonometric, platform 3</figcaption></figure>
+          <figure><img class="drawing" src="../images/small/unkept/plan-platform-3.jpg" data-full="../images/unkept/plan-platform-3.jpg" width="422" height="560" alt="Floor plan of platform 3, with crates gathered in the middle" loading="lazy"><figcaption>Floor plan, platform 3</figcaption></figure>
+        </div>
+      </section>
+    </section>
 
     <div class="text" style="--start: 6; --span: 4">
       <p>A raised, permeable walkway links a system of modular archives and platforms where anyone can deposit, make, display, or sit and watch the river. Starting here and extending to other city sites, the system grows with people’s needs.</p>

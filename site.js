@@ -142,7 +142,8 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function open(i) {
-    shown = pictures.map((_, n) => n).filter(n => !pictures[n].closest('[hidden]'));
+    const room = pictures[i].closest('.room');   // pictures opened from a drawing (press.js) stay together
+    shown = pictures.map((_, n) => n).filter(n => !pictures[n].closest('[hidden]') && pictures[n].closest('.room') === room);
     [...strip.children].forEach((slide, n) => slide.hidden = !shown.includes(n));
     viewer.append(...corners);   // they stay on screen here too
     viewer.showModal();

@@ -293,6 +293,33 @@ figcaption { margin-top: 10px; color: var(--quiet); }
 .text { max-width: 56ch; display: flex; flex-direction: column; gap: 14px; }
 .next a { display: inline-block; padding: 11px 0; }
 
+/* ---------- A drawing you can press (press.js) ---------- */
+.press .stack { position: relative; }
+.press .stack img { transition: opacity 0.5s; }
+.press .lit { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+.press .lit.on { opacity: 1; }
+.press.near .stack img:first-child { opacity: 0.45; }     /* how much of the drawing stays when the mouse is over a building */
+.press.picked .stack img:first-child { opacity: 0.16; }   /* and when a building is open */
+.press svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.press polygon { fill: transparent; pointer-events: all; cursor: pointer; }
+.press.picked .stack .open { cursor: pointer; }
+
+.numbers { margin: 6px 0 0 -8px; display: flex; flex-wrap: wrap; gap: 0 8px; }
+.numbers button { min-height: 44px; padding: 0 8px; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; text-underline-offset: 4px; }
+.numbers button span { color: var(--quiet); }
+.numbers button.on, .numbers button[aria-expanded="true"] { text-decoration: underline; }
+
+.room { --tall: 250px; margin-top: 20px; }              /* --tall: how high its pictures are */
+.room:not([hidden]) { animation: open-room 0.6s; }
+@keyframes open-room { from { opacity: 0; translate: 0 14px; } }
+.room > div { display: flex; flex-wrap: wrap; gap: 28px var(--gap); }
+.room figure { flex: none; max-width: 100%; }
+.room .open { width: auto; max-width: 100%; }
+.room img { width: auto; height: var(--tall); max-width: 100%; object-fit: contain; object-position: left bottom; }
+.room figcaption { width: 0; min-width: 100%; }
+.room > p { margin-top: 20px; }
+.room > p a { padding: 11px 0; text-decoration: underline; text-underline-offset: 4px; }
+
 /* ---------- The full screen viewer ---------- */
 .open { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
 
@@ -397,6 +424,11 @@ html:has(.viewer[open]) { overflow: hidden; }
   .all { gap: 64px; }
   .all section > div { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 16px; }
   .viewer .bar p a, .viewer .bar p span { display: block; margin-left: 0; }
+
+  .room { --tall: 210px; }
+  .room > div { flex-wrap: nowrap; margin-right: -16px; padding-right: 16px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
+  .room figure { max-width: none; scroll-snap-align: start; }
+  .room img, .room .open { max-width: none; }
 
   .project, .gallery, .columns { display: flex; flex-direction: column; align-items: stretch; gap: 48px; }
   .intro { position: static; }
