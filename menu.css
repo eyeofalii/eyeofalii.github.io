@@ -11,7 +11,8 @@
 
 .menu {
   --label: 72px;           /* how wide the grey words on the left are */
-  --thin: var(--line, #e2e2e2);   /* the thin lines. The home page has no --line of its own */
+  --thin: color-mix(in srgb, var(--ink) 16%, transparent);       /* the thin lines */
+  --soft: color-mix(in srgb, var(--quiet) 65%, var(--ink));      /* the grey words, a little stronger because pictures show through */
   position: fixed;
   z-index: 6;
   right: var(--edge);
@@ -35,8 +36,15 @@
 .menu a:hover, .menu button:hover, .menu .pages [aria-current], .menu [aria-pressed="true"] { text-decoration: underline; }
 .menu :focus-visible { outline: 1px solid var(--ink); outline-offset: 2px; }
 
+/* See-through and blurred, like the top of the map. A higher number lets less of the pictures through. */
+.menu .knob, .menu .case, .name-spot > a, .drop {
+  background: color-mix(in srgb, var(--paper) 80%, transparent);
+  -webkit-backdrop-filter: blur(9px);
+  backdrop-filter: blur(9px);
+}
+
 /* The button */
-.menu .knob { display: block; margin: 0 -10px 0 auto; padding: 0 10px; background: color-mix(in srgb, var(--paper) 85%, transparent); }
+.menu .knob { display: block; margin: 0 -10px 0 auto; padding: 0 10px; }
 .menu:not(.open) .case { display: none; }
 
 /* The box that opens above it. Menu changes to Close, and the words beside it stay in view. */
@@ -51,7 +59,6 @@
   max-height: calc(100dvh - var(--above) - 2 * var(--gap-out) - 1px);
   padding: 4px calc(var(--edge) - var(--gap-out) - 1px);
   border: 1px solid var(--thin);
-  background: var(--paper);
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: none;
@@ -59,7 +66,7 @@
 
 /* Three rows, each with a grey word on the left */
 .menu .pages, .menu .colours, .menu .player { display: grid; grid-template-columns: var(--label) minmax(0, 1fr); gap: 0; margin: 0; padding: 4px 0; border-bottom: 1px solid var(--thin); }
-.menu .pages::before, .menu .colours::before, .menu .player::before { content: attr(data-label); grid-row: 1 / span 9; padding-top: 7px; color: var(--quiet); }
+.menu .pages::before, .menu .colours::before, .menu .player::before { content: attr(data-label); grid-row: 1 / span 9; padding-top: 7px; color: var(--soft); }
 .menu .pages > *, .menu .player > * { grid-column: 2; }
 .menu .pages a { display: flex; align-items: center; min-height: 35px; padding: 0; }
 .menu .colours { grid-template-columns: var(--label) auto 1fr; }
@@ -68,7 +75,7 @@
 /* The player */
 .menu .player { border-bottom: 0; }
 .menu .track { padding-top: 7px; }
-.menu .by, .menu .time { color: var(--quiet); font-variant-numeric: tabular-nums; }
+.menu .by, .menu .time { color: var(--soft); font-variant-numeric: tabular-nums; }
 .menu .where { margin-top: 2px; }
 .menu .time { display: flex; justify-content: space-between; margin-top: -8px; font-size: 14px; }
 .menu .keys { display: flex; flex-wrap: wrap; gap: 0 20px; }
@@ -109,16 +116,15 @@
    The same box as the menu. Like the menu, the name floats: it stays on screen as the
    page scrolls. The box opens below it, and the name itself does not move. */
 .name-spot { --side: calc(var(--edge) - var(--gap-out)); --pad: min(10px, var(--side) - 2px); position: fixed; z-index: 5; top: 18px; left: var(--edge); }
-.name-spot > a { position: relative; z-index: 1; margin: 0 calc(-1 * var(--pad)); padding-inline: var(--pad); background: color-mix(in srgb, var(--paper) 85%, transparent); }
-[data-view="map"] .name-spot > a { background: none; }   /* the map already fades under the name */
+.name-spot > a { position: relative; z-index: 1; margin: 0 calc(-1 * var(--pad)); padding-inline: var(--pad); }
+[data-view="map"] .name-spot > a { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }   /* the map already fades under the name */
 .drop {
   position: absolute;
   top: 100%;
   left: calc(-1 * var(--side));
   width: calc(100% + 2 * var(--side));
   padding: 4px calc(var(--side) - 1px);
-  border: 1px solid var(--line);
-  background: var(--paper);
+  border: 1px solid color-mix(in srgb, var(--ink) 16%, transparent);
   visibility: hidden;
   opacity: 0;
 }
